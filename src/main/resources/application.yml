@@ -1,5 +1,5 @@
 okta:
   oauth2:
-    issuer: https://pixeljam.uk.auth0.com/
-    client-id: luaQxlRiW496F6ycHbBPry2aPLt7v8c0
-    client-secret: SPqogEafmojRtzkj24XTXUdjY7VUaF1nwYhg8ozJxNzmyR_8G79djM7sWD6ngh3J
+    issuer: https://YOUR-URL.uk.auth0.com/
+    client-id: YOUR-CLIENT-ID
+    client-secret: YOUR-CLIENT-SECRET
