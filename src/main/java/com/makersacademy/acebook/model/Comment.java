@@ -19,15 +19,23 @@ public class Comment {
     private Long id;
     private Long postId;
     private Long userId;
-    private Timestamp createdAt = Timestamp.from(Instant.now());
+    private Timestamp timestamp;
+
+    @ManyToOne
+    @JoinColumn(name="user_id", nullable=false)
+    private User user;
+
+    @ManyToOne
+    @JoinColumn(name="post_id", nullable=false)
+    private Post post;
 
 
-    public Comment(Long user, String text, Long postId) {
-        this.userId = user;
+    public Comment(String text, Post post, User user) {
         this.text = text;
-        this.postId = postId;
+        this.post = post;
+        this.user = user;
+        this.timestamp = Timestamp.from(Instant.now());
     }
-
 
 
 }
