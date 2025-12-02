@@ -2,12 +2,13 @@ package com.makersacademy.acebook.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
-
+import lombok.NoArgsConstructor;
 
 import java.sql.Timestamp;
 import java.time.Instant;
 
 @Data
+@NoArgsConstructor
 @Entity
 @Table(name = "COMMENTS")
 public class Comment {
@@ -21,11 +22,9 @@ public class Comment {
     private Timestamp createdAt = Timestamp.from(Instant.now());
 
 
-    
     public Comment(Long user, String text) {
         this.userId = user;
         this.text = text;
-
 
     }
 
@@ -35,7 +34,4 @@ public class Comment {
         this.userId = userId;
     }
 
-    public Comment() {
-
-    }
 }
