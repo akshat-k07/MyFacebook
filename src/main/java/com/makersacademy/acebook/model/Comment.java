@@ -22,16 +22,12 @@ public class Comment {
     private Timestamp createdAt = Timestamp.from(Instant.now());
 
 
-    public Comment(Long user, String text) {
+    public Comment(Long user, String text, Long postId) {
         this.userId = user;
         this.text = text;
-
-    }
-
-    public Comment(String text, Long postId, Long userId) {
-        this.text = text;
         this.postId = postId;
-        this.userId = userId;
     }
+
+
 
 }
