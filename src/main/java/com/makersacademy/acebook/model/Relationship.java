@@ -2,13 +2,16 @@ package com.makersacademy.acebook.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
-import java.time.LocalDateTime;
+import java.sql.Timestamp;
+import java.time.Instant;
 
 
 @Data
 @Entity
 @Table(name = "RELATIONSHIPS")
+@NoArgsConstructor
 public class Relationship {
 
     @Id
@@ -24,16 +27,24 @@ public class Relationship {
         BLOCKED
     }
 
+    @ManyToOne
+    @JoinColumn(name="sender_id", nullable=false)
+    private User sender;
+
+    @ManyToOne
+    @JoinColumn(name="receiver_id", nullable=false)
+    private User receiver;
+
     @Enumerated(EnumType.STRING)
     private Status status;
 
-    private LocalDateTime timestamp;
+    private Timestamp timestamp;
 
-    public Relationship(Long sender_id, Long receiver_id, Status status, LocalDateTime timestamp) {
-        this.sender_id = sender_id;
-        this.receiver_id = receiver_id;
+    public Relationship(User sender, User receiver, Status status) {
+        this.sender = sender;
+        this.receiver = receiver;
         this.status = status;
-        this.timestamp = timestamp;
+        this.timestamp = Timestamp.from(Instant.now());
     }
 
 }
