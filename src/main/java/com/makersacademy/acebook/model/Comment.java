@@ -34,6 +34,4 @@ public class Comment {
         this.userId = userId;
         this.timestamp = Timestamp.from(Instant.now());
     }
-
-
 }
