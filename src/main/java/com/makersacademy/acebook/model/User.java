@@ -6,7 +6,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.sql.Time;
 import java.sql.Timestamp;
+import java.time.Instant;
 
 import static java.lang.Boolean.TRUE;
 
@@ -34,6 +36,6 @@ public class User {
         this.fullName = "*Full Name*";
         this.avatar = "https://files.catbox.moe/j56tfe.png";
         this.bio = "Enter Bio Here...";
-        this.timestamp = new Timestamp(System.currentTimeMillis());
+        this.timestamp = Timestamp.from(Instant.now());
     }
 }
