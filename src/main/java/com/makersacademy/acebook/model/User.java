@@ -2,6 +2,11 @@ package com.makersacademy.acebook.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.sql.Timestamp;
 
 import static java.lang.Boolean.TRUE;
 
@@ -13,19 +18,22 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String username;
-    private boolean enabled;
+    private String email;
+    private String password;
+    private String status;
+    private String fullName;
+    private String avatar;
+    private String bio;
+    private Timestamp timestamp;
 
-    public User() {
-        this.enabled = TRUE;
-    }
-
-    public User(String username) {
-        this.username = username;
-        this.enabled = TRUE;
-    }
-
-    public User(String username, boolean enabled) {
-        this.username = username;
-        this.enabled = enabled;
+    public User(String email, String password) {
+        this.username = email.substring(0, email.indexOf("@"));
+        this.email = email;
+        this.password = password;
+        this.status = "OFFLINE";
+        this.fullName = "*Full Name*";
+        this.avatar = "https://files.catbox.moe/j56tfe.png";
+        this.bio = "Enter Bio Here...";
+        this.timestamp = new Timestamp(System.currentTimeMillis());
     }
 }
