@@ -13,7 +13,7 @@ CREATE TABLE users (
     email VARCHAR(255) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     status VARCHAR(10) NOT NULL CHECK (status IN ('OFFLINE', 'ONLINE', 'BANNED')),
-    fullName VARCHAR(255),
+    full_name VARCHAR(255),
     avatar VARCHAR(255),
     bio TEXT,
     timestamp TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP
