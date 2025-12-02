@@ -13,7 +13,6 @@ import java.time.Instant;
 
 @Data
 @Entity
-@Setter
 @NoArgsConstructor
 @Table(name = "POSTS")
 public class Post {
