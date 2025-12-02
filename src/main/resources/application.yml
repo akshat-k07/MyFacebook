@@ -1,0 +1,5 @@
+okta:
+  oauth2:
+    issuer: https://dev-1vpffu50lcljztuv.us.auth0.com/
+    client-id: 31i6vSCnmWBn29lJXXRGs9bqZbzj392h
+    client-secret: jDuHHgmKo5jV63IGrjlpfPnSkQBLQc7wnQxBGd6vRFnX5nJjm4B-fx6Nm7NQ7zyW

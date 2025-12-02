@@ -3,7 +3,6 @@ package com.makersacademy.acebook.model;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor; // Not strictly needed due to @Data + custom constructor, but good practice
-import lombok.Setter; // Not strictly needed due to @Data
 
 import java.sql.Timestamp;
 import java.time.Instant;
@@ -27,12 +26,9 @@ public class User {
     private String username;
     private String email;
     private String password;
-
-    // Use @Enumerated to ensure the enum is stored as a string name in the database
     @Enumerated(EnumType.STRING)
     private Status status;
-
-    private String fullName;
+    private String full_name;
     private String avatar;
     private String bio;
     private Timestamp timestamp;
@@ -42,7 +38,7 @@ public class User {
         this.email = email;
         this.password = password;
         this.status = Status.OFFLINE;
-        this.fullName = "*Full Name*";
+        this.full_name = "*Full Name*";
         this.avatar = "https://files.catbox.moe/j56tfe.png";
         this.bio = "Enter Bio Here...";
         this.timestamp = Timestamp.from(Instant.now());
