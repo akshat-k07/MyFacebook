@@ -33,7 +33,6 @@ public class Post {
     public Post(String content) {
         this.content = content;
         this.timestamp = Timestamp.from(Instant.now());
-//        this.timestamp = new Timestamp(System.currentTimeMillis());
         this.private_post = false;
 
 
