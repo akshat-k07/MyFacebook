@@ -17,17 +17,23 @@ public class Comment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Long postId;
-    private Long userId;
-    private Timestamp createdAt = Timestamp.from(Instant.now());
+    private Timestamp timestamp;
+
+    @ManyToOne
+    @JoinColumn(name="user_id", nullable=false)
+    private User userId;
+
+    @ManyToOne
+    @JoinColumn(name="post_id", nullable=false)
+    private Post postId;
 
 
-    public Comment(Long user, String text, Long postId) {
-        this.userId = user;
+    public Comment(String text, Post postId, User userId) {
         this.text = text;
         this.postId = postId;
+        this.userId = userId;
+        this.timestamp = Timestamp.from(Instant.now());
     }
-
 
 
 }
