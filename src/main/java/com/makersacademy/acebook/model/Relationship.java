@@ -18,9 +18,6 @@ public class Relationship {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long sender_id;
-    private Long receiver_id;
-
     public enum Status {
         ACCEPTED,
         PENDING,
@@ -29,20 +26,20 @@ public class Relationship {
 
     @ManyToOne
     @JoinColumn(name="sender_id", nullable=false)
-    private User sender;
+    private User sender_id;
 
     @ManyToOne
     @JoinColumn(name="receiver_id", nullable=false)
-    private User receiver;
+    private User receiver_id;
 
     @Enumerated(EnumType.STRING)
     private Status status;
 
     private Timestamp timestamp;
 
-    public Relationship(User sender, User receiver, Status status) {
-        this.sender = sender;
-        this.receiver = receiver;
+    public Relationship(User sender_id, User receiver_id, Status status) {
+        this.sender_id = sender_id;
+        this.receiver_id = receiver_id;
         this.status = status;
         this.timestamp = Timestamp.from(Instant.now());
     }
