@@ -26,20 +26,20 @@ public class Relationship {
 
     @ManyToOne
     @JoinColumn(name="sender_id", nullable=false)
-    private User sender_id;
+    private User sender;
 
     @ManyToOne
     @JoinColumn(name="receiver_id", nullable=false)
-    private User receiver_id;
+    private User receiver;
 
     @Enumerated(EnumType.STRING)
     private Status status;
 
     private Timestamp timestamp;
 
-    public Relationship(User sender_id, User receiver_id, Status status) {
-        this.sender_id = sender_id;
-        this.receiver_id = receiver_id;
+    public Relationship(User sender, User receiver, Status status) {
+        this.sender = sender;
+        this.receiver = receiver;
         this.status = status;
         this.timestamp = Timestamp.from(Instant.now());
     }
