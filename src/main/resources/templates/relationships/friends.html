@@ -8,9 +8,10 @@
 <body>
     <h1>Friends</h1>
     <h3>Friend Requests</h3>
-    <p th:each="user: ${incomingFriendRequests}" th:text="${user.username}"></p>
+    <p th:each="user: ${incomingRequests}" th:text="${user.username}"></p>
     <h3>Pending Friends</h3>
     <p th:each="user: ${pendingFriends}" th:text="${user.username}"></p>
+    <a th:href="@"></a>
     <h3>Existing Friends</h3>
     <p th:each="user: ${friends}" th:text="${user.username}"></p>
 </body>
