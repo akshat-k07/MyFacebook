@@ -1,6 +1,9 @@
 <!DOCTYPE html>
     <html xmlns:th="http://www.thymeleaf.org"
-          xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5" >
+          xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5"
+          xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+          layout:decorate="~{base}">
+
     <head lang="en">
         <meta charset="UTF-8"/>
         <title>Acebook</title>
@@ -20,7 +23,9 @@
     </form>
 
     <ul th:each="post: ${posts}">
-        <li th:text="${post.content}" />
+        <li>
+            <a th:href="@{/posts/{id}(id=${post.id})}" th:text="${post.content}"></a>
+        </li>
     </ul>
 
     </body>
