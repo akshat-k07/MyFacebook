@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Post #' + ${post.id}">Post Detail</title>
+</head>
+<body>
+<h1 th:text="'Post #' + ${post.id}">Post #</h1>
+<p>
+    Posted at:
+    <span th:text="${post.timestamp}">
+        timestamp
+    </span>
+</p>
+<p th:text="${post.content}">
+    Post content goes here.
+</p>
+<a th:href="@{/posts}">Back to Posts</a>
+</body>
+</html>
