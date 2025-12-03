@@ -25,7 +25,6 @@ public class User {
     private Long id;
     private String username;
     private String email;
-    private String password;
     @Enumerated(EnumType.STRING)
     private Status status;
     private String full_name;
@@ -33,10 +32,9 @@ public class User {
     private String bio;
     private Timestamp timestamp;
 
-    public User(String email, String password) {
+    public User(String email) {
         this.username = email.substring(0, email.indexOf("@"));
         this.email = email;
-        this.password = password;
         this.status = Status.OFFLINE;
         this.full_name = "*Full Name*";
         this.avatar = "https://files.catbox.moe/j56tfe.png";

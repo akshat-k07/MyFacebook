@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${profileUser.full_name} ?: 'User Profile'"></title>
+</head>
+<body>
+<h1 th:text="${profileUser.full_name} ?: 'Unknown User'"></h1><br>
+
+<img th:src="${profileUser.avatar} ?: '/images/default_avatar.png'" alt="User Profile Picture" style="width: 150px; height: 150px;"><br>
+
+<p>Email: <span th:text="${profileUser.email}"></span></p><br>
+
+<p>Bio: <span th:text="${profileUser.bio} ?: 'No biography provided.'"></span></p><br>
+
+<p>Status: <span th:text="${profileUser.status}"></span></p>
+</body>
+</html>
