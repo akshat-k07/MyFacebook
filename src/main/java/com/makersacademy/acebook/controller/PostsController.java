@@ -29,4 +29,16 @@ public class PostsController {
         repository.save(post);
         return new RedirectView("/posts");
     }
+
+    @GetMapping("/posts/{id}")
+    public String showPost(@PathVariable Long id, Model model) {
+        Post post = repository.findById(id).orElse(null);
+        if (post == null) {
+            model.addAttribute("message", "Post not found: " + id);
+            return "posts/index";
+        }
+
+        model.addAttribute("post", post);
+        return "posts/PostPage";
+    }
 }

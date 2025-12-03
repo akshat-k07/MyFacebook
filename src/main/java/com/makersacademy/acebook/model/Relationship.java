@@ -12,7 +12,8 @@ import java.time.Instant;
 @Entity
 @Table(name = "RELATIONSHIPS")
 @NoArgsConstructor
-public class Relationship {
+public class
+Relationship {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

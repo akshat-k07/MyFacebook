@@ -5,11 +5,12 @@ import com.makersacademy.acebook.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
 
-@RestController
+@Controller
 public class UsersController {
     @Autowired
     UserRepository userRepository;
@@ -28,18 +29,24 @@ public class UsersController {
 
         return new RedirectView("/posts");
     }
+
+    @GetMapping("/users")
+    public String index(Model model) {
+        Iterable<User> users = userRepository.findAll();
+        model.addAttribute("users", users);
+        model.addAttribute("user", new User());
+        return "users/index";
+    }
+
     @GetMapping("/users/{id}")
-    public ModelAndView profile(@PathVariable Long id) {
+    public String profile(@PathVariable Long id, Model model) {
         User profileUser = userRepository.findById(id).orElse(null);
-        System.out.println(profileUser);
-        ModelAndView modelAndView = new ModelAndView("users/ProfilePage");
         if (profileUser != null) {
-            modelAndView.addObject("profileUser", profileUser);
+            model.addAttribute("profileUser", profileUser);
+            return "users/UserPage";
+        } else {
+            model.addAttribute("errorMessage", "User profile not found.");
+            return "/error/404";
         }
-        else {
-            modelAndView.setViewName("users/error/404");
-            modelAndView.addObject("errorMessage", "User profile not found.");
-        }
-        return modelAndView;
     }
 }
