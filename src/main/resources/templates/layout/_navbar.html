@@ -1,0 +1,30 @@
+<nav th:fragment="navbar"
+     class="flex justify-between items-center p-4 bg-white shadow">
+
+    <ul class="flex gap-4">
+        <li><a href="/static" class="text-blue-600">Home</a></li>
+        <li><a href="/posts" class="text-blue-600">Posts</a></li>
+
+        <li sec:authorize="isAuthenticated()">
+            <a href="/users" class="text-blue-600">Users</a>
+        </li>
+
+        <li sec:authorize="isAuthenticated()">
+            <a href="/friends" class="text-blue-600">Friends</a>
+        </li>
+    </ul>
+
+    <div class="flex gap-4 items-center">
+
+        Signed in as:
+        <span sec:authentication="principal.attributes['email']"></span>
+
+        <a sec:authorize="isAuthenticated()" href="/logout" class="text-red-500">
+            Logout
+        </a>
+
+        <a sec:authorize="isAnonymous()" href="/login" class="text-blue-600">
+            Login
+        </a>
+    </div>
+</nav>
