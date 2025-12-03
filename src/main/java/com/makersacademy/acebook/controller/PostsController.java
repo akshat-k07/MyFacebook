@@ -45,10 +45,10 @@ public class PostsController {
 
     @GetMapping("/posts/{id}")
     public String showPost(@PathVariable Long id, Model model) {
-        Post post = repository.findById(id).orElse(null);
+        Post post = postRepository.findById(id).orElse(null);
         if (post == null) {
-            model.addAttribute("message", "Post not found: " + id);
-            return "posts/index";
+            model.addAttribute("errorMessage", "Post not found: " + id);
+            return "error/404";
         }
 
         model.addAttribute("post", post);
