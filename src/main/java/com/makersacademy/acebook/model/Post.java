@@ -30,11 +30,10 @@ public class Post {
     private User user;
 
 
-    public Post(String content) {
+    public Post(String content, User user) {
         this.content = content;
         this.timestamp = Timestamp.from(Instant.now());
         this.private_post = false;
-
-
+        this.user = user;
     }
 }
