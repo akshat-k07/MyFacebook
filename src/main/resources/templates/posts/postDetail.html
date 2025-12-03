@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{base}">
+<head>
+    <title th:text="'Post #' + ${post.id}">Post Detail</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1 th:text="'Post #' + ${post.id}">Post #</h1>
+    <p>
+        Posted at:
+        <span th:text="${post.timestamp}">
+            timestamp
+        </span>
+    </p>
+    <p th:text="${post.content}">
+        Post content goes here.
+    </p>
+    <a th:href="@{/posts}">Back to Posts</a>
+</div>
+</body>
+</html>
