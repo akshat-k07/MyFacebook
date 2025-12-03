@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
 
 @RestController
@@ -21,11 +22,24 @@ public class UsersController {
                 .getPrincipal();
 
         String email = (String) principal.getAttributes().get("email");
-        String password = (String) principal.getAttributes().get("password");
         userRepository
                 .findUserByEmail(email)
-                .orElseGet(() -> userRepository.save(new User(email, password)));
+                .orElseGet(() -> userRepository.save(new User(email)));
 
         return new RedirectView("/posts");
+    }
+    @GetMapping("/users/{id}")
+    public ModelAndView profile(@PathVariable Long id) {
+        User profileUser = userRepository.findById(id).orElse(null);
+        System.out.println(profileUser);
+        ModelAndView modelAndView = new ModelAndView("users/ProfilePage");
+        if (profileUser != null) {
+            modelAndView.addObject("profileUser", profileUser);
+        }
+        else {
+            modelAndView.setViewName("users/error/404");
+            modelAndView.addObject("errorMessage", "User profile not found.");
+        }
+        return modelAndView;
     }
 }
