@@ -30,7 +30,7 @@
                     <form th:action="@{/posts}" th:object="${post}" method="post">
                         <div class="mb-3 col-4">
                             <label class="form-label">Content</label>
-                            <input type="text" class="form-control" th:field="*{content}"/>
+                            <input type="text" class="form-control" required th:field="*{content}"/>
                         </div>
 
                         <button class="btn btn-primary">Submit</button>
