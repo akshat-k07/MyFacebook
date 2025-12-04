@@ -13,12 +13,20 @@
         <button type="submit">Add Friend</button>
     </form>
 </div>
+<!--Show Edit Profile button if own profile-->
+<div th:if="${relationshipStatus == 'OWN PROFILE'}">
+    <form>
+        <button type="submit">Edit Profile</button>
+    </form>
+</div>
+<!--Show friendship status-->
 <div th:if="${relationshipStatus == 'PENDING'}">
     <button type="button" th:disabled="true">Friendship Pending</button>
 </div>
 <div th:if="${relationshipStatus == 'ACCEPTED'}">
     <p>Friends ✅</p>
 </div>
+<br>
 <!-- -->
 
 <img th:src="${profileUser.avatar} ?: '/images/default_avatar.png'" alt="User Profile Picture" style="width: 150px; height: 150px;"><br>

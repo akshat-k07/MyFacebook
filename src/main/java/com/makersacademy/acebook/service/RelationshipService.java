@@ -11,6 +11,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 @Service
@@ -77,13 +78,15 @@ public class RelationshipService {
     }
 
     public String getRelationshipToCurrentUser(Long currentUserId, Long profileUserId) {
-        Optional<Relationship> relationship = relationshipRepository.findBetweenUsers(currentUserId, profileUserId);
         String relationshipStatus;
-        if (relationship.isPresent()) {
-            relationshipStatus = String.valueOf(relationship.get().getStatus());
-        } else {
-            relationshipStatus = "NONE";
+        if (Objects.equals(currentUserId, profileUserId)) {
+            return "OWN PROFILE";
         }
-        return relationshipStatus;
+        Optional<Relationship> relationship = relationshipRepository.findBetweenUsers(currentUserId, profileUserId);
+        if (relationship.isPresent()) {
+            return String.valueOf(relationship.get().getStatus());
+        } else {
+            return "NONE";
+        }
     }
 }
