@@ -3,6 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <title th:text="${profileUser.full_name} ?: 'User Profile'"></title>
+    <style>
+
+        .button {
+
+              /* Layout and Spacing */
+              display: inline-block;
+              padding: 10px 20px;
+              margin: 8px 0;
+
+              /* Typography */
+              font-family: inherit;
+              font-weight: 600;
+              text-align: center;
+              text-decoration: none;
+
+              /* Appearance */
+              background-color: #007bff;
+              color: #ffffff;
+              border-radius: 5px;
+              cursor: pointer;
+        }
+
+        #revealCheckbox {
+            display: none; /* Hide the checkbox */
+        }
+
+        #revealCheckbox:checked + #edit-user-form {
+            display: block; /* Show the form when the checkbox is checked */
+        }
+
+        #edit-user-form {
+            display: none; /* Hide the form initially */
+        }
+    </style>
 </head>
 <body>
 <h1 th:text="${profileUser.full_name} ?: 'Unknown User'"></h1><br>
@@ -14,5 +48,22 @@
 <p>Bio: <span th:text="${profileUser.bio} ?: 'No biography provided.'"></span></p><br>
 
 <p>Status: <span th:text="${profileUser.status}"></span></p>
+
+<div th:if="${userViewingOwnProfile}">
+    <label for="revealCheckbox" class="button">Edit Profile</label>
+    <input type="checkbox" id="revealCheckbox">
+    <form id="edit-user-form">
+        <label for="name">Edit Name:</label><br>
+        <input type="text" id="name" name="name"><br><br>
+        <label for="email">Edit Email:</label><br>
+        <input type="email" id="email" name="email"><br><br>
+        <label for="bio">Edit Bio:</label><br>
+        <input type="text" id="bio" name="bio"><br><br>
+        <label for="pic">Edit Profile Picture (add URL):</label><br>
+        <input type="text" id="pic" name="pic"><br><br>
+        <input type="submit" value="Update">
+    </form>
+</div>
+
 </body>
 </html>

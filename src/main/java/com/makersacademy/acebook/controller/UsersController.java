@@ -2,18 +2,25 @@ package com.makersacademy.acebook.controller;
 
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.UserRepository;
+import com.makersacademy.acebook.service.AuthService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.view.RedirectView;
+
+import java.util.Objects;
 
 @Controller
 public class UsersController {
     @Autowired
     UserRepository userRepository;
+    @Autowired
+    AuthService authService;    // Contains getCurrentUser method
 
     @GetMapping("/users/after-login")
     public RedirectView afterLogin() {
@@ -41,8 +48,17 @@ public class UsersController {
     @GetMapping("/users/{id}")
     public String profile(@PathVariable Long id, Model model) {
         User profileUser = userRepository.findById(id).orElse(null);
+        User currentUser = authService.getCurrentUser()
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED,
+                        "User not authenticated or found in the system."
+                ));
         if (profileUser != null) {
-            model.addAttribute("profileUser", profileUser);
+
+            boolean userViewingOwnProfile = Objects.equals(currentUser.getId(), profileUser.getId());
+
+            model.addAttribute( "profileUser", profileUser);
+            model.addAttribute( "userViewingOwnProfile", userViewingOwnProfile);
             return "users/UserPage";
         } else {
             model.addAttribute("errorMessage", "User profile not found.");
