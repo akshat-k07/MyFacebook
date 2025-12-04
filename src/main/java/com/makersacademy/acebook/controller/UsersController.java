@@ -54,7 +54,7 @@ public class UsersController {
             User currentUser = authService.getCurrentUser().orElseThrow(
                     () -> new RuntimeException("Current user not found")
             );
-            boolean userViewingOwnProfile = Objects.equals(currentUser.getId(), profileUser.getId());
+            boolean userViewingOwnProfile = Objects.equals(currentUser, profileUser);
             model.addAttribute( "profileUser", profileUser);
             model.addAttribute( "userViewingOwnProfile", userViewingOwnProfile);
             return "users/UserPage";
