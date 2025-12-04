@@ -8,7 +8,17 @@
 <body>
     <h1>Friends</h1>
     <h3>Friend Requests</h3>
-    <p th:each="user: ${incomingRequests}" th:text="${user.username}"></p>
+    <table>
+        <tr th:each="user: ${incomingRequests}">
+            <td th:text="${user.username}"></td>
+            <td>
+                <form th:action="@{/friends/{id}(id=${user.id})}" method="post">
+                    <button type="submit">Accept</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+
     <h3>Pending Friends</h3>
     <p th:each="user: ${pendingFriends}" th:text="${user.username}"></p>
     <h3>Existing Friends</h3>
