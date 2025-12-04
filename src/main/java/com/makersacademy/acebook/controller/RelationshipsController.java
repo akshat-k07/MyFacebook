@@ -9,6 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
@@ -25,15 +27,19 @@ public class RelationshipsController {
     AuthService authService;    // Contains getCurrentUser method
 
     @Autowired
-    RelationshipService relationshipService;    // Contains getFriendsData method
+    RelationshipService relationshipService;    // Contains getFriendsData and acceptRelationship methods
 
-    @GetMapping("/friends")
-    public String getFriendsPage(Model model) {
-        User currentUser = authService.getCurrentUser()
+    private User getCurrentUser() {
+        return authService.getCurrentUser()
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.UNAUTHORIZED,
                         "User not authenticated or found in the system."
                 ));
+    }
+
+    @GetMapping("/friends")
+    public String getFriendsPage(Model model) {
+        User currentUser = getCurrentUser();
         // Get FriendsData object for current user and assign to data variable
         RelationshipService.FriendsData data = relationshipService.getFriendsData(currentUser);
 
@@ -42,5 +48,14 @@ public class RelationshipsController {
         model.addAttribute("incomingRequests", data.requests());
 
         return "relationships/friends";
+    }
+
+    @PostMapping("/friends/{id}")
+    public String acceptFriendRequest(@PathVariable("id") Long friendUserId) {
+        User currentUser = getCurrentUser();
+        System.out.println("Current User: " + currentUser.getId());
+        System.out.println("Other User: " + friendUserId);
+        relationshipService.acceptRelationship(currentUser.getId(), friendUserId); // update status to 'ACCEPTED'
+        return "redirect:/friends";
     }
 }

@@ -4,7 +4,9 @@ import com.makersacademy.acebook.model.Relationship;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.RelationshipRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -48,5 +50,15 @@ public class RelationshipService {
             }
         }
         return new FriendsData(friends, pending, requests);
+    }
+
+    public void acceptRelationship(Long currentUserId, Long friendUserId) {
+        Relationship relationship = relationshipRepository.findBySenderIdAndReceiverId(friendUserId, currentUserId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Incoming friend request not found."
+                ));
+        relationship.setStatus(Relationship.Status.ACCEPTED);
+        relationshipRepository.save(relationship);
     }
 }
