@@ -9,4 +9,5 @@ import java.util.Optional;
 
 public interface RelationshipRepository extends CrudRepository<Relationship, Long> {
     List<Relationship> findBySenderIdOrReceiverId(Long senderId, Long receiverId);
+    Optional<Relationship> findBySenderIdAndReceiverId(Long senderId, Long receiverId);
 }

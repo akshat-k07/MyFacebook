@@ -1,11 +1,12 @@
 package com.makersacademy.acebook.model;
 
 import jakarta.persistence.*;
+// Import for List and initialize it
+import java.util.ArrayList;
+import java.util.List;
 
 import lombok.Data;
-import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.sql.Timestamp;
 import java.time.Instant;
@@ -29,6 +30,9 @@ public class Post {
     private User user;
 
     private String imagePath;
+    @OneToMany(mappedBy = "post")
+    private List<Comment> comments = new ArrayList<>();
+
 
     public Post(String content, User user) {
         this.content = content;

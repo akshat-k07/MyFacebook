@@ -1,0 +1,78 @@
+<nav th:fragment="navbar"
+     class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-2">
+
+    <div class="container-fluid d-flex justify-content-between align-items-center  mx-5">
+
+        <!-- LEFT SECTION -->
+        <div class="d-flex align-items-center gap-3">
+
+            <!-- Acebook logo-->
+            <a href="/posts" class="navbar-brand">
+                <img src="/images/acebook-logo.png" alt="Avatar" class="logo">
+            </a>
+
+            <!-- Search bar? -->
+            <form class="d-none d-md-flex">
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-0 rounded-start">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" class="form-control bg-light border-0"
+                           placeholder="Search">
+                </div>
+            </form>
+
+        </div>
+
+        <!-- MIDDLE site nav links-->
+        <ul class="navbar-nav mx-auto  d-none d-lg-flex gap-4 fs-5 fw-semibold">
+
+    <li class="nav-item">
+        <a class="nav-link text-secondary" href="/posts">
+            Home
+        </a>
+    </li>
+
+    <li class="nav-item" sec:authorize="isAuthenticated()">
+        <a class="nav-link text-secondary" href="/users">
+            Users
+        </a>
+    </li>
+
+    <li class="nav-item" sec:authorize="isAuthenticated()">
+        <a class="nav-link text-secondary" href="/friends">
+            Friends
+        </a>
+    </li>
+
+</ul>
+
+
+        <!-- RIGHT SECTION -->
+        <div class="d-flex align-items-center gap-3">
+
+            <!-- avatar with pill notification -->
+            <div class="d-none d-md-block small position-relative">
+                <img src="/images/avatar.png" alt="Avatar" class="avatar">
+                <span class="position-absolute top-0 start-100 translate-middle badge bg-danger rounded-pill mt-2 me-3">
+                    7
+                </span>
+                </div>
+
+            <!-- Logout / Login -->
+            <a sec:authorize="isAuthenticated()"
+               href="/logout"
+               class="btn btn-outline-danger btn-sm">
+                Logout
+            </a>
+
+            <a sec:authorize="isAnonymous()"
+               href="/login"
+               class="btn btn-outline-primary btn-sm">
+                Login
+            </a>
+
+        </div>
+
+    </div>
+</nav>

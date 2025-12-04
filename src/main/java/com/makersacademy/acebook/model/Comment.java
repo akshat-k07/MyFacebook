@@ -1,6 +1,12 @@
 package com.makersacademy.acebook.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -17,21 +23,21 @@ public class Comment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Timestamp timestamp;
+    private Timestamp timestamp = Timestamp.from(Instant.now()); // Initialized here
 
     @ManyToOne
     @JoinColumn(name="user_id", nullable=false)
-    private User userId;
+    private User user;
 
     @ManyToOne
     @JoinColumn(name="post_id", nullable=false)
-    private Post postId;
+    private Post post;
 
 
-    public Comment(String text, Post postId, User userId) {
+    public Comment(String text, Post post, User user) {
         this.text = text;
-        this.postId = postId;
-        this.userId = userId;
+        this.post = post;
+        this.user = user;
         this.timestamp = Timestamp.from(Instant.now());
     }
 }

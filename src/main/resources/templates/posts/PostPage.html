@@ -4,7 +4,10 @@
     <title th:text="'Post #' + ${post.id}">Post Detail</title>
 </head>
 <body>
-<div>
+<div th:if="${errorMessage}" class="alert alert-danger">
+        <p th:text="${errorMessage}"></p>
+    </div>
+
     <h1 th:text="'Post #' + ${post.id}">Post #</h1>
     <p>
         Posted by:
@@ -12,11 +15,11 @@
     </p>
     <p>
         Posted at:
-        <span th:text="${post.timestamp}">
-            timestamp
-        </span>
+        <span th:text="${post.timestamp}">timestamp</span>
+        by:
+        <span th:text="${post.user.username}">user</span>
     </p>
-    <p th:text="${post.content}">
+    <p class="post-content" th:text="${post.content}">
         Post content goes here.
     </p>
 <!--    <div class="detail-image">-->
@@ -27,6 +30,42 @@
              th:src="${post.imagePath}"
              alt="Post image" style="max-width: 300px; height: auto;">
     </div>
+
+    <hr/>
+
+    <h3>Add a Comment</h3>
+    <form th:action="@{/posts/{id}(id=${post.id})}"
+          th:object="${comment}"
+          method="post"
+          class="new-comment-form">
+
+        <label for="comment-text">
+            <textarea id="comment-text" th:field="*{text}" placeholder="Write a comment..." required></textarea>
+        </label>
+        <button type="submit">Add Comment</button>
+    </form>
+
+    <hr/>
+
+    <h3>Comments (<span th:text="${#lists.size(post.comments)}">0</span>)</h3>
+    <div th:if="${post.comments != null and not #lists.isEmpty(post.comments)}" class="comments-list">
+        <div th:each="existingComment : ${post.comments}" class="comment-item">
+            <p>
+                <span th:text="${existingComment.text}">This is a comment.</span>
+            </p>
+            <small>
+                Posted by:
+                <span th:text="${existingComment.user.username}">Commenter Name</span>
+                at
+                <span th:text="${existingComment.timestamp}">time</span>
+            </small>
+            <br/>
+        </div>
+    </div>
+    <div th:unless="${post.comments != null and not #lists.isEmpty(post.comments)}">
+        <p>No comments yet. Be the first!</p>
+    </div>
+
     <a th:href="@{/posts}">Back to Posts</a>
 </div>
 </body>
