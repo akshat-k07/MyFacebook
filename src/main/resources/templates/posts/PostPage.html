@@ -9,6 +9,10 @@
 <div layout:fragment="content">
     <h1 th:text="'Post #' + ${post.id}">Post #</h1>
     <p>
+        Posted by:
+        <span th:text="${post.user.email}">user@example.com</span>
+    </p>
+    <p>
         Posted at:
         <span th:text="${post.timestamp}">
             timestamp

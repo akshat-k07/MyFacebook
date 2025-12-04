@@ -50,7 +50,6 @@ public class PostsController {
             model.addAttribute("errorMessage", "Post not found: " + id);
             return "error/404";
         }
-
         model.addAttribute("post", post);
         return "posts/PostPage";
     }
