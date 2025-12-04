@@ -22,25 +22,14 @@
         <div class="row justify-content-center">
             <div class="col-lg-8 col-md-9 col-sm-11">
 
-<a th:href="@{/posts/new}">Create New Post</a>
-
-    <ul th:each="post: ${posts}">
-        <li>
-            <a th:href="@{/posts/{id}(id=${post.id})}" th:text="${post.content}"></a>
-        </li>
-    </ul>
                 <div class="bg-white p-4 rounded shadow-sm" layout:fragment="content">
 
                     <h1 class="mt-2">Posts</h1>
 
-                    <form th:action="@{/posts}" th:object="${post}" method="post">
-                        <div class="mb-3 col-4">
-                            <label class="form-label">Content</label>
-                            <input type="text" class="form-control" required th:field="*{content}"/>
-                        </div>
-
-                        <button class="btn btn-primary">Submit</button>
-                        <button type="reset" class="btn btn-secondary">Reset</button>
+                    <form th:action="@{/posts/new}" method="get">
+                        <button type="submit">
+                            Create New Post
+                        </button>
                     </form>
 
                     <ul class="mt-4" th:each="post : ${posts}">
