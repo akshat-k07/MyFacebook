@@ -1,17 +1,17 @@
 <nav th:fragment="navbar"
      class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-2">
 
-    <div class="container-fluid d-flex justify-content-between align-items-center">
+    <div class="container-fluid d-flex justify-content-between align-items-center  mx-5">
 
         <!-- LEFT SECTION -->
         <div class="d-flex align-items-center gap-3">
 
-            <!-- (Fake) Facebook Icon / Your Home link -->
+            <!-- Acebook logo-->
             <a href="/posts" class="navbar-brand">
                 <img src="/images/acebook-logo.png" alt="Avatar" class="logo">
             </a>
 
-            <!-- Search bar -->
+            <!-- Search bar? -->
             <form class="d-none d-md-flex">
                 <div class="input-group">
                     <span class="input-group-text bg-light border-0 rounded-start">
@@ -24,7 +24,7 @@
 
         </div>
 
-        <!-- MIDDLE (Your navigation links as Facebook-style tabs) -->
+        <!-- MIDDLE site nav links-->
         <ul class="navbar-nav mx-auto  d-none d-lg-flex gap-4 fs-5 fw-semibold">
 
     <li class="nav-item">
@@ -51,9 +51,7 @@
         <!-- RIGHT SECTION -->
         <div class="d-flex align-items-center gap-3">
 
-            <!-- Notifications (example) -->
-
-            <!-- Signed in message -->
+            <!-- avatar with pill notification -->
             <div class="d-none d-md-block small position-relative">
                 <img src="/images/avatar.png" alt="Avatar" class="avatar">
                 <span class="position-absolute top-0 start-100 translate-middle badge bg-danger rounded-pill mt-2 me-3">
