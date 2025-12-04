@@ -1,12 +1,10 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{base}">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title th:text="'Post #' + ${post.id}">Post Detail</title>
 </head>
 <body>
-<div layout:fragment="content">
+<div>
     <h1 th:text="'Post #' + ${post.id}">Post #</h1>
     <p>
         Posted by:
