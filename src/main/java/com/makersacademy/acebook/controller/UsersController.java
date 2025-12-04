@@ -47,21 +47,20 @@ public class UsersController {
 
     @GetMapping("/users/{id}")
     public String profile(@PathVariable Long id, Model model) {
-        User profileUser = userRepository.findById(id).orElse(null);
-        User currentUser = authService.getCurrentUser()
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.UNAUTHORIZED,
-                        "User not authenticated or found in the system."
-                ));
-        if (profileUser != null) {
-
+        try{
+            User profileUser = userRepository.findById(id).orElseThrow(
+                    () -> new RuntimeException("User profile not found")
+            );
+            User currentUser = authService.getCurrentUser().orElseThrow(
+                    () -> new RuntimeException("Current user not found")
+            );
             boolean userViewingOwnProfile = Objects.equals(currentUser.getId(), profileUser.getId());
-
             model.addAttribute( "profileUser", profileUser);
             model.addAttribute( "userViewingOwnProfile", userViewingOwnProfile);
             return "users/UserPage";
-        } else {
-            model.addAttribute("errorMessage", "User profile not found.");
+        }
+        catch (Exception error) {
+            model.addAttribute("errorMessage", error.getMessage());
             return "/error/404";
         }
     }
