@@ -24,11 +24,11 @@ public class Post {
     private Timestamp timestamp;
     private Boolean private_post;
 
-
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
 
+    private String imagePath;
 
     public Post(String content, User user) {
         this.content = content;

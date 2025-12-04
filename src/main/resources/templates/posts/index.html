@@ -1,9 +1,6 @@
 <!DOCTYPE html>
     <html xmlns:th="http://www.thymeleaf.org"
-          xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5"
-          xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-          layout:decorate="~{base}">
-
+          xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
     <head lang="en">
         <meta charset="UTF-8"/>
         <title>Acebook</title>
@@ -21,6 +18,8 @@
     <p>Content: <input type="text" th:field="*{content}" /></p>
     <p><input type="submit" value="Submit" /> <input type="reset" value="Reset" /></p>
 </form>
+
+<a th:href="@{/posts/new}">Create New Post</a>
 
     <ul th:each="post: ${posts}">
         <li>

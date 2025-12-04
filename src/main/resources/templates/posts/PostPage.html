@@ -19,6 +19,14 @@
     <p th:text="${post.content}">
         Post content goes here.
     </p>
+<!--    <div class="detail-image">-->
+<!--        <img th:if="${post.imagePath != null and !#strings.isEmpty(post.imagePath)}" th:src="@{/img/{file}(file=${post.imagePath})}" alt="Space image">-->
+<!--    </div>-->
+    <div>
+        <img th:if="${post.imagePath}"
+             th:src="${post.imagePath}"
+             alt="Post image" style="max-width: 300px; height: auto;">
+    </div>
     <a th:href="@{/posts}">Back to Posts</a>
 </div>
 </body>
