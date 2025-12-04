@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-    <html xmlns:th="http://www.thymeleaf.org">
 
     <head lang="en">
         <meta charset="UTF-8"/>
@@ -23,6 +22,13 @@
         <div class="row justify-content-center">
             <div class="col-lg-8 col-md-9 col-sm-11">
 
+<a th:href="@{/posts/new}">Create New Post</a>
+
+    <ul th:each="post: ${posts}">
+        <li>
+            <a th:href="@{/posts/{id}(id=${post.id})}" th:text="${post.content}"></a>
+        </li>
+    </ul>
                 <div class="bg-white p-4 rounded shadow-sm" layout:fragment="content">
 
                     <h1 class="mt-2">Posts</h1>
