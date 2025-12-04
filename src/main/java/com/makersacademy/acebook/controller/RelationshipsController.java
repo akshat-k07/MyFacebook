@@ -3,6 +3,7 @@ package com.makersacademy.acebook.controller;
 import com.makersacademy.acebook.model.Relationship;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.RelationshipRepository;
+import com.makersacademy.acebook.repository.UserRepository;
 import com.makersacademy.acebook.service.RelationshipService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -50,12 +51,17 @@ public class RelationshipsController {
         return "relationships/friends";
     }
 
-    @PostMapping("/friends/{id}")
+    @PostMapping("/friends/{id}/accept")
     public String acceptFriendRequest(@PathVariable("id") Long friendUserId) {
         User currentUser = getCurrentUser();
-        System.out.println("Current User: " + currentUser.getId());
-        System.out.println("Other User: " + friendUserId);
         relationshipService.acceptRelationship(currentUser.getId(), friendUserId); // update status to 'ACCEPTED'
         return "redirect:/friends";
+    }
+
+    @PostMapping("/friends/{id}/request")
+    public String addFriend(@PathVariable("id") Long friendUserId) {
+        User currentUser = getCurrentUser();
+        relationshipService.requestRelationship(currentUser, friendUserId);
+        return "redirect:/users/" + friendUserId;
     }
 }

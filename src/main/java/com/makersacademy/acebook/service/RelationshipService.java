@@ -3,6 +3,7 @@ package com.makersacademy.acebook.service;
 import com.makersacademy.acebook.model.Relationship;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.RelationshipRepository;
+import com.makersacademy.acebook.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -10,11 +11,15 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 
 @Service
 public class RelationshipService {
     @Autowired
     RelationshipRepository relationshipRepository;
+    @Autowired
+    UserRepository userRepository;
 
     // Java record = shorthand for a data transfer object class
     public record FriendsData(
@@ -60,5 +65,28 @@ public class RelationshipService {
                 ));
         relationship.setStatus(Relationship.Status.ACCEPTED);
         relationshipRepository.save(relationship);
+    }
+
+    public void requestRelationship(User currentUser, Long friendUserId) {
+        User requestedFriend = userRepository.findById(friendUserId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "User receiving friend request not found."
+                ));
+        Relationship newRelationship = new Relationship(currentUser, requestedFriend, Relationship.Status.PENDING);
+        relationshipRepository.save(newRelationship);
+    }
+
+    public String getRelationshipToCurrentUser(Long currentUserId, Long profileUserId) {
+        String relationshipStatus;
+        if (Objects.equals(currentUserId, profileUserId)) {
+            return "OWN PROFILE";
+        }
+        Optional<Relationship> relationship = relationshipRepository.findBetweenUsers(currentUserId, profileUserId);
+        if (relationship.isPresent()) {
+            return String.valueOf(relationship.get().getStatus());
+        } else {
+            return "NONE";
+        }
     }
 }
