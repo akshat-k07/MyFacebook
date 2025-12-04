@@ -1,5 +1,6 @@
 package com.makersacademy.acebook.controller;
 
+import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.makersacademy.acebook.service.AuthService;
@@ -63,5 +64,17 @@ public class UsersController {
             model.addAttribute("errorMessage", error.getMessage());
             return "/error/404";
         }
+    }
+
+    @PostMapping("/users/new")
+    public RedirectView updateUser(@ModelAttribute User updatedUser) {
+        User user = userRepository.findById(updatedUser.getId())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        user.setFull_name(updatedUser.getFull_name());
+        user.setEmail(updatedUser.getEmail());
+        user.setBio(updatedUser.getBio());
+        user.setAvatar(updatedUser.getAvatar());
+        userRepository.save(user);
+        return new RedirectView("/users/"+user.getId());
     }
 }
