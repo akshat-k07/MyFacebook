@@ -27,14 +27,6 @@ public class UsersController {
     @Autowired
     RelationshipService relationshipService;    // Contains getFriendsData and acceptRelationship methods
 
-    private User getCurrentUser() {
-        return authService.getCurrentUser()
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.UNAUTHORIZED,
-                        "User not authenticated or found in the system."
-                ));
-    }
-
     @GetMapping("/users/after-login")
     public RedirectView afterLogin() {
         DefaultOidcUser principal = (DefaultOidcUser) SecurityContextHolder
@@ -59,17 +51,17 @@ public class UsersController {
     }
 
     @GetMapping("/users/{id}")
-    public String profile(@PathVariable Long id, Model model) {
+    public String profile(@PathVariable("id") Long profileUserId, Model model) {
         try{
-            User profileUser = userRepository.findById(id).orElseThrow(
+            User profileUser = userRepository.findById(profileUserId).orElseThrow(
                     () -> new RuntimeException("User profile not found")
             );
             User currentUser = authService.getCurrentUser().orElseThrow(
                     () -> new RuntimeException("Current user not found")
             );
-            boolean userViewingOwnProfile = Objects.equals(currentUser, profileUser);
+            String relationshipStatus = relationshipService.getRelationshipToCurrentUser(currentUser.getId(), profileUserId);
+            model.addAttribute("relationshipStatus", relationshipStatus);
             model.addAttribute( "profileUser", profileUser);
-            model.addAttribute( "userViewingOwnProfile", userViewingOwnProfile);
             return "users/UserPage";
         }
         catch (Exception error) {

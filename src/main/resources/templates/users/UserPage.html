@@ -71,7 +71,7 @@
 
 <p>Status: <span th:text="${profileUser.status}"></span></p>
 
-<div th:if="${userViewingOwnProfile}">
+<div th:if="${relationshipStatus == 'OWN PROFILE'}">
     <label for="revealCheckbox" class="button">Edit Profile</label>
     <input type="checkbox" id="revealCheckbox">
     <form method="post" id="edit-user-form" th:action="@{/users/new}" th:object="${user}">
