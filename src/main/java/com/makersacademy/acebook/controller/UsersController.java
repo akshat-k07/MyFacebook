@@ -1,6 +1,8 @@
 package com.makersacademy.acebook.controller;
 
+import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
+import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.makersacademy.acebook.service.AuthService;
 import com.makersacademy.acebook.service.RelationshipService;
@@ -14,6 +16,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.view.RedirectView;
 
+import java.util.List;
+
 @Controller
 public class UsersController {
     @Autowired
@@ -24,6 +28,8 @@ public class UsersController {
 
     @Autowired
     RelationshipService relationshipService;    // Contains getFriendsData and acceptRelationship methods
+    @Autowired
+    private PostRepository postRepository;
 
     private User getCurrentUser() {
         return authService.getCurrentUser()
@@ -64,6 +70,8 @@ public class UsersController {
             model.addAttribute("profileUser", profileUser);
             String relationshipStatus = relationshipService.getRelationshipToCurrentUser(currentUser.getId(), profileUserId);
             model.addAttribute("relationshipStatus", relationshipStatus);
+            List<Post> userPosts = postRepository.findByUserIdOrderByTimestampDesc(profileUserId);
+            model.addAttribute("posts", userPosts);
             return "users/UserPage";
         } else {
             model.addAttribute("errorMessage", "User profile not found.");
