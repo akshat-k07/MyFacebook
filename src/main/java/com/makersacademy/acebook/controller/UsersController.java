@@ -25,9 +25,6 @@ public class UsersController {
     AuthService authService;    // Contains getCurrentUser method
 
     @Autowired
-    AuthService authService;    // Contains getCurrentUser method
-
-    @Autowired
     RelationshipService relationshipService;    // Contains getFriendsData and acceptRelationship methods
 
     private User getCurrentUser() {
