@@ -71,6 +71,21 @@
 
 <p>Status: <span th:text="${profileUser.status}"></span></p>
 
+<h4>Posts by <span th:text="${profileUser.email}">user</span></h4>
+
+<div th:if="${#lists.isEmpty(posts)}">
+    <p>This user hasn’t posted anything yet.</p>
+</div>
+
+<ul th:if="${!#lists.isEmpty(posts)}">
+    <li th:each="post : ${posts}">
+        <a th:href="@{/posts/{id}(id=${post.id})}"
+           th:text="${post.content}"></a><br>
+    </li>
+</ul>
+
+
+<a th:href="@{/users}">Back to Users</a>
 <div th:if="${relationshipStatus == 'OWN PROFILE'}">
     <label for="revealCheckbox" class="button">Edit Profile</label>
     <input type="checkbox" id="revealCheckbox">

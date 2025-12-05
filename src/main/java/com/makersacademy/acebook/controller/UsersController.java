@@ -2,6 +2,7 @@ package com.makersacademy.acebook.controller;
 
 import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
+import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.makersacademy.acebook.service.AuthService;
 import com.makersacademy.acebook.service.RelationshipService;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.view.RedirectView;
 
+import java.util.List;
 import java.util.Objects;
 
 @Controller
@@ -26,6 +28,8 @@ public class UsersController {
 
     @Autowired
     RelationshipService relationshipService;    // Contains getFriendsData and acceptRelationship methods
+    @Autowired
+    private PostRepository postRepository;
 
     @GetMapping("/users/after-login")
     public RedirectView afterLogin() {
@@ -61,6 +65,8 @@ public class UsersController {
             );
             String relationshipStatus = relationshipService.getRelationshipToCurrentUser(currentUser.getId(), profileUserId);
             model.addAttribute("relationshipStatus", relationshipStatus);
+            List<Post> userPosts = postRepository.findByUserIdOrderByTimestampDesc(profileUserId);
+            model.addAttribute("posts", userPosts);
             model.addAttribute( "profileUser", profileUser);
             return "users/UserPage";
         }
