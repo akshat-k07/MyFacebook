@@ -33,14 +33,14 @@ public class FormRelationshipsTest {
         driver.get("http://localhost:8080/");
     }
 
-//    @Test
-//    public void addedFriendAppearsAsPending() {
-//        login();
-//        driver.get("http://localhost:8080/users/1");
-//        driver.findElement(By.id("add-friend-btn")).click();
-//        String relationshipStatus = driver.findElement(By.id("pending-btn")).getText();
-//        Assert.assertEquals("Friendship Pending", relationshipStatus);
-//    }
+    @Test
+    public void addedFriendAppearsAsPending() {
+        login("test@testing.com", "Password!23");
+        driver.get("http://localhost:8080/users/1");
+        driver.findElement(By.id("add-friend-btn")).click();
+        String relationshipStatus = driver.findElement(By.id("pending-btn")).getText();
+        Assert.assertEquals("Friendship Pending", relationshipStatus);
+    }
 
 //    @Test
 //    public void acceptedFriendAppearsAsFriend() {
