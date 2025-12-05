@@ -26,6 +26,7 @@ public class SignUpTest {
         driver.close();
     }
 
+    // TODO this will keep spamming users into the test database every time its run.
     @Test
     public void successfulSignUpAlsoLogsInUser() {
         String email = faker.name().username() + "@email.com";
