@@ -17,12 +17,12 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.view.RedirectView;
 
 import java.util.List;
+import java.util.Objects;
 
 @Controller
 public class UsersController {
     @Autowired
     UserRepository userRepository;
-
     @Autowired
     AuthService authService;    // Contains getCurrentUser method
 
@@ -30,14 +30,6 @@ public class UsersController {
     RelationshipService relationshipService;    // Contains getFriendsData and acceptRelationship methods
     @Autowired
     private PostRepository postRepository;
-
-    private User getCurrentUser() {
-        return authService.getCurrentUser()
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.UNAUTHORIZED,
-                        "User not authenticated or found in the system."
-                ));
-    }
 
     @GetMapping("/users/after-login")
     public RedirectView afterLogin() {
@@ -64,18 +56,35 @@ public class UsersController {
 
     @GetMapping("/users/{id}")
     public String profile(@PathVariable("id") Long profileUserId, Model model) {
-        User profileUser = userRepository.findById(profileUserId).orElse(null);
-        User currentUser = getCurrentUser();
-        if (profileUser != null) {
-            model.addAttribute("profileUser", profileUser);
+        try{
+            User profileUser = userRepository.findById(profileUserId).orElseThrow(
+                    () -> new RuntimeException("User profile not found")
+            );
+            User currentUser = authService.getCurrentUser().orElseThrow(
+                    () -> new RuntimeException("Current user not found")
+            );
             String relationshipStatus = relationshipService.getRelationshipToCurrentUser(currentUser.getId(), profileUserId);
             model.addAttribute("relationshipStatus", relationshipStatus);
             List<Post> userPosts = postRepository.findByUserIdOrderByTimestampDesc(profileUserId);
             model.addAttribute("posts", userPosts);
+            model.addAttribute( "profileUser", profileUser);
             return "users/UserPage";
-        } else {
-            model.addAttribute("errorMessage", "User profile not found.");
+        }
+        catch (Exception error) {
+            model.addAttribute("errorMessage", error.getMessage());
             return "/error/404";
         }
+    }
+
+    @PostMapping("/users/new")
+    public RedirectView updateUser(@ModelAttribute User updatedUser) {
+        User user = userRepository.findById(updatedUser.getId())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        user.setFull_name(updatedUser.getFull_name());
+        user.setEmail(updatedUser.getEmail());
+        user.setBio(updatedUser.getBio());
+        user.setAvatar(updatedUser.getAvatar());
+        userRepository.save(user);
+        return new RedirectView("/users/"+user.getId());
     }
 }

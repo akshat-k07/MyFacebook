@@ -3,6 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <title th:text="${profileUser.full_name} ?: 'User Profile'"></title>
+    <style>
+
+        .button {
+
+              /* Layout and Spacing */
+              display: inline-block;
+              padding: 10px 20px;
+              margin: 8px 0;
+
+              /* Typography */
+              font-family: inherit;
+              font-weight: 600;
+              text-align: center;
+              text-decoration: none;
+
+              /* Appearance */
+              background-color: #007bff;
+              color: #ffffff;
+              border-radius: 5px;
+              cursor: pointer;
+        }
+
+        #revealCheckbox {
+            display: none; /* Hide the checkbox */
+        }
+
+        #revealCheckbox:checked + #edit-user-form {
+            display: block; /* Show the form when the checkbox is checked */
+        }
+
+        #edit-user-form {
+            display: none; /* Hide the form initially */
+        }
+    </style>
 </head>
 <body>
 <h1 th:text="${profileUser.full_name} ?: 'Unknown User'"></h1><br>
@@ -31,9 +65,9 @@
 
 <img th:src="${profileUser.avatar} ?: '/images/default_avatar.png'" alt="User Profile Picture" style="width: 150px; height: 150px;"><br>
 
-<p>Email: <span th:text="${profileUser.email}"></span></p><br>
+<p>Email: <span class="seltest_email" th:text="${profileUser.email}"></span></p><br>
 
-<p>Bio: <span th:text="${profileUser.bio} ?: 'No biography provided.'"></span></p><br>
+<p>Bio: <span class="seltest_bio" th:text="${profileUser.bio} ?: 'No biography provided.'"></span></p><br>
 
 <p>Status: <span th:text="${profileUser.status}"></span></p>
 
@@ -52,5 +86,22 @@
 
 
 <a th:href="@{/users}">Back to Users</a>
+<div th:if="${relationshipStatus == 'OWN PROFILE'}">
+    <label for="revealCheckbox" class="button">Edit Profile</label>
+    <input type="checkbox" id="revealCheckbox">
+    <form method="post" id="edit-user-form" th:action="@{/users/new}" th:object="${user}">
+        <input type="hidden" name="id" th:value="${profileUser.id}">
+        <label for="name" >Edit Name:</label><br>
+        <input required type="text" id="name" name="full_name" th:value="${profileUser.full_name}"><br><br>
+        <label for="email">Edit Email:</label><br>
+        <input required type="email" id="email" name="email" th:value="${profileUser.email}"><br><br>
+        <label for="bio">Edit Bio:</label><br>
+        <input required type="text" id="bio" name="bio" th:value="${profileUser.bio}"><br><br>
+        <label for="pic">Edit Profile Picture (add URL):</label><br>
+        <input required type="text" id="pic" name="avatar" th:value="${profileUser.avatar}"><br><br>
+        <input id="submit" type="submit" value="Update">
+    </form>
+</div>
+
 </body>
 </html>
