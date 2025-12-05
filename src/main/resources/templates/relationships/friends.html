@@ -24,7 +24,7 @@
             <td th:text="${user.username}"></td>
             <td>
                 <form th:action="@{/friends/{id}/accept(id=${user.id})}" method="post">
-                    <button type="submit">Accept</button>
+                    <button th:id="'accept-' + ${user.id}" type="submit">Accept</button>
                 </form>
             </td>
         </tr>
