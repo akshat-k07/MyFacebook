@@ -1,16 +1,29 @@
 package com.makersacademy.acebook.controller;
 
+import com.makersacademy.acebook.model.Comment;
 import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
+import com.makersacademy.acebook.repository.CommentRepository;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
+import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.view.RedirectView;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.UUID;
 
 @Controller
 public class PostsController {
@@ -19,6 +32,49 @@ public class PostsController {
     PostRepository postRepository;
     @Autowired
     UserRepository userRepository;
+    @Autowired
+    CommentRepository commentRepository;
+
+    @GetMapping("/posts/new")
+    public String showNewPostForm() {
+        return "posts/new";
+    }
+
+    @PostMapping("/posts/new")
+    public RedirectView handleNewPost(@RequestParam("content") String content,
+                                      @RequestParam(value = "imageFile", required = false) MultipartFile imageFile,
+                                      @AuthenticationPrincipal OidcUser oidcUser) throws IOException {
+
+        String email = oidcUser.getEmail();
+        User user = userRepository.findUserByEmail(email)
+                .orElseGet(() -> {
+                    User newUser = new User();
+                    newUser.setEmail(email);
+                    return userRepository.save(newUser);
+                });
+        String imagePath = null;
+
+        if (imageFile != null && !imageFile.isEmpty()) {
+            Path uploadDir = Paths.get("uploads")
+                    .toAbsolutePath()
+                    .normalize();
+            Files.createDirectories(uploadDir);
+            String originalFilename = imageFile.getOriginalFilename();
+            String extension = "";
+            if (originalFilename != null && originalFilename.contains(".")) {
+                extension = originalFilename.substring(originalFilename.lastIndexOf("."));
+            }
+            String newFilename = UUID.randomUUID().toString() + extension;
+            Path targetPath = uploadDir.resolve(newFilename);
+            Files.copy(imageFile.getInputStream(), targetPath, StandardCopyOption.REPLACE_EXISTING);
+            imagePath = "/uploads/" + newFilename;
+        }
+        Post post = new Post(content, user);
+        post.setImagePath(imagePath);
+
+        postRepository.save(post);
+        return new RedirectView("/posts", true);
+    }
 
     @GetMapping("/posts")
     public String index(Model model) {
@@ -27,7 +83,7 @@ public class PostsController {
         model.addAttribute("post", new Post());
         return "posts/index";
     }
-
+    
     @PostMapping("/posts")
     public RedirectView create(@ModelAttribute Post post) {
         DefaultOidcUser principal = (DefaultOidcUser) SecurityContextHolder
@@ -50,8 +106,8 @@ public class PostsController {
             model.addAttribute("errorMessage", "Post not found: " + id);
             return "error/404";
         }
-
         model.addAttribute("post", post);
+        model.addAttribute("comment", new Comment());
         return "posts/PostPage";
     }
 }

@@ -8,3 +8,17 @@
     text-align: left;
     margin-bottom: 0.5rem;;
 }
+
+.avatar {
+    vertical-align: middle;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+ }
+
+.logo {
+    vertical-align: middle;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+ }

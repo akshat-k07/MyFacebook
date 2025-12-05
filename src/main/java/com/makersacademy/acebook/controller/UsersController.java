@@ -4,6 +4,7 @@ import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.makersacademy.acebook.service.AuthService;
+import com.makersacademy.acebook.service.RelationshipService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -22,6 +23,20 @@ public class UsersController {
     UserRepository userRepository;
     @Autowired
     AuthService authService;    // Contains getCurrentUser method
+
+    @Autowired
+    AuthService authService;    // Contains getCurrentUser method
+
+    @Autowired
+    RelationshipService relationshipService;    // Contains getFriendsData and acceptRelationship methods
+
+    private User getCurrentUser() {
+        return authService.getCurrentUser()
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED,
+                        "User not authenticated or found in the system."
+                ));
+    }
 
     @GetMapping("/users/after-login")
     public RedirectView afterLogin() {

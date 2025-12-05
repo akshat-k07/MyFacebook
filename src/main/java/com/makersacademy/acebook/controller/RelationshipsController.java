@@ -3,12 +3,15 @@ package com.makersacademy.acebook.controller;
 import com.makersacademy.acebook.model.Relationship;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.RelationshipRepository;
+import com.makersacademy.acebook.repository.UserRepository;
 import com.makersacademy.acebook.service.RelationshipService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
@@ -25,15 +28,19 @@ public class RelationshipsController {
     AuthService authService;    // Contains getCurrentUser method
 
     @Autowired
-    RelationshipService relationshipService;    // Contains getFriendsData method
+    RelationshipService relationshipService;    // Contains getFriendsData and acceptRelationship methods
 
-    @GetMapping("/friends")
-    public String getFriendsPage(Model model) {
-        User currentUser = authService.getCurrentUser()
+    private User getCurrentUser() {
+        return authService.getCurrentUser()
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.UNAUTHORIZED,
                         "User not authenticated or found in the system."
                 ));
+    }
+
+    @GetMapping("/friends")
+    public String getFriendsPage(Model model) {
+        User currentUser = getCurrentUser();
         // Get FriendsData object for current user and assign to data variable
         RelationshipService.FriendsData data = relationshipService.getFriendsData(currentUser);
 
@@ -42,5 +49,19 @@ public class RelationshipsController {
         model.addAttribute("incomingRequests", data.requests());
 
         return "relationships/friends";
+    }
+
+    @PostMapping("/friends/{id}/accept")
+    public String acceptFriendRequest(@PathVariable("id") Long friendUserId) {
+        User currentUser = getCurrentUser();
+        relationshipService.acceptRelationship(currentUser.getId(), friendUserId); // update status to 'ACCEPTED'
+        return "redirect:/friends";
+    }
+
+    @PostMapping("/friends/{id}/request")
+    public String addFriend(@PathVariable("id") Long friendUserId) {
+        User currentUser = getCurrentUser();
+        relationshipService.requestRelationship(currentUser, friendUserId);
+        return "redirect:/users/" + friendUserId;
     }
 }
