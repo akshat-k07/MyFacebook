@@ -86,6 +86,7 @@ public class UsersController {
         user.setEmail(updatedUser.getEmail());
         user.setBio(updatedUser.getBio());
         user.setAvatar(updatedUser.getAvatar());
+        user.setUsername(updatedUser.getUsername());
         userRepository.save(user);
         return new RedirectView("/users/"+user.getId());
     }
