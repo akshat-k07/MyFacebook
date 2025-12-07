@@ -46,6 +46,7 @@ public class RelationshipsController {
         model.addAttribute("friends", data.friends());
         model.addAttribute("pendingFriends", data.pending());
         model.addAttribute("incomingRequests", data.requests());
+        model.addAttribute("activePage", "friends");
 
         return "relationships/friends";
     }
