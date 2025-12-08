@@ -54,13 +54,14 @@ public class UsersController {
                 .getPrincipal();
 
         User currentUser = getCurrentUser();
-        if (currentUser.getUsername().equals("null")) {
-            return new RedirectView("/details");
-        }
 
         if (currentUser.getStatus() != User.Status.BANNED) {
             currentUser.setStatus(User.Status.ONLINE);
             userRepository.save(currentUser);
+        }
+
+        if (currentUser.getUsername().equals("null")) {
+            return new RedirectView("/details");
         }
         return new RedirectView("/posts");
     }
