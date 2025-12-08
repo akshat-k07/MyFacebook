@@ -1,6 +1,7 @@
 package com.makersacademy.acebook.controller;
 
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
@@ -11,8 +12,13 @@ import org.springframework.web.servlet.view.RedirectView;
 public class FileUploadExceptionAdvice {
 
     @ExceptionHandler(MaxUploadSizeExceededException.class)
-    public RedirectView handleMaxUploadSizeExceededException(RedirectAttributes redirectAttributes) {
-        redirectAttributes.addFlashAttribute("errorMessage", "Max file size: 8MB");
-        return new RedirectView("/posts/new");
+    public String handleMaxSizeException(HttpServletRequest request,
+                                         RedirectAttributes redirectAttributes) {
+        redirectAttributes.addFlashAttribute(
+                "errorMessage",
+                "File too large — maximum allowed size is 8MB."
+        );
+        String referer = request.getHeader("Referer");
+        return "redirect:" + (referer != null ? referer : "/");
     }
 }

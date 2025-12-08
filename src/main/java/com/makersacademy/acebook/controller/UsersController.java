@@ -13,9 +13,13 @@ import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.view.RedirectView;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Objects;
 
@@ -75,16 +79,35 @@ public class UsersController {
             return "/error/404";
         }
     }
+    @Autowired
+    private FileUploadService fileUploadService; // Inject your service
 
     @PostMapping("/users/new")
-    public RedirectView updateUser(@ModelAttribute User updatedUser) {
+    public RedirectView updateUser(@ModelAttribute User updatedUser,
+                                   @RequestParam("image") MultipartFile imageFile) {
+
         User user = userRepository.findById(updatedUser.getId())
                 .orElseThrow(() -> new RuntimeException("User not found"));
+
         user.setFull_name(updatedUser.getFull_name());
         user.setEmail(updatedUser.getEmail());
         user.setBio(updatedUser.getBio());
-        user.setAvatar(updatedUser.getAvatar());
+
+        if (!imageFile.isEmpty()) {
+            if (imageFile.getSize() > (8 * 1024 * 1024)) {
+                throw new RuntimeException("File too large — maximum allowed size is 8MB.");
+            }
+
+            try {
+                String imageUrl = fileUploadService.uploadFile(imageFile);
+                user.setAvatar(imageUrl);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
+
         userRepository.save(user);
-        return new RedirectView("/users/"+user.getId());
+        return new RedirectView("/users/" + user.getId());
     }
 }
