@@ -42,14 +42,14 @@ public class UsersController {
                 .getAuthentication()
                 .getPrincipal();
 
-        String email = (String) principal.getAttributes().get("email");
-        User user =  userRepository
-                .findUserByEmail(email)
-                .orElseGet(() -> userRepository.save(new User(email)));
+        User currentUser = getCurrentUser();
+        if (currentUser.getUsername().equals("null")) {
+            return new RedirectView("/details");
+        }
 
-        if (user.getStatus() != User.Status.BANNED) {
-            user.setStatus(User.Status.ONLINE);
-            userRepository.save(user);
+        if (currentUser.getStatus() != User.Status.BANNED) {
+            currentUser.setStatus(User.Status.ONLINE);
+            userRepository.save(currentUser);
         }
         return new RedirectView("/posts");
     }
