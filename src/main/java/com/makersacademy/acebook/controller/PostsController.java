@@ -9,7 +9,6 @@ import com.makersacademy.acebook.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Controller;
@@ -23,6 +22,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.util.List;
 import java.util.UUID;
 
 @Controller
@@ -37,7 +37,7 @@ public class PostsController {
 
     @GetMapping("/posts/new")
     public String showNewPostForm() {
-        return "posts/new";
+        return "content";
     }
 
     @PostMapping("/posts/new")
@@ -78,13 +78,14 @@ public class PostsController {
 
     @GetMapping("/posts")
     public String index(Model model) {
-        Iterable<Post> posts = postRepository.findAll();
+//        Iterable<Post> posts = postRepository.findAll();
+        List<Post> posts = postRepository.findAllByOrderByIdDesc(); // order by id DESC
         model.addAttribute("posts", posts);
         model.addAttribute("post", new Post());
-        model.addAttribute("activePage", "posts");
+        model.addAttribute("comment", new Comment());
         return "posts/index";
     }
-    
+
     @PostMapping("/posts")
     public RedirectView create(@ModelAttribute Post post) {
         DefaultOidcUser principal = (DefaultOidcUser) SecurityContextHolder

@@ -1,40 +1,13 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
-<head lang="en">
-    <meta charset="UTF-8"/>
-    <title>Acebook</title>
+      th:replace="layout/main :: layout('Users', ~{::content})">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" th:href="@{/main.css}">
-</head>
 <body>
+<div th:fragment="content">
 
-<div th:insert="layout/_navbar :: navbar"></div>
+    <th:block th:replace="~{fragments/users-page :: usersPage}"></th:block>
 
-<div class="container mt-4">
-    <h1 class="mb-4">Users</h1>
-
-    <div sec:authorize="isAuthenticated()" id="greeting" class="mb-3">
-        Signed in as <strong><span sec:authentication="principal.attributes['email']"></span></strong>
-    </div>
-
-    <div class="list-group">
-        <a class="list-group-item list-group-item-action"
-           th:each="user : ${users}"
-           th:href="@{/users/{id}(id=${user.id})}">
-            <div class="d-flex align-items-center">
-                <img th:src="${user.avatar}" class="rounded-circle me-3"
-                     style="width:50px; height:50px; object-fit:cover;">
-                <div>
-                    <strong th:text="${user.full_name}"></strong><br>
-                    <span class="text-muted" th:text="${user.status}"></span> -
-                    <span th:text="${user.bio}"></span>
-                </div>
-            </div>
-        </a>
-    </div>
 </div>
-
 </body>
 </html>
+
