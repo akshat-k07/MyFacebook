@@ -8,6 +8,10 @@ import org.junit.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class SignUpTest {
 
@@ -26,7 +30,6 @@ public class SignUpTest {
         driver.close();
     }
 
-    // TODO this will keep spamming users into the test database every time its run.
     @Test
     public void successfulSignUpAlsoLogsInUser() {
         String email = faker.name().username() + "@email.com";
@@ -36,7 +39,10 @@ public class SignUpTest {
         driver.findElement(By.name("email")).sendKeys(email);
         driver.findElement(By.name("password")).sendKeys("P@55qw0rd");
         driver.findElement(By.name("action")).click();
-        String greetingText = driver.findElement(By.id("greeting")).getText();
-        Assert.assertEquals("Signed in as " + email, greetingText);
+        By logoutButtonLocator = By.cssSelector("a.btn-sm");
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(logoutButtonLocator));
+        String buttonText = driver.findElement(logoutButtonLocator).getText();
+        Assert.assertEquals("Logout", buttonText);
     }
 }

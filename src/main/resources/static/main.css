@@ -1,3 +1,7 @@
+
+body {
+    padding-top: 68px;
+}
 .posts-main {
     border-collapse: collapse;
 }
@@ -22,3 +26,39 @@
     height: 55px;
     border-radius: 50%;
  }
+
+/*===========================================*/
+/*========== NAV BAR STYLE START ============*/
+/*===========================================*/
+.active-link i {
+    color: #1877f2;
+}
+
+.active-link::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background-color: #1877f2;
+    border-radius: 2px;
+}
+
+.navbar-nav .nav-link {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80px;
+    padding: 10px 0;
+}
+
+/*========  DROPDOWN STYLE =========*/
+.dropdown-menu .user-email {
+  white-space: normal;
+  word-break: break-word;
+  display: block;
+  max-width: 200px;
+}
