@@ -43,11 +43,20 @@ public class UsersController {
                 .getPrincipal();
 
         String email = (String) principal.getAttributes().get("email");
-        userRepository
+        User user =  userRepository
                 .findUserByEmail(email)
                 .orElseGet(() -> userRepository.save(new User(email)));
 
+        if (user.getStatus() != User.Status.BANNED) {
+            user.setStatus(User.Status.ONLINE);
+            userRepository.save(user);
+        }
         return new RedirectView("/posts");
+    }
+
+    @GetMapping("/users/banned")
+    public String bannedPage() {
+        return "users/banned";
     }
 
     @GetMapping("/users")

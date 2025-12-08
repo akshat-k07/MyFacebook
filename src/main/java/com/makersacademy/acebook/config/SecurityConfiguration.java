@@ -1,8 +1,12 @@
 package com.makersacademy.acebook.config;
 
+import com.makersacademy.acebook.model.User;
+import com.makersacademy.acebook.repository.UserRepository;
+import com.makersacademy.acebook.service.AuthService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -22,6 +26,12 @@ import static org.springframework.security.config.Customizer.withDefaults;
 @Configuration
 @EnableWebSecurity
 public class SecurityConfiguration {
+
+    @Autowired
+    UserRepository userRepository;
+
+    @Autowired
+    AuthService authService;
 
     @Value("${okta.oauth2.issuer}")
     private String issuer;
@@ -53,6 +63,11 @@ public class SecurityConfiguration {
     private LogoutHandler logoutHandler() {
         return (request, response, authentication) -> {
             try {
+                User currentUser = authService.getCurrentUser().orElseThrow(() -> new RuntimeException("Could not fetch logged in user"));
+                if (currentUser.getStatus() != User.Status.BANNED) {
+                    currentUser.setStatus(User.Status.OFFLINE);
+                    userRepository.save(currentUser);
+                }
                 String baseUrl = ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString();
                 response.sendRedirect(issuer + "v2/logout?client_id=" + clientId + "&returnTo=" + baseUrl);
             } catch (IOException e) {
