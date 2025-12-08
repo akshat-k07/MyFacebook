@@ -13,6 +13,13 @@ import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.view.RedirectView;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.view.RedirectView;
 
@@ -41,6 +48,11 @@ public class UsersController {
         userRepository
                 .findUserByEmail(email)
                 .orElseGet(() -> userRepository.save(new User(email)));
+
+        User currentUser = getCurrentUser();
+        if (currentUser.getUsername().equals("null")) {
+            return new RedirectView("/details");
+        }
 
         return new RedirectView("/posts");
     }
@@ -79,31 +91,62 @@ public class UsersController {
     private FileUploadService fileUploadService; // Inject your service
 
     @PostMapping("/users/new")
-    public RedirectView updateUser(@ModelAttribute User updatedUser,
-                                   @RequestParam("image") MultipartFile imageFile) {
+    public String updateUser(@ModelAttribute User updatedUser, Model model,
+                            @RequestParam("image") MultipartFile imageFile) {
+        User user = getCurrentUser();
+        Optional<User> existingUserWithNewUsername = userRepository.findByUsername(updatedUser.getUsername());
 
-        User user = userRepository.findById(updatedUser.getId())
-                .orElseThrow(() -> new RuntimeException("User not found"));
-
+        if (existingUserWithNewUsername.isPresent() &&
+                !existingUserWithNewUsername.get().getId().equals(user.getId())) {
+            model.addAttribute("errorMessage", "Usertag '" + updatedUser.getUsername() + "' is already in use. Please go back and choose another one");
+            return "error/404";
+        }
         user.setFull_name(updatedUser.getFull_name());
         user.setEmail(updatedUser.getEmail());
         user.setBio(updatedUser.getBio());
+        user.setUsername(updatedUser.getUsername());
 
         if (!imageFile.isEmpty()) {
-            if (imageFile.getSize() > (8 * 1024 * 1024)) {
-                throw new RuntimeException("File too large — maximum allowed size is 8MB.");
-            }
+                  if (imageFile.getSize() > (8 * 1024 * 1024)) {
+                      throw new RuntimeException("File too large — maximum allowed size is 8MB.");
+                  }
 
-            try {
-                String imageUrl = fileUploadService.uploadFile(imageFile);
-                user.setAvatar(imageUrl);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+                  try {
+                      String imageUrl = fileUploadService.uploadFile(imageFile);
+                      user.setAvatar(imageUrl);
+                  } catch (Exception e) {
+                      e.printStackTrace();
+                  }
         }
 
+        userRepository.save(user);
+        return "redirect:/users/" + user.getId();
+    }
+
+    @GetMapping("/details")
+    public String detailsPage(Model model) {
+        model.addAttribute("profileUser", getCurrentUser());
+        return "ProfileDetails";
+    }
+
+    @PostMapping("/details")
+    public String addDetails(@ModelAttribute User newUser) {
+        User user = getCurrentUser();
+        Optional<User> existingUser = userRepository.findByUsername(newUser.getUsername());
+        if (existingUser.isPresent() &&
+                !existingUser.get().getId().equals(user.getId())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Username already in use"
+            );
+        }
+        user.setFull_name(newUser.getFull_name());
+        user.setEmail(newUser.getEmail());
+        user.setBio(newUser.getBio());
+        user.setAvatar(newUser.getAvatar());
+        user.setUsername(newUser.getUsername());
 
         userRepository.save(user);
-        return new RedirectView("/users/" + user.getId());
+        return "redirect:/users/" + user.getId();
     }
 }

@@ -33,7 +33,7 @@ public class User {
     private Timestamp timestamp;
 
     public User(String email) {
-        this.username = email.substring(0, email.indexOf("@"));
+        this.username = "null";
         this.email = email;
         this.status = Status.OFFLINE;
         this.full_name = "*Full Name*";
