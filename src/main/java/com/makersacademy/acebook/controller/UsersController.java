@@ -34,8 +34,8 @@ public class UsersController {
     public String index(Model model) {
         Iterable<User> users = userRepository.findAll();
         model.addAttribute("users", users);
-        model.addAttribute("activePage", "users");
         model.addAttribute("user", new User());
+        model.addAttribute("activePage", "users");
         return "users/index";
     }
 
