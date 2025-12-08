@@ -8,6 +8,7 @@ import com.makersacademy.acebook.service.AuthService;
 import com.makersacademy.acebook.service.FileUploadService;
 import com.makersacademy.acebook.service.RelationshipService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 import org.springframework.stereotype.Controller;
@@ -36,6 +37,14 @@ public class UsersController {
     RelationshipService relationshipService;    // Contains getFriendsData and acceptRelationship methods
     @Autowired
     private PostRepository postRepository;
+
+    private User getCurrentUser() {
+        return authService.getCurrentUser()
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED,
+                        "User not authenticated or found in the system."
+                ));
+    }
 
     @GetMapping("/users/after-login")
     public RedirectView afterLogin() {
