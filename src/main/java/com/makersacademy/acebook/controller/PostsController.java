@@ -81,6 +81,7 @@ public class PostsController {
         Iterable<Post> posts = postRepository.findAll();
         model.addAttribute("posts", posts);
         model.addAttribute("post", new Post());
+        model.addAttribute("activePage", "posts");
         return "posts/index";
     }
     

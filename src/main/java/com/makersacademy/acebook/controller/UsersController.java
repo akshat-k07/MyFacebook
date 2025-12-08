@@ -2,6 +2,7 @@ package com.makersacademy.acebook.controller;
 
 import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
+import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.makersacademy.acebook.service.AuthService;
 import com.makersacademy.acebook.service.RelationshipService;
@@ -16,6 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -28,14 +30,8 @@ public class UsersController {
 
     @Autowired
     RelationshipService relationshipService;    // Contains getFriendsData and acceptRelationship methods
-
-    private User getCurrentUser() {
-        return authService.getCurrentUser()
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.UNAUTHORIZED,
-                        "User not authenticated or found in the system."
-                ));
-    }
+    @Autowired
+    private PostRepository postRepository;
 
     @GetMapping("/users/after-login")
     public RedirectView afterLogin() {
@@ -62,21 +58,24 @@ public class UsersController {
         Iterable<User> users = userRepository.findAll();
         model.addAttribute("users", users);
         model.addAttribute("user", new User());
+        model.addAttribute("activePage", "users");
         return "users/index";
     }
 
     @GetMapping("/users/{id}")
-    public String profile(@PathVariable Long id, Model model) {
+    public String profile(@PathVariable("id") Long profileUserId, Model model) {
         try{
-            User profileUser = userRepository.findById(id).orElseThrow(
+            User profileUser = userRepository.findById(profileUserId).orElseThrow(
                     () -> new RuntimeException("User profile not found")
             );
             User currentUser = authService.getCurrentUser().orElseThrow(
                     () -> new RuntimeException("Current user not found")
             );
-            boolean userViewingOwnProfile = currentUser.getId().equals(profileUser.getId());
+            String relationshipStatus = relationshipService.getRelationshipToCurrentUser(currentUser.getId(), profileUserId);
+            model.addAttribute("relationshipStatus", relationshipStatus);
+            List<Post> userPosts = postRepository.findByUserIdOrderByTimestampDesc(profileUserId);
+            model.addAttribute("posts", userPosts);
             model.addAttribute( "profileUser", profileUser);
-            model.addAttribute( "userViewingOwnProfile", userViewingOwnProfile);
             return "users/UserPage";
         }
         catch (Exception error) {
