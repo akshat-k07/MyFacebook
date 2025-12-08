@@ -81,8 +81,11 @@
 <div th:if="${relationshipStatus == 'OWN PROFILE'}">
     <label for="revealCheckbox" class="button">Edit Profile</label>
     <input type="checkbox" id="revealCheckbox">
-
-    <form method="post" id="edit-user-form" th:action="@{/users/new}" th:object="${user}">
+    <form method="post" id="edit-user-form" th:action="@{/users/new}" th:object="${user}" enctype="multipart/form-data" >
+        <div th:if="${errorMessage}"
+             style="color: red; margin-bottom: 10px;">
+            <p th:text="${errorMessage}"></p>
+        </div>
         <input type="hidden" name="id" th:value="${profileUser.id}">
 
         <label for="tag">Edit UserTag:</label><br>
@@ -96,10 +99,8 @@
 
         <label for="bio">Edit Bio:</label><br>
         <input required type="text" id="bio" name="bio" th:value="${profileUser.bio}"><br><br>
-
-        <label for="pic">Edit Profile Picture (add URL):</label><br>
-        <input required type="text" id="pic" name="avatar" th:value="${profileUser.avatar}"><br><br>
-
+        <label for="avatar">Edit Profile Picture:</label><br>
+        <input type="file" id="avatar" name="image" accept="image/png, image/jpeg, image/gif" th:value="${profileUser.avatar}"/><br><br>
         <input id="submit" type="submit" value="Update">
     </form>
 </div>
