@@ -35,6 +35,10 @@
         </form>
     </div>
 
+    <form th:action="@{/users/{id}/block(id=${profileUser.id})}" method="post">
+        <button th:id="'block-' + ${profileUser.id}" type="submit">Block</button>
+    </form>
+
     <div th:if="${relationshipStatus == 'PENDING'}">
         <button type="button" th:disabled="true">Friendship Pending</button>
     </div>
@@ -102,6 +106,4 @@
             <input id="submit" type="submit" value="Update">
         </form>
     </div>
-
-</div>
 </div>
