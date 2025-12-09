@@ -39,3 +39,4 @@ const reactionButtons = document.querySelectorAll('.react-btn');
 reactionButtons.forEach(button => {
         button.addEventListener('click', handleReactionClick);
     });
+

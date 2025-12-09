@@ -63,6 +63,15 @@
 
         <!--        <hr>-->
 
+        <!-- ADD LIKE BUTTON -->
+        <button type="button"
+                class="react-btn btn btn-sm btn-primary mb-3"
+                th:id="'like-btn-' + ${post.id}"
+                th:attr="data-post-id=${post.id}"
+                data-reaction-type="LIKE">
+            Like
+        </button>
+
         <!-- ADD COMMENT BUTTON  with icon-->
         <div class="d-flex justify-content-end align-items-center text-muted mb-3"
              role="button"
@@ -107,4 +116,5 @@
             </div>
         </div>
     </div>
+
 </div>

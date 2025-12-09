@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.Optional;
+
 @RestController
 public class ReactionsController {
     @Autowired
@@ -40,12 +42,26 @@ public class ReactionsController {
         private Reaction.ReactionType reactionType;
     }
 
+    @Data
+    public class ReactionResponseData {
+        private Long postId;
+        private Long reactionCount;
+        private boolean userLikesPost;
+    }
+
     @PostMapping("/reactions")
-    public ResponseEntity<?> postReaction(@RequestBody ReactionRequest request) {
+    public ResponseEntity<ReactionResponseData> postReaction(@RequestBody ReactionRequest request) {
         Post post = postRepository.findById(request.getPostId())
                 .orElseThrow(() -> new RuntimeException("Post not found"));
         Reaction reaction = new Reaction(post, getCurrentUser(), request.getReactionType());
         reactionRepository.save(reaction);
-        return ResponseEntity.noContent().build();
+        Optional<Reaction> currentUserReaction = reactionRepository.findByPostAndUser(post, getCurrentUser());
+        boolean userLikesPost = currentUserReaction.isPresent();
+        Long likeCount = reactionRepository.countByPostAndReactionType(post, Reaction.ReactionType.LIKE);
+        ReactionResponseData responseData = new ReactionResponseData();
+        responseData.setPostId(post.getId());
+        responseData.setReactionCount(likeCount);
+        responseData.setUserLikesPost(userLikesPost);
+        return ResponseEntity.ok(responseData);
     }
 }

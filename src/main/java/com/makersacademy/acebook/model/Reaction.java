@@ -36,14 +36,15 @@ public class Reaction {
     private User user;
 
     @Enumerated(EnumType.STRING)
-    private ReactionType reaction_type;
+    @Column(name = "reaction_type")
+    private ReactionType reactionType;
 
     private Timestamp timestamp;
 
-    public Reaction(Post post, User user, ReactionType reaction_type) {
+    public Reaction(Post post, User user, ReactionType reactionType) {
         this.post = post;
         this.user = user;
-        this.reaction_type = reaction_type;
+        this.reactionType = reactionType;
         this.timestamp = Timestamp.from(Instant.now());
     }
 
