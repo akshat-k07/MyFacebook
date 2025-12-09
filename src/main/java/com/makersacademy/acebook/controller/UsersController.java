@@ -91,7 +91,7 @@ public class UsersController {
 
     @GetMapping("/users/{id}")
     public String profile(@PathVariable("id") Long profileUserId, Model model) {
-        try{
+        try {
             User profileUser = userRepository.findById(profileUserId).orElseThrow(
                     () -> new RuntimeException("User profile not found")
             );
@@ -102,20 +102,26 @@ public class UsersController {
             model.addAttribute("relationshipStatus", relationshipStatus);
             List<Post> userPosts = postRepository.findByUserIdOrderByTimestampDesc(profileUserId);
             model.addAttribute("posts", userPosts);
-            model.addAttribute( "profileUser", profileUser);
+            model.addAttribute("profileUser", profileUser);
+            RelationshipService.FriendsData data =
+                    relationshipService.getFriendsData(profileUser);
+
+            model.addAttribute("friends", data.friends());
+            model.addAttribute("pendingFriends", data.pending());
+            model.addAttribute("incomingRequests", data.requests());
             return "users/UserPage";
-        }
-        catch (Exception error) {
+        } catch (Exception error) {
             model.addAttribute("errorMessage", error.getMessage());
             return "/error/404";
         }
     }
+
     @Autowired
     private FileUploadService fileUploadService; // Inject your service
 
     @PostMapping("/users/new")
     public String updateUser(@ModelAttribute User updatedUser, Model model,
-                            @RequestParam("image") MultipartFile imageFile) {
+                             @RequestParam("image") MultipartFile imageFile) {
         User user = getCurrentUser();
         Optional<User> existingUserWithNewUsername = userRepository.findByUsername(updatedUser.getUsername());
 
@@ -130,16 +136,16 @@ public class UsersController {
         user.setUsername(updatedUser.getUsername());
 
         if (!imageFile.isEmpty()) {
-                  if (imageFile.getSize() > (8 * 1024 * 1024)) {
-                      throw new RuntimeException("File too large — maximum allowed size is 8MB.");
-                  }
+            if (imageFile.getSize() > (8 * 1024 * 1024)) {
+                throw new RuntimeException("File too large — maximum allowed size is 8MB.");
+            }
 
-                  try {
-                      String imageUrl = fileUploadService.uploadFile(imageFile);
-                      user.setAvatar(imageUrl);
-                  } catch (Exception e) {
-                      e.printStackTrace();
-                  }
+            try {
+                String imageUrl = fileUploadService.uploadFile(imageFile);
+                user.setAvatar(imageUrl);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
 
         userRepository.save(user);
