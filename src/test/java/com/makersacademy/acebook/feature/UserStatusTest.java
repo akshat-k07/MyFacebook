@@ -30,7 +30,6 @@ public class UserStatusTest {
     public void setup() {
         System.setProperty("webdriver.chrome.driver", "/usr/local/bin/chromedriver");
         driver = new ChromeDriver();
-        loginAsUserTest();
     }
 
     @After
@@ -52,8 +51,23 @@ public class UserStatusTest {
         driver.get("http://localhost:8080/");
     }
 
+    public void loginAsBannedUser() {
+        // Login as Air Bender
+        // This will only work if a user with an email of stuff@stuff.com
+        // is both in the database and Auth0 user.
+        //---
+        //Log in.
+        String email = "stuff@stuff.com";
+        driver.get("http://localhost:8080/");
+        driver.findElement(By.name("username")).sendKeys(email);
+        driver.findElement(By.name("password")).sendKeys("Password!23");
+        driver.findElement(By.name("action")).click();
+        driver.get("http://localhost:8080/");
+    }
+
     @Test
     public void loggedInUserHasStatusOfOnline() {
+        loginAsUserTest();
         driver.get("http://localhost:8080/users/1");
         String status = driver.findElement(By.className("seltest_status")).getText();
         Assert.assertEquals("Status: ONLINE", status);
@@ -61,9 +75,26 @@ public class UserStatusTest {
 
     @Test
     public void nonLoggedInUserHasStatusOfOffline() {
+        loginAsUserTest();
         driver.get("http://localhost:8080/users/2");
         String status = driver.findElement(By.className("seltest_status")).getText();
         Assert.assertEquals("Status: OFFLINE", status);
+    }
+
+
+    @Test
+    public void BannedUserShouldBeRedirectedToBannedPage() {
+        loginAsBannedUser();
+        String URL = driver.getCurrentUrl();
+        Assert.assertEquals("http://localhost:8080/users/banned", URL);
+    }
+
+    @Test
+    public void BannedUserShouldNotBeAbleToLeaveBannedPageBannedPage() {
+        loginAsBannedUser();
+        driver.get("http://localhost:8080/users");
+        String URL = driver.getCurrentUrl();
+        Assert.assertEquals("http://localhost:8080/users/banned", URL);
     }
 
 }
