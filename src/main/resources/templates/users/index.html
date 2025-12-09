@@ -1,37 +1,8 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
-<head lang="en">
-    <meta charset="UTF-8"/>
-    <title>Acebook</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-          crossorigin="anonymous"/>
-    <!-- Our CSS -->
-    <link rel="stylesheet" th:href="@{/main.css}">
+<div xmlns:th="http://www.thymeleaf.org"
+     th:replace="layout/main :: layout('Users', ~{::content})">
 
-    <title>Friends</title>
-</head>
-<body>
-<div th:insert="layout/_navbar :: navbar"></div>
-<!--<div th:replace="layout/_navbar :: navbar"></div>-->
-<h1>Users</h1>
+    <div th:fragment="content">
+        <th:block th:replace="fragments/users-page :: usersPage"></th:block>
+    </div>
 
-<div sec:authorize="isAuthenticated()" id="greeting">
-    Signed in as <span sec:authentication="principal.attributes['email']"></span>
 </div>
-
-<ul>
-    <li th:each="user: ${users}">
-        <a th:text="${user.full_name}" th:href="@{/users/{id}(id=${user.id})}"></a> - <span
-            th:text="${user.status}"></span> - <span th:text="${user.bio}"></span>
-    </li>
-</ul>
-<!-- Script if we'll use modal or dropdown or similar -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>

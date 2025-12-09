@@ -1,0 +1,21 @@
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="usersPage">
+
+    <h1 class="mb-4">Users</h1>
+
+    <div class="list-group">
+        <a class="list-group-item list-group-item-action"
+           th:each="user : ${users}"
+           th:href="@{/users/{id}(id=${user.id})}">
+            <div class="d-flex align-items-center">
+                <img th:src="${user.avatar}" class="rounded-circle me-3"
+                     style="width:50px; height:50px; object-fit:cover;">
+                <div>
+                    <strong th:text="${user.full_name}"></strong><br>
+                    <span class="text-muted" th:text="${user.status}"></span> -
+                    <span th:text="${user.bio}"></span>
+                </div>
+            </div>
+        </a>
+    </div>
+
+</div>
