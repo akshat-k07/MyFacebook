@@ -67,9 +67,10 @@ public class UsersController {
                     : email.split("@")[0];
             user.setUsername(username);
         }
-
-        user.setStatus(User.Status.ONLINE);
-        userRepository.save(user);
+        if (user.getStatus() != User.Status.BANNED) {
+            user.setStatus(User.Status.ONLINE);
+            userRepository.save(user);
+        }
 
         return "redirect:/posts";
     }
