@@ -71,8 +71,7 @@ public class UsersController {
         user.setStatus(User.Status.ONLINE);
         userRepository.save(user);
 
-        // Now send them somewhere real
-        return "redirect:/posts";  // or "redirect:/users/" + user.getId();
+        return "redirect:/posts";
     }
 
     @GetMapping("/users/banned")
