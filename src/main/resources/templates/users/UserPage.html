@@ -39,6 +39,7 @@
         <button type="button" th:disabled="true">Friendship Pending</button>
     </div>
 
+    <p class="seltest_status">Status: <span th:text="${profileUser.status}"></span></p>
     <div th:if="${relationshipStatus == 'ACCEPTED'}">
         <p>Friends ✅</p>
     </div>
