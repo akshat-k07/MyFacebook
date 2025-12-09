@@ -1,13 +1,8 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      th:replace="layout/main :: layout('Users', ~{::content})">
+<div xmlns:th="http://www.thymeleaf.org"
+     th:replace="layout/main :: layout('Users', ~{::content})">
 
-<body>
-<div th:fragment="content">
-
-    <th:block th:replace="~{fragments/users-page :: usersPage}"></th:block>
+    <div th:fragment="content">
+        <th:block th:replace="fragments/users-page :: usersPage"></th:block>
+    </div>
 
 </div>
-</body>
-</html>
-

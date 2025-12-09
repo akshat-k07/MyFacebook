@@ -83,6 +83,7 @@ public class PostsController {
         model.addAttribute("posts", posts);
         model.addAttribute("post", new Post());
         model.addAttribute("comment", new Comment());
+        model.addAttribute("activePage", "posts");
         return "posts/index";
     }
 

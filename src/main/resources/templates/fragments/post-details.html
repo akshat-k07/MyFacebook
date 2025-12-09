@@ -1,0 +1,96 @@
+<div xmlns:th="http://www.thymeleaf.org"
+     th:fragment="postDetail(post, comment)"
+     class="post-detail-container">
+
+    <!-- ERROR MESSAGE -->
+    <div th:if="${errorMessage}" class="alert alert-danger mb-3">
+        <p th:text="${errorMessage}"></p>
+    </div>
+
+    <!-- POST HEADER -->
+    <div class="d-flex align-items-center mb-3">
+        <img th:src="${post.user.avatar ?: '/images/avatar.png'}"
+             alt="avatar"
+             class="rounded-circle me-3"
+             style="width: 45px; height: 45px; object-fit: cover;">
+        <div>
+            <strong th:text="${post.user.username}">User</strong>
+            <div class="text-muted small" th:text="${post.timestamp}">timestamp</div>
+        </div>
+    </div>
+
+    <!-- POST CONTENT -->
+    <p class="fs-5" th:text="${post.content}">Post content goes here.</p>
+
+    <!-- IMAGE -->
+    <div class="mb-3">
+        <img th:if="${post.imagePath}"
+             th:src="${post.imagePath}"
+             alt="Post image"
+             class="img-fluid rounded"
+             style="max-height: 600px; object-fit: cover;">
+    </div>
+
+    <hr>
+
+    <!-- ADD COMMENT -->
+    <h5 class="mb-3">Leave a Comment</h5>
+
+    <form th:action="@{/posts/{id}(id=${post.id})}"
+          th:object="${comment}"
+          method="post"
+          class="mb-4">
+
+        <textarea th:field="*{text}"
+                  class="form-control mb-2"
+                  placeholder="Write a comment..."
+                  rows="2"
+                  required></textarea>
+
+        <button type="submit" class="btn btn-primary btn-sm">
+            Post Comment
+        </button>
+    </form>
+
+    <hr>
+
+    <!-- COMMENTS SECTION -->
+    <h5 class="mb-3">
+        Comments (<span th:text="${#lists.size(post.comments)}">0</span>)
+    </h5>
+
+    <!-- COMMENTS LIST -->
+    <div th:if="${post.comments != null and !#lists.isEmpty(post.comments)}">
+
+
+        <div th:each="c : ${post.comments}" class="mb-3 p-2 border rounded bg-light">
+
+            <img th:src="${c.user?.avatar} ?: '/images/avatar.png'" class="rounded-circle me-3"
+             style="width: 45px; height: 45px; object-fit: cover;">
+
+            <p class="mb-1" th:text="${c.text}">Comment content</p>
+
+            <small class="text-muted">
+                <strong th:text="${c.user.username}">User</strong>
+                •
+                <span th:text="${c.timestamp}">timestamp</span>
+            </small>
+
+        </div>
+
+    </div>
+
+    <!-- NO COMMENTS -->
+    <div th:unless="${post.comments != null and !#lists.isEmpty(post.comments)}"
+         class="text-muted">
+        No comments yet — be the first.
+    </div>
+
+    <hr>
+
+    <!-- BACK LINK -->
+    <a class="btn btn-primary btn-sm" th:href="@{/posts}">
+        ← Back to Posts
+    </a>
+
+</div>
