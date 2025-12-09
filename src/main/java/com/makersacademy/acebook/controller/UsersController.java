@@ -9,8 +9,10 @@ import com.makersacademy.acebook.service.FileUploadService;
 import com.makersacademy.acebook.service.RelationshipService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
+import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -47,23 +49,30 @@ public class UsersController {
     }
 
     @GetMapping("/users/after-login")
-    public RedirectView afterLogin() {
-        DefaultOidcUser principal = (DefaultOidcUser) SecurityContextHolder
-                .getContext()
-                .getAuthentication()
-                .getPrincipal();
-
-        User currentUser = getCurrentUser();
-
-        if (currentUser.getStatus() != User.Status.BANNED) {
-            currentUser.setStatus(User.Status.ONLINE);
-            userRepository.save(currentUser);
+    public String afterLogin(@AuthenticationPrincipal OAuth2User oauth2User) {
+        if (oauth2User == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "No authenticated user");
+        }
+        String email = (String) oauth2User.getAttributes().get("email");
+        String nickname = (String) oauth2User.getAttributes().get("nickname");
+        if (email == null || email.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "No email on authenticated user");
+        }
+        User user = userRepository.findUserByEmail(email).orElse(null);
+        if (user == null) {
+            user = new User();
+            user.setEmail(email);
+            String username = (nickname != null && !nickname.isBlank())
+                    ? nickname
+                    : email.split("@")[0];
+            user.setUsername(username);
         }
 
-        if (currentUser.getUsername().equals("null")) {
-            return new RedirectView("/details");
-        }
-        return new RedirectView("/posts");
+        user.setStatus(User.Status.ONLINE);
+        userRepository.save(user);
+
+        // Now send them somewhere real
+        return "redirect:/posts";  // or "redirect:/users/" + user.getId();
     }
 
     @GetMapping("/users/banned")
