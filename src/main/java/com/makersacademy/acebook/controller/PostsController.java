@@ -6,6 +6,7 @@ import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.CommentRepository;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
+import com.makersacademy.acebook.service.AuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -32,6 +33,8 @@ public class PostsController {
     PostRepository postRepository;
     @Autowired
     UserRepository userRepository;
+     @Autowired
+     AuthService authService;    // Contains getCurrentUser method
     @Autowired
     CommentRepository commentRepository;
 
@@ -113,4 +116,11 @@ public class PostsController {
         model.addAttribute("comment", new Comment());
         return "posts/PostPage";
     }
+
+//    this will persist the current user throughout the app
+    @ModelAttribute("currentUser")
+    public User populateCurrentUser() {
+        return authService.getCurrentUser().orElse(null);
+    }
+
 }

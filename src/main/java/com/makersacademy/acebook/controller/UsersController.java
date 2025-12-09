@@ -23,6 +23,7 @@ import org.springframework.web.servlet.view.RedirectView;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.view.RedirectView;
 
@@ -178,4 +179,11 @@ public class UsersController {
         userRepository.save(user);
         return "redirect:/users/" + user.getId();
     }
+
+    //    this will persist the current user throughout the app
+    @ModelAttribute("currentUser")
+    public User populateCurrentUser() {
+        return authService.getCurrentUser().orElse(null);
+    }
+
 }
