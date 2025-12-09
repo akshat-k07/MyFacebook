@@ -1,0 +1,39 @@
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="profilePage">
+
+    <!-- Profile Header Card -->
+    <div class="card p-4 mb-4 shadow-sm">
+        <div class="row align-items-center">
+
+            <!-- Avatar -->
+            <div class="col-md-3 text-center">
+                <img th:src="${profileUser != null and profileUser.avatar != null}
+             ? ${profileUser.avatar}
+             : '/images/avatar.png'"
+                     class="rounded-circle border"
+                     style="width:150px; height:150px; object-fit:cover;">
+
+            </div>
+
+            <!-- Info -->
+            <div class="col-md-9">
+                <h2 th:text="${profileUser.full_name}"></h2>
+                <p class="text-muted mb-1">
+                    <strong>Status:</strong>
+                    <span th:text="${profileUser.status}"></span>
+                </p>
+                <p class="text-muted">
+                    <strong>Email:</strong>
+                    <span th:text="${profileUser.email}"></span>
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bio -->
+    <div class="card p-4 shadow-sm">
+        <h4>About</h4>
+        <p th:text="${profileUser.bio} ?: 'No bio provided.'"></p>
+    </div>
+
+</div>

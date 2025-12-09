@@ -1,32 +1,7 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-    <h1>Profile Details</h1>
-    <h5>Please fill in your details to finish completing your account!</h5>
-    <div>
-        <form method="post" id="edit-user-form" th:action="@{/details}">
-
-            <label for="tag">UserTag:</label><br>
-            <input required type="text" id="tag" name="username" th:value="${profileUser.username}"><br><br>
-
-            <label for="name" >Name:</label><br>
-            <input required type="text" id="name" name="full_name" th:value="${profileUser.full_name}"><br><br>
-
-            <label for="email">Email:</label><br>
-            <input required type="email" id="email" name="email" th:value="${profileUser.email}"><br><br>
-
-            <label for="bio">Bio:</label><br>
-            <input required type="text" id="bio" name="bio" th:value="${profileUser.bio}"><br><br>
-
-            <label for="pic">Profile Picture (add URL):</label><br>
-            <input required type="text" id="pic" name="avatar" th:value="${profileUser.avatar}"><br><br>
-
-            <input id="submit" type="submit" value="Submit">
-        </form>
-    </div>
-</body>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout/main :: layout(
+            'Profile Details',
+            ~{fragments/profile-details :: profileDetails}
+      )">
 </html>

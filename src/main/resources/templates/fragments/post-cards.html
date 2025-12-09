@@ -1,0 +1,98 @@
+!-- POST fragment -->
+<div th:fragment="postCard(post)">
+
+    <!-- POST CARD -->
+    <div class="mx-auto mb-4" style="max-width: 800px;">
+        <div class="card shadow-sm">
+
+            <img th:if="${post.imagePath}"
+                 th:src="${post.imagePath}"
+                 class="card-img-top"
+                 alt="Post image"
+                 style="height: 750px; object-fit: contain; width: 100%;">
+
+            <div class="card-body">
+                <h5 class="card-title" th:text="'Post #' + ${post.id}"></h5>
+
+                <p class="card-text">
+                    Posted by:
+                    <strong th:text="${post.user != null ? post.user.email : 'Unknown'}"></strong>
+                </p>
+
+                <p class="card-text">
+                    <small class="text-muted" th:text="${post.timestamp}"></small>
+                </p>
+
+                <p class="card-text" th:text="${post.content}"></p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ADD COMMENT BUTTON -->
+    <button type="button"
+            class="btn btn-sm btn-primary mb-3"
+            data-bs-toggle="modal"
+            th:data-bs-target="'#commentModal-' + ${post.id}">
+         Add Comment
+    </button>
+
+    <!-- COMMENT MODAL -->
+    <div class="modal fade"
+         th:id="'commentModal-' + ${post.id}"
+         tabindex="-1"
+         aria-labelledby="commentModalLabel"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title"
+                        th:text="'Comment on Post #' + ${post.id}"></h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form th:action="@{/posts/{postId}(postId=${post.id})}"
+                          th:object="${comment}"
+                          method="post">
+
+                        <textarea th:field="*{text}"
+                                  class="form-control mb-3"
+                                  placeholder="Write a comment..."
+                                  required></textarea>
+
+                        <input type="hidden" name="postId" th:value="${post.id}"/>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Add Comment
+                        </button>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- COMMENTS LIST -->
+    <h5>Comments (<span th:text="${#lists.size(post.comments)}"></span>)</h5>
+
+    <div th:each="c : ${post.comments}">
+        <p th:text="${c.text}"></p>
+        <small class="text-muted">
+            Posted by:
+            <span th:text="${c.user?.username ?: 'Unknown'}"></span>
+            at
+            <span th:text="${c.timestamp}"></span>
+        </small>
+        <hr>
+    </div>
+
+</div>
