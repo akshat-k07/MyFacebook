@@ -104,6 +104,8 @@ public class UsersController {
             List<Post> userPosts = postRepository.findByUserIdOrderByTimestampDesc(profileUserId);
             model.addAttribute("posts", userPosts);
             model.addAttribute("profileUser", profileUser);
+            model.addAttribute("currentUser", getCurrentUser());
+
             RelationshipService.FriendsData data =
                     relationshipService.getFriendsData(profileUser);
 
@@ -180,7 +182,7 @@ public class UsersController {
         return "redirect:/users/" + user.getId();
     }
 
-    //    this will persist the current user throughout the app
+    // Keeps the current user available throughout the application, allowing profile images to be clicked and open the correct user profile.
     @ModelAttribute("currentUser")
     public User populateCurrentUser() {
         return authService.getCurrentUser().orElse(null);

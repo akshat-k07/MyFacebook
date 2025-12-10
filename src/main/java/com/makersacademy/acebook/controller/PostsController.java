@@ -117,7 +117,7 @@ public class PostsController {
         return "posts/PostPage";
     }
 
-//    this will persist the current user throughout the app
+// Keeps the current user available throughout the application, allowing profile images to be clicked and open the correct user profile.
     @ModelAttribute("currentUser")
     public User populateCurrentUser() {
         return authService.getCurrentUser().orElse(null);
