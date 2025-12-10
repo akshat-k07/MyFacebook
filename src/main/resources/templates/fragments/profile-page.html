@@ -18,6 +18,7 @@
             </div>
 
             <!-- ACTIONS + BACK LINK -->
+            <!-- ACTIONS + BACK LINK -->
             <div class="d-flex flex-column align-items-end">
 
                 <!-- BUTTONS ON TOP -->
@@ -38,8 +39,8 @@
                     <!-- FRIENDS -->
                     <span th:if="${relationshipStatus == 'ACCEPTED'}"
                           class="badge bg-success px-3 py-2 me-2">
-                        Friends ✓
-                    </span>
+            Friends ✓
+        </span>
 
                     <!-- EDIT PROFILE -->
                     <button th:if="${relationshipStatus == 'OWN PROFILE'}"
@@ -48,12 +49,24 @@
                             data-bs-target="#editProfileModal">
                         Edit Profile
                     </button>
+
+                    <!-- BLOCK  -->
+                    <div th:if="${relationshipStatus != 'OWN PROFILE' and relationshipStatus != 'BLOCKED'}">
+                        <form th:action="@{/users/{id}/block(id=${profileUser.id})}" method="post">
+                            <button th:id="'block-' + ${profileUser.id}"
+                                    type="submit"
+                                    class="btn btn-primary me-2">
+                                Block
+                            </button>
+                        </form>
+                    </div>
+
                 </div>
 
-                <!-- BACK LINK UNDER BUTTON -->
+                <!-- BACK LINK BELOW BUTTON SET -->
                 <a th:href="@{/users}" class="btn btn-link p-0">&larr; Back to Users</a>
-            </div>
 
+            </div>
         </div>
 
 
