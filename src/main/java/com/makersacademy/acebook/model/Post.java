@@ -33,6 +33,10 @@ public class Post {
     @OneToMany(mappedBy = "post")
     private List<Comment> comments = new ArrayList<>();
 
+    private String imageUrl;
+    private String mediaUrl;
+    private String mediaType;
+
 
     public Post(String content, User user) {
         this.content = content;
