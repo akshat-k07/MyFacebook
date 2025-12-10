@@ -8,6 +8,7 @@ import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.makersacademy.acebook.service.MediaService;
 import com.makersacademy.acebook.service.AuthService;
+import com.makersacademy.acebook.service.RelationshipService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -24,7 +25,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
 @Controller
@@ -39,6 +42,10 @@ public class PostsController {
     @Autowired
     CommentRepository commentRepository;
     @Autowired
+    AuthService authService;
+    @Autowired
+    RelationshipService relationshipService;
+    @Autowired
     MediaService mediaService;
 
     @GetMapping("/posts/new")
@@ -48,6 +55,7 @@ public class PostsController {
 
     @PostMapping("/posts")
     public RedirectView handleNewPost(@RequestParam("content") String content,
+                                      @RequestParam("privacy") String privacy,
                                       @RequestParam(value = "media_file", required = false) MultipartFile mediaFile,
                                       @AuthenticationPrincipal OidcUser oidcUser) throws IOException {
 
@@ -70,6 +78,7 @@ public class PostsController {
                 }
                 String mediaUrl = mediaService.uploadVideoOrAudio(mediaFile);
                 post.setMediaUrl(mediaUrl);
+                post.setPrivate_post(Objects.equals(privacy, "PRIVATE"));
             } else if (contentType != null && contentType.startsWith("video")) {
                 post.setMediaType("video");
                 if (mediaFile.getSize() > (256 * 1024 * 1024)) {
@@ -77,6 +86,7 @@ public class PostsController {
                 }
                 String mediaUrl = mediaService.uploadVideoOrAudio(mediaFile);
                 post.setMediaUrl(mediaUrl);
+                post.setPrivate_post(Objects.equals(privacy, "PRIVATE"));
             } else {
                 post.setMediaType("image");
                 if (mediaFile.getSize() > (10 * 1024 * 1024)) {
@@ -84,17 +94,34 @@ public class PostsController {
                 }
                 String mediaUrl = mediaService.uploadImage(mediaFile);
                 post.setMediaUrl(mediaUrl);
+                post.setPrivate_post(Objects.equals(privacy, "PRIVATE"));
             }
         }
-
         postRepository.save(post);
         return new RedirectView("/posts", true);
     }
 
+    private List<Post> postsPrivacyFilter(List<Post> posts) {
+
+        List<Post> filteredPosts = new ArrayList<>();
+        User user = authService.getCurrentUser().orElseThrow(() -> new RuntimeException("Unable to find user"));
+        for (Post post : posts) {
+            if (
+                    post.getPrivate_post() == false
+                        || post.getUser().equals(user)
+                        || relationshipService.getRelationshipToCurrentUser(post.getUser().getId(), user.getId()).equals("ACCEPTED")
+            ) {
+                filteredPosts.add(post);
+            }
+        }
+        return filteredPosts;
+    }
+
     @GetMapping("/posts")
     public String index(Model model) {
-        List<Post> posts = postRepository.findAllByOrderByIdDesc();
-        model.addAttribute("posts", posts);
+        List<Post> posts = postRepository.findAllByOrderByIdDesc(); // order by id DESC
+        List<Post> filteredPosts = postsPrivacyFilter(posts);
+        model.addAttribute("posts", filteredPosts);
         model.addAttribute("post", new Post());
         model.addAttribute("comment", new Comment());
         model.addAttribute("activePage", "posts");
