@@ -40,11 +40,15 @@ public class RelationshipService {
 
         // Loop through currentUserRelationships. Add friends, pending friends and requests to respective lists.
         for (Relationship relationship: currentUserRelationships) {
+            System.out.println("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+            System.out.println(relationship);
             if (relationship.getStatus() == Relationship.Status.ACCEPTED) {
                 if (relationship.getSender().getId().equals(currentUserId)) {
+                    System.out.println("ADDING FRIEND");
                     friends.add(relationship.getReceiver()); // current user is sender → take receiver
                 } else {
-                    friends.add(relationship.getSender());  // current user is receiver → take sender
+                    friends.add(relationship.getSender());
+                    System.out.println("ADDING FRIEND");// current user is receiver → take sender
                 }
             } else if (relationship.getStatus() == Relationship.Status.PENDING) {
                 if (relationship.getSender().getId().equals(currentUserId)) {
