@@ -12,11 +12,17 @@
                 <p class="text-muted" th:text="${profileUser.bio ?: 'No biography provided.'}"></p>
             </div>
 
-            <!-- PROFILE ACTION BUTTONS - is this user your frinnd is the friends request pending or add as friend -->
+            <!-- PROFILE ACTION BUTTONS - is this user your friend is the friends request pending or add as friend -->
             <div class="d-flex">
-                <form th:action="@{/users/{id}/block(id=${profileUser.id})}" method="post">
-                    <button th:id="'block-' + ${profileUser.id}" type="submit" class="btn btn-primary me-2">Block</button>
-                </form>
+                <div th:if="${relationshipStatus != 'OWN PROFILE' and relationshipStatus != 'BLOCKED'}">
+                    <form th:action="@{/users/{id}/block(id=${profileUser.id})}" method="post">
+                        <button th:id="'block-' + ${profileUser.id}"
+                                type="submit"
+                                class="btn btn-primary me-2">
+                            Block
+                        </button>
+                    </form>
+                </div>
                 <form th:if="${relationshipStatus == 'NONE'}"
                       th:action="@{/friends/{id}/request(id=${profileUser.id})}"
                       method="post">
