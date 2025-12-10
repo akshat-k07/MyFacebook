@@ -24,8 +24,8 @@
 
     <!-- IMAGE -->
     <div class="mb-3">
-        <img th:if="${post.imagePath}"
-             th:src="${post.imagePath}"
+        <img th:if="${post.mediaUrl}"
+             th:src="${post.mediaUrl}"
              alt="Post image"
              class="img-fluid rounded"
              style="max-height: 600px; object-fit: cover;">
@@ -89,7 +89,7 @@
     <hr>
 
     <!-- BACK LINK -->
-    <a class="btn btn-primary btn-sm" th:href="@{/posts}">
+    <a class="btn btn-secondary btn-sm" th:href="@{/posts}">
         ← Back to Posts
     </a>
 

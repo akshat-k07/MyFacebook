@@ -1,130 +1,26 @@
-<!--<div th:fragment="profileDetails">-->
-<!--    <h1>Profile Details</h1>-->
-<!--    <h5>Please fill in your details to finish completing your account!</h5>-->
-
-<!--    <div>-->
-<!--        <form method="post" id="edit-user-form" th:action="@{/details}">-->
-
-<!--            <label for="tag">UserTag:</label><br>-->
-<!--            <input required type="text" id="tag" name="username" th:value="${profileUser.username}"><br><br>-->
-
-<!--            <label for="name">Name:</label><br>-->
-<!--            <input required type="text" id="name" name="full_name" th:value="${profileUser.full_name}"><br><br>-->
-
-<!--            <label for="email">Email:</label><br>-->
-<!--            <input required type="email" id="email" name="email" th:value="${profileUser.email}"><br><br>-->
-
-<!--            <label for="bio">Bio:</label><br>-->
-<!--            <input required type="text" id="bio" name="bio" th:value="${profileUser.bio}"><br><br>-->
-
-<!--            <label for="pic">Profile Picture (add URL):</label><br>-->
-<!--            <input required type="text" id="pic" name="avatar" th:value="${profileUser.avatar}"><br><br>-->
-
-<!--            <input id="submit" type="submit" value="Submit">-->
-<!--        </form>--><!--<div th:fragment="profileDetails">-->
-<!--    <h1>Profile Details</h1>-->
-<!--    <h5>Please fill in your details to finish completing your account!</h5>-->
-
-<!--    <div>-->
-<!--        <form method="post" id="edit-user-form" th:action="@{/details}">-->
-
-<!--            <label for="tag">UserTag:</label><br>-->
-<!--            <input required type="text" id="tag" name="username" th:value="${profileUser.username}"><br><br>-->
-
-<!--            <label for="name">Name:</label><br>-->
-<!--            <input required type="text" id="name" name="full_name" th:value="${profileUser.full_name}"><br><br>-->
-
-<!--            <label for="email">Email:</label><br>-->
-<!--            <input required type="email" id="email" name="email" th:value="${profileUser.email}"><br><br>-->
-
-<!--            <label for="bio">Bio:</label><br>-->
-<!--            <input required type="text" id="bio" name="bio" th:value="${profileUser.bio}"><br><br>-->
-
-<!--            <label for="pic">Profile Picture (add URL):</label><br>-->
-<!--            <input required type="text" id="pic" name="avatar" th:value="${profileUser.avatar}"><br><br>-->
-
-<!--            <input id="submit" type="submit" value="Submit">-->
-<!--        </form>-->
-<!--    </div>-->
-<!--</div>-->
-
-
-
 <div xmlns:th="http://www.thymeleaf.org" th:fragment="profileDetails(profileUser)">
-
     <h1>Profile Details</h1>
     <h5>Please fill in your details to finish completing your account!</h5>
+    <div>
+        <form method="post" id="edit-user-form" th:action="@{/details}" enctype="multipart/form-data">
 
-    <form method="post" id="edit-user-form" th:action="@{/details}">
+            <label for="tag">UserTag:</label><br>
+            <input required type="text" id="tag" name="username" th:value="${profileUser.username}"><br><br>
 
-        <label for="tag">UserTag:</label><br>
-        <input required type="text" id="tag" name="username"
-               th:value="${profileUser.username}">
-        <br><br>
+            <label for="name" >Name:</label><br>
+            <input required type="text" id="name" name="full_name" th:value="${profileUser.full_name}"><br><br>
 
-        <label for="name">Name:</label><br>
-        <input required type="text" id="name" name="full_name"
-               th:value="${profileUser.full_name}">
-        <br><br>
+            <label for="email">Email:</label><br>
+            <input required type="email" id="email" name="email" th:value="${profileUser.email}"><br><br>
 
-        <label for="email">Email:</label><br>
-        <input required type="email" id="email" name="email"
-               th:value="${profileUser.email}">
-        <br><br>
+            <label for="bio">Bio:</label><br>
+            <input required type="text" id="bio" name="bio" th:value="${profileUser.bio}"><br><br>
 
-        <label for="bio">Bio:</label><br>
-        <input required type="text" id="bio" name="bio"
-               th:value="${profileUser.bio}">
-        <br><br>
+            <label for="avatar">Profile Picture:</label><br>
+            <input required type="file" id="avatar" name="image" accept="image/*"><br><br>
 
-        <label for="pic">Profile Picture (add URL):</label><br>
-        <input required type="text" id="pic" name="avatar"
-               th:value="${profileUser.avatar}">
-        <br><br>
-
-        <input id="submit" type="submit" value="Submit">
-    </form>
-
-</div>
-
-<!--    </div>-->
-<!--</div>-->
-
-
-
-<div xmlns:th="http://www.thymeleaf.org" th:fragment="profileDetails(profileUser)">
-
-    <h1>Profile Details</h1>
-    <h5>Please fill in your details to finish completing your account!</h5>
-
-    <form method="post" id="edit-user-form" th:action="@{/details}">
-
-        <label for="tag">UserTag:</label><br>
-        <input required type="text" id="tag" name="username"
-               th:value="${profileUser.username}">
-        <br><br>
-
-        <label for="name">Name:</label><br>
-        <input required type="text" id="name" name="full_name"
-               th:value="${profileUser.full_name}">
-        <br><br>
-
-        <label for="email">Email:</label><br>
-        <input required type="email" id="email" name="email"
-               th:value="${profileUser.email}">
-        <br><br>
-
-        <label for="bio">Bio:</label><br>
-        <input required type="text" id="bio" name="bio"
-               th:value="${profileUser.bio}">
-        <br><br>
-
-        <label for="pic">Profile Picture (add URL):</label><br>
-        <input required type="text" id="pic" name="avatar"
-               th:value="${profileUser.avatar}">
-        <br><br>
-
-        <input id="submit" type="submit" value="Submit">
-    </form>
+            <input id="submit" type="submit" value="Submit">
+        </form>
+    </div>
 
 </div>
