@@ -23,6 +23,7 @@ import org.springframework.web.servlet.view.RedirectView;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.view.RedirectView;
 
@@ -104,6 +105,8 @@ public class UsersController {
             List<Post> userPosts = postRepository.findByUserIdOrderByTimestampDesc(profileUserId);
             model.addAttribute("posts", userPosts);
             model.addAttribute("profileUser", profileUser);
+            model.addAttribute("currentUser", getCurrentUser());
+
             RelationshipService.FriendsData data =
                     relationshipService.getFriendsData(profileUser);
 
@@ -192,4 +195,11 @@ public class UsersController {
         userRepository.save(user);
         return "redirect:/users/" + user.getId();
     }
+
+    // Keeps the current user available throughout the application, allowing profile images to be clicked and open the correct user profile.
+    @ModelAttribute("currentUser")
+    public User populateCurrentUser() {
+        return authService.getCurrentUser().orElse(null);
+    }
+
 }

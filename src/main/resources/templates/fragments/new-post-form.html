@@ -1,24 +1,28 @@
 <div th:fragment="newPostForm">
     <div class="card p-3 shadow-sm mb-4" style="border-radius: 12px;">
 
-        <div class="d-flex align-items-center"
-             data-bs-toggle="modal"
-             data-bs-target="#newPostModal"
-             style="cursor:pointer;">
+        <div class="d-flex align-items-center">
 
-            <img src="/images/avatar.png"
-                 class="rounded-circle me-3"
-                 style="width:40px; height:40px;" />
-
-            <div class="form-control">
-                What’s on your mind?
+            <!-- CLICK TO GO TO USERS PROFILE-->
+            <a th:href="@{/users/{id}(id=${currentUser.id})}" class="me-3">
+                <img th:src="${currentUser.avatar} ?: '/images/avatar.png'"
+                     class="rounded-circle"
+                     style="width:40px; height:40px; object-fit:cover;">
+            </a>
+            <!-- NO A REALLY INPUT BUT OPENS THE MODAL -->
+            <div class="flex-grow-1">
+                <div class="form-control"
+                     data-bs-toggle="modal"
+                     data-bs-target="#newPostModal"
+                     style="border-radius: 20px; cursor:pointer;">
+                    What’s on your mind?
+                </div>
             </div>
         </div>
-
     </div>
 
 
-    <!-- MODAL code-->
+    <!-- MODAL code -->
     <div class="modal fade" id="newPostModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
@@ -48,9 +52,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="submit"
-                                class="btn btn-primary w-100"
-                                >
+                        <button type="submit" class="btn btn-primary w-100">
                             Post
                         </button>
                     </div>
