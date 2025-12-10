@@ -1,85 +1,8 @@
-
-
 <div xmlns:th="http://www.thymeleaf.org"
      th:replace="layout/main :: layout('Profile', ~{::content})">
-    <h1 th:text="${profileUser.full_name} ?: 'Unknown User'"></h1><br>
 
-    <div th:if="${relationshipStatus == 'NONE'}">
-        <form th:action="@{/friends/{id}/request(id=${profileUser.id})}" method="post">
-            <button type="submit">Add Friend</button>
-        </form>
-    </div>
+    <div th:fragment="content">
+        <th:block th:replace="fragments/profile-page :: profilePage"></th:block>
 
-    <form th:action="@{/users/{id}/block(id=${profileUser.id})}" method="post">
-        <button th:id="'block-' + ${profileUser.id}" type="submit">Block</button>
-    </form>
-
-    <div th:if="${relationshipStatus == 'PENDING'}">
-        <button type="button" th:disabled="true">Friendship Pending</button>
-    </div>
-
-    <p class="seltest_status">Status: <span th:text="${profileUser.status}"></span></p>
-    <div th:if="${relationshipStatus == 'ACCEPTED'}">
-        <p>Friends ✅</p>
-    </div>
-
-    <br>
-
-    <img th:src="${profileUser.avatar} ?: '/images/default_avatar.png'"
-         alt="User Profile Picture"
-         style="width: 150px; height: 150px;">
-
-    <p>UserTag: <span th:text="${profileUser.username}"></span></p><br>
-    <p>Email: <span th:text="${profileUser.email}"></span></p><br>
-    <p>Bio: <span th:text="${profileUser.bio} ?: 'No biography provided.'"></span></p><br>
-    <p>Status: <span th:text="${profileUser.status}"></span></p>
-
-    <h4>Posts by <span th:text="${profileUser.email}">user</span></h4>
-
-    <div th:if="${#lists.isEmpty(posts)}">
-        <p>This user hasn’t posted anything yet.</p>
-    </div>
-
-    <ul th:if="${!#lists.isEmpty(posts)}">
-        <li th:each="post : ${posts}">
-            <a th:href="@{/posts/{id}(id=${post.id})}"
-               th:text="${post.content}"></a>
-        </li>
-    </ul>
-
-    <a th:href="@{/users}">Back to Users</a>
-
-    <div th:if="${relationshipStatus == 'OWN PROFILE'}">
-        <label for="revealCheckbox" class="button">Edit Profile</label>
-        <input type="checkbox" id="revealCheckbox">
-
-        <form method="post"
-              id="edit-user-form"
-              th:action="@{/users/new}"
-              enctype="multipart/form-data">
-
-            <div th:if="${errorMessage}" style="color: red; margin-bottom:10px;">
-                <p th:text="${errorMessage}"></p>
-            </div>
-
-            <input type="hidden" name="id" th:value="${profileUser.id}">
-
-            <label for="tag">Edit UserTag:</label><br>
-            <input required type="text" id="tag" name="username" th:value="${profileUser.username}"><br><br>
-
-            <label for="name">Edit Name:</label><br>
-            <input required type="text" id="name" name="full_name" th:value="${profileUser.full_name}"><br><br>
-
-            <label for="email">Edit Email:</label><br>
-            <input required type="email" id="email" name="email" th:value="${profileUser.email}"><br><br>
-
-            <label for="bio">Edit Bio:</label><br>
-            <input required type="text" id="bio" name="bio" th:value="${profileUser.bio}"><br><br>
-
-            <label for="avatar">Edit Profile Picture:</label><br>
-            <input type="file" id="avatar" name="image" accept="image/png, image/jpeg, image/gif"><br><br>
-
-            <input id="submit" type="submit" value="Update">
-        </form>
     </div>
 </div>
