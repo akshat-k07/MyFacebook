@@ -1,0 +1,64 @@
+<div xmlns:th="http://www.thymeleaf.org"
+     th:fragment="blockedContent">
+
+    <div class="container mt-4">
+
+        <h1 class="mb-4 text-center">Blocked Users</h1>
+
+        <!-- No blocked users -->
+        <div th:if="${#lists.isEmpty(blockedUsers)}"
+             class="p-3 mb-3 text-center bg-danger-subtle text-danger border border-danger-subtle rounded">
+            You haven’t blocked anyone yet.
+        </div>
+
+        <!-- Card list -->
+        <ul class="list-group" th:if="${!#lists.isEmpty(blockedUsers)}">
+
+            <li class="list-group-item d-flex align-items-center justify-content-between"
+                th:each="user : ${blockedUsers}">
+
+                <!-- Left side: avatar + user info -->
+                <div class="d-flex align-items-center">
+
+                    <!-- Profile picture -->
+                    <img th:src="@{${user.avatar}}"
+                         alt="Profile"
+                         class="rounded-circle me-3"
+                         style="width: 50px; height: 50px; object-fit: cover;">
+
+                    <!-- Name + username + email -->
+                    <div>
+                        <strong th:text="${user.full_name}">Full Name</strong><br>
+                        <span class="text-muted">@<span th:text="${user.username}"></span></span><br>
+                        <small th:text="${user.email}"></small>
+                    </div>
+
+                </div>
+
+                <!-- Right side: actions -->
+                <div>
+                    <a th:href="@{/users/{id}(id=${user.id})}"
+                       class="btn btn-primary btn-sm me-2">
+                        View Profile
+                    </a>
+
+                    <form th:action="@{/users/{id}/unblock(id=${user.id})}"
+                          method="post"
+                          class="d-inline">
+                        <button class="btn btn-danger btn-sm" type="submit">
+                            Unblock
+                        </button>
+                    </form>
+                </div>
+
+            </li>
+
+        </ul>
+
+        <div class="text-center mt-4">
+            <a th:href="@{/friends}" class="btn btn-primary">Back to Friends</a>
+        </div>
+
+    </div>
+
+</div>
