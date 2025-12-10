@@ -36,6 +36,8 @@ public class PostsController {
     PostRepository postRepository;
     @Autowired
     UserRepository userRepository;
+     @Autowired
+     AuthService authService;    // Contains getCurrentUser method
     @Autowired
     CommentRepository commentRepository;
     @Autowired
@@ -140,4 +142,11 @@ public class PostsController {
         model.addAttribute("comment", new Comment());
         return "posts/PostPage";
     }
+
+// Keeps the current user available throughout the application, allowing profile images to be clicked and open the correct user profile.
+    @ModelAttribute("currentUser")
+    public User populateCurrentUser() {
+        return authService.getCurrentUser().orElse(null);
+    }
+
 }
