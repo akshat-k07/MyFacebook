@@ -9,8 +9,10 @@ import com.makersacademy.acebook.service.FileUploadService;
 import com.makersacademy.acebook.service.RelationshipService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
+import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -47,23 +49,33 @@ public class UsersController {
     }
 
     @GetMapping("/users/after-login")
-    public RedirectView afterLogin() {
-        DefaultOidcUser principal = (DefaultOidcUser) SecurityContextHolder
-                .getContext()
-                .getAuthentication()
-                .getPrincipal();
-
-        User currentUser = getCurrentUser();
-
-        if (currentUser.getStatus() != User.Status.BANNED) {
-            currentUser.setStatus(User.Status.ONLINE);
-            userRepository.save(currentUser);
+    public String afterLogin(@AuthenticationPrincipal OAuth2User oauth2User) {
+        if (oauth2User == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "No authenticated user");
         }
-
-        if (currentUser.getUsername().equals("null")) {
-            return new RedirectView("/details");
+        String email = (String) oauth2User.getAttributes().get("email");
+        if (email == null || email.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "No email on authenticated user");
         }
-        return new RedirectView("/posts");
+        Optional<User> optionalUser = userRepository.findUserByEmail(email);
+        User user;
+        if (optionalUser.isPresent()) {
+            user = optionalUser.get();
+        } else {
+            user = new User();
+            user.setEmail(email);
+            String nickname = (String) oauth2User.getAttributes().get("nickname");
+            String username = "null";
+            user.setUsername(username);
+        }
+        if (user.getStatus() != User.Status.BANNED) {
+            user.setStatus(User.Status.ONLINE);
+            userRepository.save(user);
+        }
+        if (user.getUsername() == null || user.getUsername().equals("null")) {
+            return "redirect:/details";
+        }
+        return "redirect:/posts";
     }
 
     @GetMapping("/users/banned")
@@ -82,7 +94,7 @@ public class UsersController {
 
     @GetMapping("/users/{id}")
     public String profile(@PathVariable("id") Long profileUserId, Model model) {
-        try{
+        try {
             User profileUser = userRepository.findById(profileUserId).orElseThrow(
                     () -> new RuntimeException("User profile not found")
             );
@@ -93,20 +105,26 @@ public class UsersController {
             model.addAttribute("relationshipStatus", relationshipStatus);
             List<Post> userPosts = postRepository.findByUserIdOrderByTimestampDesc(profileUserId);
             model.addAttribute("posts", userPosts);
-            model.addAttribute( "profileUser", profileUser);
+            model.addAttribute("profileUser", profileUser);
+            RelationshipService.FriendsData data =
+                    relationshipService.getFriendsData(profileUser);
+
+            model.addAttribute("friends", data.friends());
+            model.addAttribute("pendingFriends", data.pending());
+            model.addAttribute("incomingRequests", data.requests());
             return "users/UserPage";
-        }
-        catch (Exception error) {
+        } catch (Exception error) {
             model.addAttribute("errorMessage", error.getMessage());
             return "/error/404";
         }
     }
+
     @Autowired
     private FileUploadService fileUploadService; // Inject your service
 
     @PostMapping("/users/new")
     public String updateUser(@ModelAttribute User updatedUser, Model model,
-                            @RequestParam("image") MultipartFile imageFile) {
+                             @RequestParam("image") MultipartFile imageFile) {
         User user = getCurrentUser();
         Optional<User> existingUserWithNewUsername = userRepository.findByUsername(updatedUser.getUsername());
 
@@ -121,16 +139,16 @@ public class UsersController {
         user.setUsername(updatedUser.getUsername());
 
         if (!imageFile.isEmpty()) {
-                  if (imageFile.getSize() > (8 * 1024 * 1024)) {
-                      throw new RuntimeException("File too large — maximum allowed size is 8MB.");
-                  }
+            if (imageFile.getSize() > (8 * 1024 * 1024)) {
+                throw new RuntimeException("File too large — maximum allowed size is 8MB.");
+            }
 
-                  try {
-                      String imageUrl = fileUploadService.uploadFile(imageFile);
-                      user.setAvatar(imageUrl);
-                  } catch (Exception e) {
-                      e.printStackTrace();
-                  }
+            try {
+                String imageUrl = fileUploadService.uploadFile(imageFile);
+                user.setAvatar(imageUrl);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
 
         userRepository.save(user);
@@ -140,11 +158,11 @@ public class UsersController {
     @GetMapping("/details")
     public String detailsPage(Model model) {
         model.addAttribute("profileUser", getCurrentUser());
-        return "ProfileDetails";
+        return "fragments/profile-details";
     }
 
     @PostMapping("/details")
-    public String addDetails(@ModelAttribute User newUser) {
+    public String addDetails(@ModelAttribute User newUser, @RequestParam("image") MultipartFile imageFile) {
         User user = getCurrentUser();
         Optional<User> existingUser = userRepository.findByUsername(newUser.getUsername());
         if (existingUser.isPresent() &&
@@ -157,9 +175,24 @@ public class UsersController {
         user.setFull_name(newUser.getFull_name());
         user.setEmail(newUser.getEmail());
         user.setBio(newUser.getBio());
-        user.setAvatar(newUser.getAvatar());
         user.setUsername(newUser.getUsername());
 
+        if (!imageFile.isEmpty()) {
+            if (imageFile.getSize() > (8 * 1024 * 1024)) {
+                throw new RuntimeException("File too large — maximum allowed size is 8MB.");
+            }
+
+            try {
+                String imageUrl = fileUploadService.uploadFile(imageFile);
+                user.setAvatar(imageUrl);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
+        if (user.getStatus() != User.Status.BANNED) {
+            user.setStatus(User.Status.ONLINE);
+        }
         userRepository.save(user);
         return "redirect:/users/" + user.getId();
     }

@@ -1,32 +1,7 @@
-<div xmlns:th="http://www.thymeleaf.org" th:fragment="profilePage">
-    <style>
-        .button {
-            display: inline-block;
-            padding: 10px 20px;
-            margin: 8px 0;
-            font-family: inherit;
-            font-weight: 600;
-            text-align: center;
-            text-decoration: none;
-            background-color: #007bff;
-            color: #ffffff;
-            border-radius: 5px;
-            cursor: pointer;
-        }
 
-        #revealCheckbox {
-            display: none;
-        }
 
-        #revealCheckbox:checked + #edit-user-form {
-            display: block;
-        }
-
-        #edit-user-form {
-            display: none;
-        }
-    </style>
-
+<div xmlns:th="http://www.thymeleaf.org"
+     th:replace="layout/main :: layout('Profile', ~{::content})">
     <h1 th:text="${profileUser.full_name} ?: 'Unknown User'"></h1><br>
 
     <div th:if="${relationshipStatus == 'NONE'}">
@@ -43,6 +18,7 @@
         <button type="button" th:disabled="true">Friendship Pending</button>
     </div>
 
+    <p class="seltest_status">Status: <span th:text="${profileUser.status}"></span></p>
     <div th:if="${relationshipStatus == 'ACCEPTED'}">
         <p>Friends ✅</p>
     </div>
