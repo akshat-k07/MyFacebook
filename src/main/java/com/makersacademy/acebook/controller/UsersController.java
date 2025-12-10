@@ -62,11 +62,7 @@ public class UsersController {
         if (optionalUser.isPresent()) {
             user = optionalUser.get();
         } else {
-            user = new User();
-            user.setEmail(email);
-            String nickname = (String) oauth2User.getAttributes().get("nickname");
-            String username = "null";
-            user.setUsername(username);
+            user = new User(email);
         }
         if (user.getStatus() != User.Status.BANNED) {
             user.setStatus(User.Status.ONLINE);
