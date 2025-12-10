@@ -67,6 +67,7 @@ public class RelationshipsController {
     @ModelAttribute("currentUser")
     public User populateCurrentUser() {
         return authService.getCurrentUser().orElse(null);
+    }
     @PostMapping("/users/{id}/block")
     public String blockFriend(@PathVariable("id") Long friendUserId) {
         User currentUser = getCurrentUser();
