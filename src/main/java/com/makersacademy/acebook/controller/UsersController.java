@@ -5,7 +5,7 @@ import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.makersacademy.acebook.service.AuthService;
-import com.makersacademy.acebook.service.FileUploadService;
+import com.makersacademy.acebook.service.MediaService;
 import com.makersacademy.acebook.service.RelationshipService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -26,6 +26,7 @@ import java.util.Optional;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.view.RedirectView;
 
+import javax.print.attribute.standard.Media;
 import java.util.List;
 
 @Controller
@@ -33,10 +34,11 @@ public class UsersController {
     @Autowired
     UserRepository userRepository;
     @Autowired
-    AuthService authService;    // Contains getCurrentUser method
-
+    AuthService authService;
     @Autowired
-    RelationshipService relationshipService;    // Contains getFriendsData and acceptRelationship methods
+    MediaService mediaService;
+    @Autowired
+    RelationshipService relationshipService;
     @Autowired
     private PostRepository postRepository;
 
@@ -115,12 +117,10 @@ public class UsersController {
         }
     }
 
-    @Autowired
-    private FileUploadService fileUploadService; // Inject your service
 
     @PostMapping("/users/new")
     public String updateUser(@ModelAttribute User updatedUser, Model model,
-                             @RequestParam("image") MultipartFile imageFile) {
+                             @RequestParam(value = "image") MultipartFile imageFile) {
         User user = getCurrentUser();
         Optional<User> existingUserWithNewUsername = userRepository.findByUsername(updatedUser.getUsername());
 
@@ -135,12 +135,12 @@ public class UsersController {
         user.setUsername(updatedUser.getUsername());
 
         if (!imageFile.isEmpty()) {
-            if (imageFile.getSize() > (8 * 1024 * 1024)) {
-                throw new RuntimeException("File too large — maximum allowed size is 8MB.");
+            if (imageFile.getSize() > (10 * 1024 * 1024)) {
+                throw new RuntimeException("File too large — maximum allowed size is 10MB.");
             }
 
             try {
-                String imageUrl = fileUploadService.uploadFile(imageFile);
+                String imageUrl = mediaService.uploadImage(imageFile);
                 user.setAvatar(imageUrl);
             } catch (Exception e) {
                 e.printStackTrace();
@@ -174,12 +174,12 @@ public class UsersController {
         user.setUsername(newUser.getUsername());
 
         if (!imageFile.isEmpty()) {
-            if (imageFile.getSize() > (8 * 1024 * 1024)) {
-                throw new RuntimeException("File too large — maximum allowed size is 8MB.");
+            if (imageFile.getSize() > (10 * 1024 * 1024)) {
+                throw new RuntimeException("File too large — maximum allowed size is 10MB.");
             }
 
             try {
-                String imageUrl = fileUploadService.uploadFile(imageFile);
+                String imageUrl = mediaService.uploadImage(imageFile);
                 user.setAvatar(imageUrl);
             } catch (Exception e) {
                 e.printStackTrace();

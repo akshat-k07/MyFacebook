@@ -27,17 +27,25 @@
                     <h5 class="modal-title">Create Post</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-                <form th:action="@{/posts/new}" method="post" enctype="multipart/form-data">
+                <form th:action="@{/posts}" method="post" enctype="multipart/form-data">
                     <div class="modal-body">
                         <textarea name="content"
                                   class="form-control mb-3"
                                   rows="4"
                                   placeholder="What’s on your mind?"
                                   required></textarea>
-                        <input type="file"
-                               class="form-control mb-3"
-                               name="imageFile"
-                               accept="image/*">
+                        <div class="mb-3">
+                            <input type="file"
+                                   class="form-control mb-3"
+                                   id="media_file"
+                                   name="media_file"
+                                   accept="image/*, video/*, audio/*">
+                            <button type="button"
+                                    id="clearMediaBtn"
+                                    class="btn btn-outline-secondary btn-sm mt-2 d-none">
+                                Remove selected file
+                            </button>
+                        </div>
                     </div>
                     <div class="modal-footer">
                         <button type="submit"
@@ -50,5 +58,25 @@
             </div>
         </div>
     </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const mediaInput = document.querySelector('input[name="media_file"]');
+            const clearBtn = document.getElementById("clearMediaBtn");
+            if (!mediaInput || !clearBtn) {
+                return;
+            }
 
+            mediaInput.addEventListener("change", function () {
+                if (mediaInput.files && mediaInput.files.length > 0) {
+                    clearBtn.classList.remove("d-none");
+                } else {
+                    clearBtn.classList.add("d-none");
+                }
+            });
+            clearBtn.addEventListener("click", function () {
+                mediaInput.value = "";
+                clearBtn.classList.add("d-none");
+            });
+        });
+    </script>
 </div>
