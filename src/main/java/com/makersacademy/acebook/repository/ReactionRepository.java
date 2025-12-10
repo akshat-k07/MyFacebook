@@ -10,4 +10,5 @@ import java.util.Optional;
 public interface ReactionRepository extends CrudRepository<Reaction, Long> {
     Optional<Reaction> findByPostAndUser(Post post, User user);
     Long countByPostAndReactionType(Post post, Reaction.ReactionType reactionType);
+    boolean existsByUserAndPost(User user, Post post);
 }

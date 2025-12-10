@@ -45,23 +45,36 @@ public class ReactionsController {
     @Data
     public class ReactionResponseData {
         private Long postId;
-        private Long reactionCount;
-        private boolean userLikesPost;
+        private Long likeCount;
+        private boolean userHasReacted;
     }
 
     @PostMapping("/reactions")
     public ResponseEntity<ReactionResponseData> postReaction(@RequestBody ReactionRequest request) {
         Post post = postRepository.findById(request.getPostId())
                 .orElseThrow(() -> new RuntimeException("Post not found"));
-        Reaction reaction = new Reaction(post, getCurrentUser(), request.getReactionType());
-        reactionRepository.save(reaction);
+        Long likeCount;
+        boolean userHasReacted;
+
         Optional<Reaction> currentUserReaction = reactionRepository.findByPostAndUser(post, getCurrentUser());
-        boolean userLikesPost = currentUserReaction.isPresent();
-        Long likeCount = reactionRepository.countByPostAndReactionType(post, Reaction.ReactionType.LIKE);
+
+        if (currentUserReaction.isPresent()) {
+            // DELETE (UNLIKE)
+            reactionRepository.delete(currentUserReaction.get());
+            userHasReacted = false;
+            likeCount = reactionRepository.countByPostAndReactionType(post, Reaction.ReactionType.LIKE); // Counts only likes
+        } else {
+            // CREATE (LIKE)
+            Reaction reaction = new Reaction(post, getCurrentUser(), request.getReactionType());
+            reactionRepository.save(reaction);
+            userHasReacted = true;
+            likeCount = reactionRepository.countByPostAndReactionType(post, Reaction.ReactionType.LIKE); // Counts only likes
+        }
+
         ReactionResponseData responseData = new ReactionResponseData();
         responseData.setPostId(post.getId());
-        responseData.setReactionCount(likeCount);
-        responseData.setUserLikesPost(userLikesPost);
+        responseData.setLikeCount(likeCount);
+        responseData.setUserHasReacted(userHasReacted);
         return ResponseEntity.ok(responseData);
     }
 }

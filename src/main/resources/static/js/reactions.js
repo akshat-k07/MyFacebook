@@ -16,6 +16,14 @@ function postReaction(postId, reactionType) {
           })
     .then(data => {
         console.log(data);
+        const likeCountId = `like-count-${data.postId}`;
+        const likeCount = document.getElementById(likeCountId);
+        likeCount.textContent = data.likeCount;
+
+        const likeButtonId = `like-btn-${data.postId}`;
+        const likeButton = document.getElementById(likeButtonId);
+        likeButton.textContent = data.userHasReacted ? 'Unlike' : 'Like';
+
     })
     .catch(error => console.error("Could not process reaction:", error)
     );

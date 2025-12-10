@@ -63,13 +63,21 @@
 
         <!--        <hr>-->
 
-        <!-- ADD LIKE BUTTON -->
+        <!-- LIKE COUNT -->
+        <div>
+            <p>Like count: </p>
+            <span th:id="'like-count-' + ${post.id}"
+                  th:text="${post.getReactionCount()}">
+            </span>
+        </div> <br>
+        <!-- LIKE BUTTON -->
         <button type="button"
                 class="react-btn btn btn-sm btn-primary mb-3"
                 th:id="'like-btn-' + ${post.id}"
                 th:attr="data-post-id=${post.id}"
+                th:text="${userReactionStatus.get(post.id)} ? 'Unlike' : 'Like'"
+                th:classappend="${userReactionStatus.get(post.id)} ? 'user-reacted' : ''"
                 data-reaction-type="LIKE">
-            Like
         </button>
 
         <!-- ADD COMMENT BUTTON  with icon-->
