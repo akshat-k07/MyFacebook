@@ -29,6 +29,15 @@
                 </div>
                 <form th:action="@{/posts/new}" method="post" enctype="multipart/form-data">
                     <div class="modal-body">
+
+                        <div class="mb-3">
+                            <label for="privacySelect" class="form-label visually-hidden">Post Visibility</label>
+                            <select class="form-select w-50" id="privacySelect" name="privacy">
+                                <option value="PUBLIC" selected>Public</option>
+                                <option value="PRIVATE">Private</option>
+                            </select>
+                        </div>
+
                         <textarea name="content"
                                   class="form-control mb-3"
                                   rows="4"

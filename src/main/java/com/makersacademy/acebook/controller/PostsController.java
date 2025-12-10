@@ -23,6 +23,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
 @Controller
@@ -42,6 +43,7 @@ public class PostsController {
 
     @PostMapping("/posts/new")
     public RedirectView handleNewPost(@RequestParam("content") String content,
+                                      @RequestParam("privacy") String privacy,
                                       @RequestParam(value = "imageFile", required = false) MultipartFile imageFile,
                                       @AuthenticationPrincipal OidcUser oidcUser) throws IOException {
 
@@ -71,6 +73,8 @@ public class PostsController {
         }
         Post post = new Post(content, user);
         post.setImagePath(imagePath);
+        // If form returns PRIVATE set database field to true, else set to false.
+        post.setPrivate_post(Objects.equals(privacy, "PRIVATE"));
 
         postRepository.save(post);
         return new RedirectView("/posts", true);
