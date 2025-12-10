@@ -37,12 +37,10 @@ public class PostsController {
     PostRepository postRepository;
     @Autowired
     UserRepository userRepository;
-     @Autowired
-     AuthService authService;    // Contains getCurrentUser method
+    @Autowired
+    AuthService authService;    // Contains getCurrentUser method
     @Autowired
     CommentRepository commentRepository;
-    @Autowired
-    AuthService authService;
     @Autowired
     RelationshipService relationshipService;
     @Autowired
