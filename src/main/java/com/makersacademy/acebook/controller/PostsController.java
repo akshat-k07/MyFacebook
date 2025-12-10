@@ -6,6 +6,7 @@ import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.CommentRepository;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
+import com.makersacademy.acebook.service.MediaService;
 import com.makersacademy.acebook.service.AuthService;
 import com.makersacademy.acebook.service.RelationshipService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,16 +45,18 @@ public class PostsController {
     AuthService authService;
     @Autowired
     RelationshipService relationshipService;
+    @Autowired
+    MediaService mediaService;
 
     @GetMapping("/posts/new")
     public String showNewPostForm() {
         return "content";
     }
 
-    @PostMapping("/posts/new")
+    @PostMapping("/posts")
     public RedirectView handleNewPost(@RequestParam("content") String content,
                                       @RequestParam("privacy") String privacy,
-                                      @RequestParam(value = "imageFile", required = false) MultipartFile imageFile,
+                                      @RequestParam(value = "media_file", required = false) MultipartFile mediaFile,
                                       @AuthenticationPrincipal OidcUser oidcUser) throws IOException {
 
         String email = oidcUser.getEmail();
@@ -63,28 +66,37 @@ public class PostsController {
                     newUser.setEmail(email);
                     return userRepository.save(newUser);
                 });
-        String imagePath = null;
 
-        if (imageFile != null && !imageFile.isEmpty()) {
-            Path uploadDir = Paths.get("uploads")
-                    .toAbsolutePath()
-                    .normalize();
-            Files.createDirectories(uploadDir);
-            String originalFilename = imageFile.getOriginalFilename();
-            String extension = "";
-            if (originalFilename != null && originalFilename.contains(".")) {
-                extension = originalFilename.substring(originalFilename.lastIndexOf("."));
-            }
-            String newFilename = UUID.randomUUID().toString() + extension;
-            Path targetPath = uploadDir.resolve(newFilename);
-            Files.copy(imageFile.getInputStream(), targetPath, StandardCopyOption.REPLACE_EXISTING);
-            imagePath = "/uploads/" + newFilename;
-        }
         Post post = new Post(content, user);
-        post.setImagePath(imagePath);
-        // If form returns PRIVATE set database field to true, else set to false.
-        post.setPrivate_post(Objects.equals(privacy, "PRIVATE"));
 
+        if (mediaFile != null && !mediaFile.isEmpty()) {
+            String contentType = mediaFile.getContentType();
+            if (contentType != null && contentType.startsWith("audio")) {
+                post.setMediaType("audio");
+                if (mediaFile.getSize() > (256 * 1024 * 1024)) {
+                    throw new RuntimeException("File too large — maximum allowed size is 256MB.");
+                }
+                String mediaUrl = mediaService.uploadVideoOrAudio(mediaFile);
+                post.setMediaUrl(mediaUrl);
+                post.setPrivate_post(Objects.equals(privacy, "PRIVATE"));
+            } else if (contentType != null && contentType.startsWith("video")) {
+                post.setMediaType("video");
+                if (mediaFile.getSize() > (256 * 1024 * 1024)) {
+                    throw new RuntimeException("File too large — maximum allowed size is 256MB.");
+                }
+                String mediaUrl = mediaService.uploadVideoOrAudio(mediaFile);
+                post.setMediaUrl(mediaUrl);
+                post.setPrivate_post(Objects.equals(privacy, "PRIVATE"));
+            } else {
+                post.setMediaType("image");
+                if (mediaFile.getSize() > (10 * 1024 * 1024)) {
+                    throw new RuntimeException("File too large — maximum allowed size is 10MB.");
+                }
+                String mediaUrl = mediaService.uploadImage(mediaFile);
+                post.setMediaUrl(mediaUrl);
+                post.setPrivate_post(Objects.equals(privacy, "PRIVATE"));
+            }
+        }
         postRepository.save(post);
         return new RedirectView("/posts", true);
     }
@@ -114,21 +126,6 @@ public class PostsController {
         model.addAttribute("comment", new Comment());
         model.addAttribute("activePage", "posts");
         return "posts/index";
-    }
-
-    @PostMapping("/posts")
-    public RedirectView create(@ModelAttribute Post post) {
-        DefaultOidcUser principal = (DefaultOidcUser) SecurityContextHolder
-                .getContext()
-                .getAuthentication()
-                .getPrincipal();
-        String email = (String) principal.getAttributes().get("email");
-        User user = userRepository
-                .findUserByEmail(email)
-                .orElseThrow(() -> new RuntimeException("User not found"));
-        post.setUser(user);
-        postRepository.save(post);
-        return new RedirectView("/posts");
     }
 
     @GetMapping("/posts/{id}")

@@ -15,7 +15,7 @@ public class FileUploadExceptionAdvice {
                                          RedirectAttributes redirectAttributes) {
         redirectAttributes.addFlashAttribute(
                 "errorMessage",
-                "File too large — maximum allowed size is 8MB."
+                "File too large"
         );
         String referer = request.getHeader("Referer");
         return "redirect:" + (referer != null ? referer : "/");
