@@ -94,9 +94,6 @@ public class RelationshipsController {
     public String cancelFriendRequest(@RequestParam("userId") Long receiverId) {
         User currentUser = getCurrentUser();
 
-        if (currentUser == null) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
-        }
 
         relationshipService.cancelFriendRequest(currentUser.getId(), receiverId);
 
