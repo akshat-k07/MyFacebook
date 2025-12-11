@@ -1,0 +1,15 @@
+<div th:fragment="content">
+
+    <h2 class="mb-4">Friends</h2>
+
+    <div th:insert="~{fragments/requests :: requests(incomingRequests=${incomingRequests})}"></div>
+
+    <div class="mt-4"
+         th:insert="~{fragments/pending :: pending(pendingFriends=${pendingFriends})}">
+    </div>
+
+    <div class="mt-4"
+         th:insert="~{fragments/list :: friendsList(friends=${friends})}">
+    </div>
+
+</div>

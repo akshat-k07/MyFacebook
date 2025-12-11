@@ -1,52 +1,77 @@
 <div th:fragment="profilePage" class="profile-page" xmlns:th="http://www.thymeleaf.org">
+
     <div class="container">
-        <div class="d-flex align-items-end mt-4">
+
+        <!-- PROFILE HEADER -->
+        <div class="d-flex align-items-center mt-4">
+
             <!-- PROFILE AVATAR -->
             <img th:src="${profileUser.avatar} ?: '/images/default_avatar.png'"
-                 class="rounded-circle border border-3 border-white shadow-sm mb-4"
+                 class="rounded-circle border border-3 border-white shadow-sm"
                  style="width: 160px; height: 160px; object-fit: cover;">
-            <!-- USER HERO -name  username, bio, -->
-            <div class="ms-4 flex-grow-1">
+
+            <!-- NAME + USERNAME + BIO -->
+            <div class="ms-4 flex-grow-1 pt-2">
                 <h2 class="mb-1" th:text="${profileUser.full_name ?: 'Unknown User'}"></h2>
                 <p class="text-muted mb-1">@<span th:text="${profileUser.username}"></span></p>
                 <p class="text-muted" th:text="${profileUser.bio ?: 'No biography provided.'}"></p>
             </div>
 
-            <!-- PROFILE ACTION BUTTONS - is this user your frinnd is the friends request pending or add as friend -->
-            <div class="d-flex">
-                <form th:action="@{/users/{id}/block(id=${profileUser.id})}" method="post" >
-                    <button th:id="'block-' + ${profileUser.id}" type="submit" class="btn btn-primary me-2">Block</button>
-                </form>
-                <form th:if="${relationshipStatus == 'NONE'}"
-                      th:action="@{/friends/{id}/request(id=${profileUser.id})}"
-                      method="post">
-                    <button class="btn btn-primary me-2">Add Friend</button>
-                </form>
+            <!-- ACTIONS + BACK LINK -->
+            <!-- ACTIONS + BACK LINK -->
+            <div class="d-flex flex-column align-items-end">
 
-                <!-- PEDING -->
-                <button th:if="${relationshipStatus == 'PENDING'}"
-                        class="btn btn-secondary me-2 edit-btn" disabled>
-                    Friendship Pending
-                </button>
+                <!-- BUTTONS ON TOP -->
+                <div class="d-flex mb-2">
 
-                <!-- FRINEDS -->
-               <h5> <span th:if="${relationshipStatus == 'ACCEPTED'}"
-                      class="badge bg-success fs-6 me-2">
-                    Friends ✓
-                </span></h5>
+                    <!-- ADD FRIEND -->
+                    <form th:if="${relationshipStatus == 'NONE'}"
+                          th:action="@{/friends/{id}/request(id=${profileUser.id})}" method="post">
+                        <button class="btn btn-primary me-2">Add Friend</button>
+                    </form>
 
-                <!-- IF ON YOUR ON PROFILE - you can edit button-->
-                <button class="btn btn-primary me-2 edit-btn"
-                        data-bs-toggle="modal"
-                        data-bs-target="#editProfileModal"
-                        th:if="${relationshipStatus == 'OWN PROFILE'}">
-                    Edit Profile
-                </button>
+                    <!-- PENDING -->
+                    <button th:if="${relationshipStatus == 'PENDING'}"
+                            class="btn btn-secondary me-2" disabled>
+                        Friendship Pending
+                    </button>
+
+                    <!-- FRIENDS -->
+                    <span th:if="${relationshipStatus == 'ACCEPTED'}"
+                          class="badge bg-success px-3 py-2 me-2">
+            Friends ✓
+        </span>
+
+                    <!-- EDIT PROFILE -->
+                    <button th:if="${relationshipStatus == 'OWN PROFILE'}"
+                            class="btn btn-primary me-2"
+                            data-bs-toggle="modal"
+                            data-bs-target="#editProfileModal">
+                        Edit Profile
+                    </button>
+
+                    <!-- BLOCK  -->
+                    <div th:if="${relationshipStatus != 'OWN PROFILE' and relationshipStatus != 'BLOCKED'}">
+                        <form th:action="@{/users/{id}/block(id=${profileUser.id})}" method="post">
+                            <button th:id="'block-' + ${profileUser.id}"
+                                    type="submit"
+                                    class="btn btn-primary me-2">
+                                Block
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+
+                <!-- BACK LINK BELOW BUTTON SET -->
+                <a th:href="@{/users}" class="btn btn-link p-0">&larr; Back to Users</a>
+
             </div>
         </div>
 
-        <!-- NAV TABS - to switch between posts and friends -->
-        <ul class="nav nav-tabs mt-2">
+
+        <!-- NAV TABS -->
+        <ul class="nav nav-tabs mt-3">
             <li class="nav-item">
                 <a class="nav-link active" data-bs-toggle="tab" href="#postsTab">Posts</a>
             </li>
@@ -57,26 +82,26 @@
 
 
         <!-- ABOUT SECTION -->
-        <div class="card shadow-sm my-2">
+        <div class="card shadow-sm my-3">
             <div class="card-body">
                 <h4 class="mb-3">About</h4>
+
                 <p><strong>Email:</strong> <span th:text="${profileUser.email}"></span></p>
                 <p><strong>Bio:</strong> <span th:text="${profileUser.bio ?: 'No biography provided.'}"></span></p>
                 <p><strong>Status:</strong> <span th:text="${profileUser.status}"></span></p>
             </div>
         </div>
 
-        <!-- NAV TABs CONTENT- aka post or friends info -->
-        <div class="tab-content mt-4">
-            <!-- POSTS TAB-->
-            <div class="tab-pane fade show active" id="postsTab">
 
-                <h4 class="mb-3">
-                    Posts by <span th:text="${profileUser.username}"></span>
-                </h4>
+        <!-- TAB CONTENT -->
+        <div class="tab-content mt-4">
+
+            <!-- POSTS TAB -->
+            <div class="tab-pane fade show active" id="postsTab">
+                <h4 class="mb-3">Posts by <span th:text="${profileUser.username}"></span></h4>
 
                 <div th:if="${#lists.isEmpty(posts)}" class="text-muted">
-                    This user hasn’t posted anything yet.
+                    This user hasn't posted anything yet.
                 </div>
 
                 <div th:each="post : ${posts}" class="card shadow-sm mb-3">
@@ -90,18 +115,16 @@
             </div>
 
 
-            <!-- FRIENDS TAB  -->
+            <!-- FRIENDS TAB -->
             <div class="tab-pane fade" id="friendsTab">
-
                 <h4 class="my-3">Friends</h4>
 
                 <div th:if="${relationshipStatus == 'OWN PROFILE'}">
 
-                    <!-- FRIENDS IN LIST  these are your confirmed friends -->
+                    <!-- FRIENDS LIST -->
                     <div class="my-3">
-                        <div th:if="${#lists.isEmpty(friends)}" class="text-muted">
-                            No friends yet.
-                        </div>
+                        <div th:if="${#lists.isEmpty(friends)}" class="text-muted">No friends yet.</div>
+
                         <ul class="list-group" th:if="${!#lists.isEmpty(friends)}">
                             <li class="list-group-item" th:each="user : ${friends}">
                                 <a th:href="@{/users/{id}(id=${user.id})}"
@@ -111,21 +134,21 @@
                         </ul>
                     </div>
 
-                    <!-- INCOMING FRIEND REQUESTS -->
+                    <!-- INCOMING REQUESTS -->
                     <div th:if="${!#lists.isEmpty(incomingRequests)}">
                         <h5>Incoming Friend Requests</h5>
                         <ul class="list-group">
                             <li class="list-group-item d-flex justify-content-between align-items-center"
                                 th:each="user : ${incomingRequests}">
                                 <span th:text="${user.username}"></span>
-                                <form th:action="@{/friends/{id}/accept(id=${user.id})}" method="post" class="form">
+                                <form th:action="@{/friends/{id}/accept(id=${user.id})}" method="post">
                                     <button class="btn btn-success btn-sm">Accept</button>
                                 </form>
                             </li>
                         </ul>
                     </div>
 
-                    <!-- PENDING FIREND REQUESTS -->
+                    <!-- PENDING REQUESTS -->
                     <div th:if="${!#lists.isEmpty(pendingFriends)}" class="my-4">
                         <h5>Pending Requests</h5>
                         <ul class="list-group">
@@ -134,60 +157,73 @@
                             </li>
                         </ul>
                     </div>
+
                 </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ====================== -->
+    <!-- PROFILE EDIT MODAL     -->
+    <!-- ====================== -->
+    <div class="modal fade" id="editProfileModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Update Your Profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div th:if="${errorMessage}" class="alert alert-danger mb-3">
+                        <span th:text="${errorMessage}"></span>
+                    </div>
+
+                    <form method="post" th:action="@{/users/new}" enctype="multipart/form-data">
+                        <input type="hidden" name="id" th:value="${profileUser.id}"/>
+
+                        <div class="mb-3">
+                            <label class="form-label">UserTag</label>
+                            <input class="form-control" type="text" required name="username"
+                                   th:value="${profileUser.username}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input class="form-control" type="text" required name="full_name"
+                                   th:value="${profileUser.full_name}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input class="form-control" type="email" required name="email"
+                                   th:value="${profileUser.email}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Bio</label>
+                            <textarea class="form-control" required name="bio" rows="2"
+                                      th:text="${profileUser.bio}"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Profile Picture</label>
+                            <input type="file" class="form-control" name="image"
+                                   accept="image/png, image/jpeg, image/gif">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2">Update Profile</button>
+
+                    </form>
+                </div>
+
             </div>
         </div>
     </div>
-    <!-- BACK TO USERS BUTTON -->
-    <a th:href="@{/users}" class="btn btn-link mt-4">&larr; Back to Users</a>
+
 </div>
-
-
-<!-- EDIT YOURPROFILE MODAL -->
-<div class="modal fade" id="editProfileModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Update Your Profile</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <div th:if="${errorMessage}" class="alert alert-danger mb-3">
-                    <span th:text="${errorMessage}"></span>
-                </div>
-                <form method="post" th:action="@{/users/new}" enctype="multipart/form-data">
-                    <input type="hidden" name="id" th:value="${profileUser.id}"/>
-                    <div class="mb-3">
-                        <label class="form-label">UserTag</label>
-                        <input class="form-control" type="text" required name="username"
-                               th:value="${profileUser.username}">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Name</label>
-                        <input class="form-control" type="text" required name="full_name"
-                               th:value="${profileUser.full_name}">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Email</label>
-                        <input class="form-control" type="email" required name="email"
-                               th:value="${profileUser.email}">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Bio</label>
-                        <textarea class="form-control" required name="bio" rows="2"
-                                  th:text="${profileUser.bio}"></textarea>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Profile Picture</label>
-                        <input type="file" class="form-control" name="image"
-                               accept="image/png, image/jpeg, image/gif">
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100 py-2">
-                        Update Profile
-                    </button>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
-
