@@ -28,4 +28,10 @@ public interface RelationshipRepository extends CrudRepository<Relationship, Lon
         AND r.status = 'ACCEPTED'
     """)
     Optional<Relationship> findAcceptedBetweenUsers(Long userId, Long friendId);
+    Optional<Relationship> findBySenderIdAndReceiverIdAndStatus(
+            Long senderId,
+            Long receiverId,
+            Relationship.Status status
+    );
+
 }

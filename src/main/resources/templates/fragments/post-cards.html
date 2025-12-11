@@ -3,7 +3,21 @@
     <div class="p-3 mb-4 border rounded shadow-sm bg-white">
         <div class="card shadow-sm mb-4 post-card text-decoration-none text-dark d-block"
              th:attr="data-href=@{/posts/{id}(id=${post.id})}">
-
+          <div class="card-body">
+          <!-- Avatar + username + timestamp -->
+            <div class="d-flex align-items-center mb-3">
+                <img th:src="${post.user != null && post.user.avatar != null ? post.user.avatar : '/images/avatar.png'}"
+                     alt="avatar"
+                     class="rounded-circle me-2"
+                     style="width: 40px; height: 40px; object-fit: cover;">
+                <div>
+                    <strong th:text="${post.user != null ? post.user.username : 'Unknown'}"></strong>
+                    <div class="text-muted small" th:text="${post.timestamp}"></div>
+                </div>
+            </div>
+          
+            <p class="card-text" th:text="${post.content}"></p>
+          
             <div th:if="${post.mediaUrl != null}" class="no-card-click">
                 <img th:if="${post.mediaType == 'image'}"
                      th:src="${post.mediaUrl}"
@@ -22,20 +36,7 @@
                        controls>
                 </audio>
             </div>
-            <div class="card-body">
-                <h5 class="card-title" th:text="'Post #' + ${post.id}"></h5>
-
-                <p class="card-text">
-                    Posted by:
-                    <strong th:text="${post.user != null ? post.user.email : 'Unknown'}"></strong>
-                </p>
-
-                <p class="card-text">
-                    <small class="text-muted" th:text="${post.timestamp}"></small>
-                </p>
-
-                <p class="card-text" th:text="${post.content}"></p>
-            </div>
+          </div> 
         </div>
 
         <!-- COMMENTS LIST  in an accordion-->
@@ -76,7 +77,6 @@
                 </div>
             </div>
 
-            <!--        <hr>-->
 
             <!-- LIKE COUNT -->
             <div class="like-count-display d-flex align-items-center"

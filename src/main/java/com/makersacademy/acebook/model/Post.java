@@ -1,7 +1,6 @@
 package com.makersacademy.acebook.model;
 
 import jakarta.persistence.*;
-// Import for List and initialize it
 import java.util.ArrayList;
 import java.util.List;
 

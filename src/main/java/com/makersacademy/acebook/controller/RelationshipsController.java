@@ -91,9 +91,16 @@ public class RelationshipsController {
     }
 
     @PostMapping("/friends/remove")
-    public String cancelFriendRequest(@RequestParam("userId") Long friendId) {
+    public String removeCurrentFriend(@RequestParam("userId") Long friendId) {
         User currentUser = getCurrentUser();
         relationshipService.removeFriend(currentUser.getId(), friendId);
         return "redirect:/users/" + friendId;
     }
+    @PostMapping("/friends/cancel")
+    public String cancelFriendRequest(@RequestParam("userId") Long receiverId) {
+        User currentUser = getCurrentUser();
+        relationshipService.cancelFriendRequest(currentUser.getId(), receiverId);
+        return "redirect:/users/" + receiverId;
+    }
+
 }
