@@ -5,11 +5,13 @@ import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.CommentRepository;
 import com.makersacademy.acebook.repository.PostRepository;
+import com.makersacademy.acebook.repository.ReactionRepository;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.makersacademy.acebook.service.MediaService;
 import com.makersacademy.acebook.service.AuthService;
 import com.makersacademy.acebook.service.RelationshipService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
@@ -18,6 +20,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.view.RedirectView;
 
 import java.io.IOException;
@@ -25,8 +28,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.util.HashMap;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -38,9 +43,19 @@ public class PostsController {
     @Autowired
     UserRepository userRepository;
     @Autowired
+    ReactionRepository reactionRepository;
+    @Autowired
     AuthService authService;    // Contains getCurrentUser method
     @Autowired
     CommentRepository commentRepository;
+
+    private User getCurrentUser() {
+        return authService.getCurrentUser()
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED,
+                        "User not authenticated or found in the system."
+                ));
+    }
     @Autowired
     RelationshipService relationshipService;
     @Autowired
@@ -123,6 +138,16 @@ public class PostsController {
         model.addAttribute("post", new Post());
         model.addAttribute("comment", new Comment());
         model.addAttribute("activePage", "posts");
+
+        // HashMap to store: Post ID and true/false (Current User has liked this post)
+        Map<Long, Boolean> userReactionStatus = new HashMap<>();
+        for (Post post : posts) {
+            // Check if the reaction repository finds a reaction by this user on this post
+            boolean userReacted = reactionRepository.existsByUserAndPost(getCurrentUser(), post);
+            userReactionStatus.put(post.getId(), userReacted);
+        }
+        model.addAttribute("userReactionStatus", userReactionStatus);
+
         return "posts/index";
     }
 
