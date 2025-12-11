@@ -24,11 +24,22 @@
 
     <!-- IMAGE -->
     <div class="mb-3">
-        <img th:if="${post.imagePath}"
-             th:src="${post.imagePath}"
-             alt="Post image"
-             class="img-fluid rounded"
-             style="max-height: 600px; object-fit: cover;">
+        <div th:if="${post.mediaUrl != null}">
+            <img th:if="${post.mediaType == 'image'}"
+                 th:src="${post.mediaUrl}"
+                 class="card-img-top"
+                 alt="Post image"
+                 style="width: 100%; height: auto; object-fit: cover;">
+            <video th:if="${post.mediaType == 'video'}"
+                   th:src="${post.mediaUrl}"
+                   controls
+                   style="width: 100%; height: auto; object-fit: cover;">
+            </video>
+            <audio th:if="${post.mediaType == 'audio'}"
+                   th:src="${post.mediaUrl}"
+                   controls>
+            </audio>
+        </div>
     </div>
 
     <hr>

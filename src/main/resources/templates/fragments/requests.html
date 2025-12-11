@@ -1,0 +1,32 @@
+<div th:fragment="requests(incomingRequests)">
+    <h4 class="mb-3">Incoming Requests</h4>
+
+    <div class="row g-3">
+        <div class="col-6 col-md-4 col-lg-3"
+             th:each="req : ${incomingRequests}">
+            <div class="card h-100 shadow-sm">
+
+                <img th:src="@{${req.avatar}}" class="card-img-top" alt="Profile">
+
+                <div class="card-body p-2">
+                    <h6 class="card-title mb-1" th:text="${req.name}"></h6>
+
+                   
+
+                    <div class="d-grid gap-2">
+                        <form th:action="@{/friends/accept}" method="post">
+                            <input type="hidden" th:value="${req.id}" name="userId"/>
+                            <button class="btn btn-primary btn-sm">Confirm</button>
+                        </form>
+
+                        <form th:action="@{/friends/deny}" method="post">
+                            <input type="hidden" th:value="${req.id}" name="userId"/>
+                            <button class="btn btn-outline-secondary btn-sm">Delete</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

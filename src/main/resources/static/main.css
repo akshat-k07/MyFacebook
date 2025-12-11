@@ -62,6 +62,12 @@ body {
   display: block;
   max-width: 200px;
 }
+
+/*CARDS ON FRIENDS PAGE*/
+.card img {
+    object-fit: cover;
+    height: 160px;
+}
 .form{
 
     margin: 0  !important;

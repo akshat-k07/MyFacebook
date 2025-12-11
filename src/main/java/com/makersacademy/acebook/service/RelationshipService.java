@@ -44,9 +44,10 @@ public class RelationshipService {
         for (Relationship relationship : currentUserRelationships) {
             if (relationship.getStatus() == Relationship.Status.ACCEPTED) {
                 if (relationship.getSender().getId().equals(currentUserId)) {
+   
                     friends.add(relationship.getReceiver()); // current user is sender → take receiver
                 } else {
-                    friends.add(relationship.getSender());  // current user is receiver → take sender
+                    friends.add(relationship.getSender());
                 }
             } else if (relationship.getStatus() == Relationship.Status.PENDING) {
                 if (relationship.getSender().getId().equals(currentUserId)) {

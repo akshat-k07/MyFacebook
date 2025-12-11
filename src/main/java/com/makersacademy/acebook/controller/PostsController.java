@@ -7,7 +7,9 @@ import com.makersacademy.acebook.repository.CommentRepository;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.ReactionRepository;
 import com.makersacademy.acebook.repository.UserRepository;
+import com.makersacademy.acebook.service.MediaService;
 import com.makersacademy.acebook.service.AuthService;
+import com.makersacademy.acebook.service.RelationshipService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -27,8 +29,10 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 
 @Controller
@@ -41,9 +45,9 @@ public class PostsController {
     @Autowired
     ReactionRepository reactionRepository;
     @Autowired
-    CommentRepository commentRepository;
+    AuthService authService;    // Contains getCurrentUser method
     @Autowired
-    AuthService authService;
+    CommentRepository commentRepository;
 
     private User getCurrentUser() {
         return authService.getCurrentUser()
@@ -52,15 +56,20 @@ public class PostsController {
                         "User not authenticated or found in the system."
                 ));
     }
+    @Autowired
+    RelationshipService relationshipService;
+    @Autowired
+    MediaService mediaService;
 
     @GetMapping("/posts/new")
     public String showNewPostForm() {
         return "content";
     }
 
-    @PostMapping("/posts/new")
+    @PostMapping("/posts")
     public RedirectView handleNewPost(@RequestParam("content") String content,
-                                      @RequestParam(value = "imageFile", required = false) MultipartFile imageFile,
+                                      @RequestParam("privacy") String privacy,
+                                      @RequestParam(value = "media_file", required = false) MultipartFile mediaFile,
                                       @AuthenticationPrincipal OidcUser oidcUser) throws IOException {
 
         String email = oidcUser.getEmail();
@@ -70,35 +79,62 @@ public class PostsController {
                     newUser.setEmail(email);
                     return userRepository.save(newUser);
                 });
-        String imagePath = null;
 
-        if (imageFile != null && !imageFile.isEmpty()) {
-            Path uploadDir = Paths.get("uploads")
-                    .toAbsolutePath()
-                    .normalize();
-            Files.createDirectories(uploadDir);
-            String originalFilename = imageFile.getOriginalFilename();
-            String extension = "";
-            if (originalFilename != null && originalFilename.contains(".")) {
-                extension = originalFilename.substring(originalFilename.lastIndexOf("."));
-            }
-            String newFilename = UUID.randomUUID().toString() + extension;
-            Path targetPath = uploadDir.resolve(newFilename);
-            Files.copy(imageFile.getInputStream(), targetPath, StandardCopyOption.REPLACE_EXISTING);
-            imagePath = "/uploads/" + newFilename;
-        }
         Post post = new Post(content, user);
-        post.setImagePath(imagePath);
 
+        if (mediaFile != null && !mediaFile.isEmpty()) {
+            String contentType = mediaFile.getContentType();
+            if (contentType != null && contentType.startsWith("audio")) {
+                post.setMediaType("audio");
+                if (mediaFile.getSize() > (256 * 1024 * 1024)) {
+                    throw new RuntimeException("File too large — maximum allowed size is 256MB.");
+                }
+                String mediaUrl = mediaService.uploadVideoOrAudio(mediaFile);
+                post.setMediaUrl(mediaUrl);
+                post.setPrivate_post(Objects.equals(privacy, "PRIVATE"));
+            } else if (contentType != null && contentType.startsWith("video")) {
+                post.setMediaType("video");
+                if (mediaFile.getSize() > (256 * 1024 * 1024)) {
+                    throw new RuntimeException("File too large — maximum allowed size is 256MB.");
+                }
+                String mediaUrl = mediaService.uploadVideoOrAudio(mediaFile);
+                post.setMediaUrl(mediaUrl);
+                post.setPrivate_post(Objects.equals(privacy, "PRIVATE"));
+            } else {
+                post.setMediaType("image");
+                if (mediaFile.getSize() > (10 * 1024 * 1024)) {
+                    throw new RuntimeException("File too large — maximum allowed size is 10MB.");
+                }
+                String mediaUrl = mediaService.uploadImage(mediaFile);
+                post.setMediaUrl(mediaUrl);
+                post.setPrivate_post(Objects.equals(privacy, "PRIVATE"));
+            }
+        }
         postRepository.save(post);
         return new RedirectView("/posts", true);
     }
 
+    private List<Post> postsPrivacyFilter(List<Post> posts) {
+
+        List<Post> filteredPosts = new ArrayList<>();
+        User user = authService.getCurrentUser().orElseThrow(() -> new RuntimeException("Unable to find user"));
+        for (Post post : posts) {
+            if (
+                    post.getPrivate_post() == false
+                        || post.getUser().equals(user)
+                        || relationshipService.getRelationshipToCurrentUser(post.getUser().getId(), user.getId()).equals("ACCEPTED")
+            ) {
+                filteredPosts.add(post);
+            }
+        }
+        return filteredPosts;
+    }
+
     @GetMapping("/posts")
     public String index(Model model) {
-//        Iterable<Post> posts = postRepository.findAll();
         List<Post> posts = postRepository.findAllByOrderByIdDesc(); // order by id DESC
-        model.addAttribute("posts", posts);
+        List<Post> filteredPosts = postsPrivacyFilter(posts);
+        model.addAttribute("posts", filteredPosts);
         model.addAttribute("post", new Post());
         model.addAttribute("comment", new Comment());
         model.addAttribute("activePage", "posts");
@@ -115,21 +151,6 @@ public class PostsController {
         return "posts/index";
     }
 
-    @PostMapping("/posts")
-    public RedirectView create(@ModelAttribute Post post) {
-        DefaultOidcUser principal = (DefaultOidcUser) SecurityContextHolder
-                .getContext()
-                .getAuthentication()
-                .getPrincipal();
-        String email = (String) principal.getAttributes().get("email");
-        User user = userRepository
-                .findUserByEmail(email)
-                .orElseThrow(() -> new RuntimeException("User not found"));
-        post.setUser(user);
-        postRepository.save(post);
-        return new RedirectView("/posts");
-    }
-
     @GetMapping("/posts/{id}")
     public String showPost(@PathVariable Long id, Model model) {
         Post post = postRepository.findById(id).orElse(null);
@@ -141,4 +162,11 @@ public class PostsController {
         model.addAttribute("comment", new Comment());
         return "posts/PostPage";
     }
+
+// Keeps the current user available throughout the application, allowing profile images to be clicked and open the correct user profile.
+    @ModelAttribute("currentUser")
+    public User populateCurrentUser() {
+        return authService.getCurrentUser().orElse(null);
+    }
+
 }
