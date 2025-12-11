@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/main :: layout(${otherUser.full_name} ?: 'Chat', ~{::section})}">
+<section>
+    <ul>
+        <li th:each="m : ${messages}">
+            <strong th:text="${m.sender.id == currentUserId ? 'Me' : otherUser.full_name}">User</strong>:
+            <span th:text="${m.message}">Message content</span>
+        </li>
+    </ul>
+    <hr>
+    <form method="post" th:action="@{/messages/send}">
+        <input type="hidden" name="recipientId" th:value="${otherUser.id}">
+        <input type="text" name="message" required>
+        <button type="submit">Send</button>
+    </form>
+</section>
+</html>

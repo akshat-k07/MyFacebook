@@ -43,6 +43,10 @@
         <p>Friends ✅</p>
     </div>
 
+    <div th:if="${relationshipStatus == 'ACCEPTED'}">
+        <a th:href="@{/messages/{id}(id=${profileUser.id})}">Message</a>
+    </div>
+
     <br>
 
     <img th:src="${profileUser.avatar} ?: '/images/default_avatar.png'"
@@ -103,5 +107,4 @@
         </form>
     </div>
 
-</div>
 </div>
