@@ -56,6 +56,13 @@ public class RelationshipsController {
         return "redirect:/friends";
     }
 
+    @PostMapping("/friends/{id}/deny")
+    public String declineFriendRequest(@PathVariable("id") Long friendUserId) {
+        User currentUser = getCurrentUser();
+        relationshipService.cancelFriendRequest(friendUserId, currentUser.getId());
+        return "redirect:/friends";
+    }
+
     @PostMapping("/friends/{id}/request")
     public String addFriend(@PathVariable("id") Long friendUserId) {
         User currentUser = getCurrentUser();
