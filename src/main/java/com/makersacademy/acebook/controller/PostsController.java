@@ -103,7 +103,7 @@ public class PostsController {
         model.addAttribute("comment", new Comment());
         model.addAttribute("activePage", "posts");
 
-        // HashMap to store: Post ID and true/false (User has liked this post)
+        // HashMap to store: Post ID and true/false (Current User has liked this post)
         Map<Long, Boolean> userReactionStatus = new HashMap<>();
         for (Post post : posts) {
             // Check if the reaction repository finds a reaction by this user on this post

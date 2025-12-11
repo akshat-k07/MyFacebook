@@ -47,6 +47,8 @@ public class ReactionsController {
         private Long postId;
         private Long likeCount;
         private boolean userHasReacted;
+        private String userReactionName;
+        private Long currentUserId;
     }
 
     @PostMapping("/reactions")
@@ -55,6 +57,7 @@ public class ReactionsController {
                 .orElseThrow(() -> new RuntimeException("Post not found"));
         Long likeCount;
         boolean userHasReacted;
+        User currentUser = getCurrentUser();
 
         Optional<Reaction> currentUserReaction = reactionRepository.findByPostAndUser(post, getCurrentUser());
 
@@ -75,6 +78,8 @@ public class ReactionsController {
         responseData.setPostId(post.getId());
         responseData.setLikeCount(likeCount);
         responseData.setUserHasReacted(userHasReacted);
+        responseData.setUserReactionName(currentUser.getFull_name());
+        responseData.setCurrentUserId(currentUser.getId());
         return ResponseEntity.ok(responseData);
     }
 }

@@ -64,31 +64,77 @@
         <!--        <hr>-->
 
         <!-- LIKE COUNT -->
-        <div>
-            <p>Like count: </p>
+        <div class="like-count-display d-flex align-items-center"
+             role="button"
+             data-bs-toggle="modal"
+             th:data-bs-target="'#reactionModal-' + ${post.id}"
+             th:classappend="${post.getReactionCount() == 0} ? 'd-none' : ''"
+             th:id="'like-count-div-' + ${post.id}">
+            <i class="bi bi-hand-thumbs-up-fill
+              bg-primary text-white
+              rounded-circle
+              p-1 me-1"
+               style="font-size: 14px;"></i>
             <span th:id="'like-count-' + ${post.id}"
                   th:text="${post.getReactionCount()}">
             </span>
-        </div> <br>
-        <!-- LIKE BUTTON -->
-        <button type="button"
-                class="react-btn btn btn-sm btn-primary mb-3"
-                th:id="'like-btn-' + ${post.id}"
-                th:attr="data-post-id=${post.id}"
-                th:text="${userReactionStatus.get(post.id)} ? 'Unlike' : 'Like'"
-                th:classappend="${userReactionStatus.get(post.id)} ? 'user-reacted' : ''"
-                data-reaction-type="LIKE">
-        </button>
+        </div>
+        <br>
 
-        <!-- ADD COMMENT BUTTON  with icon-->
-        <div class="d-flex justify-content-end align-items-center text-muted mb-3"
-             role="button"
-             data-bs-toggle="modal"
-             th:data-bs-target="'#commentModal-' + ${post.id}">
-            <i class="bi bi-chat fs-4 me-2"></i>
-            <span>Add comment</span>
+        <!-- Like and Comment bar -->
+        <div class="d-flex justify-content-between mb-3">
+            <!-- LIKE BUTTON with icon -->
+            <div class="react-btn d-flex align-items-center"
+                 role="button"
+                 th:id="'like-btn-' + ${post.id}"
+                 th:attr="data-post-id=${post.id}"
+                 data-reaction-type="LIKE"
+                 th:classappend="${userReactionStatus.get(post.id)} ? 'text-primary' : 'text-muted'">
+                <i th:id="'like-btn-i-' + ${post.id}"
+                   th:class="'bi fs-4 me-2 ' + (${userReactionStatus.get(post.id)} ? 'bi-hand-thumbs-up-fill' : 'bi-hand-thumbs-up')"></i>
+                <span th:text="${userReactionStatus.get(post.id)} ? 'Liked' : 'Like'"
+                      th:id="'like-btn-txt-' + ${post.id}"></span>
+            </div>
+
+            <!-- ADD COMMENT BUTTON  with icon-->
+            <div class="d-flex align-items-center text-muted"
+                 role="button"
+                 data-bs-toggle="modal"
+                 th:data-bs-target="'#commentModal-' + ${post.id}">
+                <i class="bi bi-chat fs-4 me-2"></i>
+                <span>Add comment</span>
+            </div>
         </div>
 
+        <!-- LIKE MODAL -->
+        <div class="modal fade "
+             th:id="'reactionModal-' + ${post.id}"
+             tabindex="-1"
+             aria-labelledby="reactionModalLabel"
+             aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title"
+                            th:text="Reactions"></h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="list-group"
+                             th:id="'post-reactions-' + ${post.id}">
+                            <a class="list-group-item list-group-item-action"
+                               th:each="r : ${post.reactions}" th:id="'reaction-user-' + ${r.user.id}">
+                                <i class="bi bi-hand-thumbs-up-fill text-primary me-2"></i>
+                                <span th:text="${r.user.full_name}"></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <!-- COMMENT MODAL -->
         <div class="modal fade "
