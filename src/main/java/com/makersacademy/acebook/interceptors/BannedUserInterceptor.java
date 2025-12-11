@@ -20,9 +20,6 @@ public class BannedUserInterceptor implements HandlerInterceptor {
             User currentUser = authService.getCurrentUser().orElseThrow(
                     () -> new RuntimeException("Current user not found")
             );
-            System.out.println("------ PREHANDLE -------");
-            System.out.println("------- currentUser ------");
-            System.out.println(currentUser);
             if (currentUser.getStatus().equals(User.Status.BANNED)) {
                 String bannedPageUrl = request.getContextPath() + "/users/banned";
                 response.sendRedirect(bannedPageUrl);
