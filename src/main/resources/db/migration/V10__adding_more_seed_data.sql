@@ -81,7 +81,23 @@ VALUES
 
     ('pianoDreams', 'piano@musicmail.com', 'ONLINE', 'Isabella Lawrence',
      'https://files.catbox.moe/gasaty.jpg', 'Music speaks louder than words.',
-     '2025-01-03 16:41:00');
+     '2025-01-03 16:41:00'),
+
+    ('maple_mike', 'mike@outlook.com', 'ONLINE', 'Michael Adams',
+     'https://files.catbox.moe/hq3ys9.jpeg', 'Coffee lover and morning jogger.',
+     '2023-07-14 08:17:00'),
+
+    ('ravenwriter', 'raven@writers.com', 'OFFLINE', 'Raven Winters',
+     'https://files.catbox.moe/r0fp1e.jpg', 'Poet, blogger, and smoothie enthusiast.',
+     '2022-02-25 14:55:00'),
+
+    ('tech_nova', 'nova@techmail.com', 'ONLINE', 'Nova Carter',
+     'https://files.catbox.moe/xevjaf.png', 'Building software one bug at a time.',
+     '2024-09-11 11:33:00'),
+
+    ('wanderer_j', 'jay@travelers.net', 'OFFLINE', 'Jay Morrison',
+     'https://files.catbox.moe/gasaty.jpg', 'Travel addict. Amateur photographer.',
+     '2021-11-20 20:05:00');
 
 -- ---------------------------------
 -- RELATIONSHIPS FOR USERS
