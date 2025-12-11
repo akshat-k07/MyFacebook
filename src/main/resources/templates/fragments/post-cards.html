@@ -1,44 +1,45 @@
 !-- POST fragment -->
 <div th:fragment="postCard(post)">
     <div class="p-3 mb-4 border rounded shadow-sm bg-white">
-        <!-- POST CARD  clickable link-->
-        <a th:href="@{/posts/{id}(id=${post.id})}"
-           class="text-decoration-none text-dark d-block">
-            <div class="card shadow-sm mb-4">
-                <div th:if="${post.mediaUrl != null}">
-                    <img th:if="${post.mediaType == 'image'}"
-                         th:src="${post.mediaUrl}"
-                        class="card-img-top"
-                        alt="Post image"
-                        style="width: 100%; height: auto; object-fit: cover;">
-                    <video th:if="${post.mediaType == 'video'}"
-                           th:src="${post.mediaUrl}"
-                           controls
-                           style="width: 100%; height: auto; object-fit: cover;">
-                    </video>
-                    <audio th:if="${post.mediaType == 'audio'}"
-                           th:src="${post.mediaUrl}"
-                           controls>
-                    </audio>
-                </div>
+        <div class="card shadow-sm mb-4 post-card text-decoration-none text-dark d-block"
+             th:attr="data-href=@{/posts/{id}(id=${post.id})}">
 
-                <div class="card-body">
-                    <h5 class="card-title" th:text="'Post #' + ${post.id}"></h5>
-                    <p class="card-text">
-                        Posted by:
-                        <strong th:text="${post.user != null ? post.user.email : 'Unknown'}"></strong>
-                    </p>
-                    <p class="card-text">
-                        <small class="text-muted" th:text="${post.timestamp}"></small>
-                    </p>
-                    <p class="card-text" th:text="${post.content}"></p>
-                </div>
+            <div th:if="${post.mediaUrl != null}" class="no-card-click">
+                <img th:if="${post.mediaType == 'image'}"
+                     th:src="${post.mediaUrl}"
+                     class="card-img-top"
+                     alt="Post image"
+                     style="width: 100%; height: auto; object-fit: cover;">
+
+                <video th:if="${post.mediaType == 'video'}"
+                       th:src="${post.mediaUrl}"
+                       controls
+                       style="width: 100%; height: auto; object-fit: cover;">
+                </video>
+
+                <audio th:if="${post.mediaType == 'audio'}"
+                       th:src="${post.mediaUrl}"
+                       controls>
+                </audio>
             </div>
-        </a>
+            <div class="card-body">
+                <h5 class="card-title" th:text="'Post #' + ${post.id}"></h5>
+
+                <p class="card-text">
+                    Posted by:
+                    <strong th:text="${post.user != null ? post.user.email : 'Unknown'}"></strong>
+                </p>
+
+                <p class="card-text">
+                    <small class="text-muted" th:text="${post.timestamp}"></small>
+                </p>
+
+                <p class="card-text" th:text="${post.content}"></p>
+            </div>
 
         <!-- COMMENTS LIST  in an accordion-->
         <div class="accordion mb-3" th:id="'comments-acc-' + ${post.id}">
-            <div class="accordion-item">
+            <div class="accordion-item"<!->
                 <h2 class="accordion-header" th:id="'comments-header-' + ${post.id}">
                     <button class="accordion-button collapsed"
                             type="button"
@@ -120,3 +121,20 @@
         </div>
     </div>
 </div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const cards = document.querySelectorAll('.post-card');
+
+        cards.forEach(function (card) {
+            card.addEventListener('click', function (event) {
+                if (event.target.closest('.no-card-click')) {
+                    return;
+                }
+                const href = card.getAttribute('data-href');
+                if (href) {
+                    window.location.href = href;
+                }
+            });
+        });
+    });
+</script>
