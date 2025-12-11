@@ -1,27 +1,19 @@
 <div xmlns:th="http://www.thymeleaf.org"
-     th:replace="layout/main :: layout('Friends', ~{::content})">
+     th:replace="~{layout/main :: layout('Friends', ~{::content})}">
 
     <div th:fragment="content">
 
-        <h1>Friends</h1>
+        <h2 class="mb-4">Friends</h2>
 
-        <h3>Friend Requests</h3>
-        <table>
-            <tr th:each="user : ${incomingRequests}">
-                <td th:text="${user.username}"></td>
-                <td>
-                    <form th:action="@{/friends/{id}/accept(id=${user.id})}" method="post">
-                        <button type="submit">Accept</button>
-                    </form>
-                </td>
-            </tr>
-        </table>
+        <div th:insert="~{fragments/requests :: requests(incomingRequests=${incomingRequests})}"></div>
 
-        <h3>Pending Friends</h3>
-        <p th:each="user : ${pendingFriends}" th:text="${user.username}"></p>
+        <div class="mt-4"
+             th:insert="~{fragments/pending :: pending(pendingFriends=${pendingFriends})}">
+        </div>
 
-        <h3>Existing Friends</h3>
-        <p th:each="user : ${friends}" th:text="${user.username}"></p>
+        <div class="mt-4"
+             th:insert="~{fragments/list :: friendsList(friends=${friends})}">
+        </div>
 
     </div>
 </div>
