@@ -63,6 +63,11 @@ body {
   max-width: 200px;
 }
 .form{
-
     margin: 0  !important;
+}
+.badge{
+    padding: 11px !important;
+}
+.edit-btn{
+   height: 40px;
 }

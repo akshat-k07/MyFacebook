@@ -14,7 +14,7 @@
 
             <!-- PROFILE ACTION BUTTONS - is this user your frinnd is the friends request pending or add as friend -->
             <div class="d-flex">
-                <form th:action="@{/users/{id}/block(id=${profileUser.id})}" method="post">
+                <form th:action="@{/users/{id}/block(id=${profileUser.id})}" method="post" >
                     <button th:id="'block-' + ${profileUser.id}" type="submit" class="btn btn-primary me-2">Block</button>
                 </form>
                 <form th:if="${relationshipStatus == 'NONE'}"
@@ -25,18 +25,18 @@
 
                 <!-- PEDING -->
                 <button th:if="${relationshipStatus == 'PENDING'}"
-                        class="btn btn-secondary me-2" disabled>
+                        class="btn btn-secondary me-2 edit-btn" disabled>
                     Friendship Pending
                 </button>
 
                 <!-- FRINEDS -->
-                <span th:if="${relationshipStatus == 'ACCEPTED'}"
-                      class="badge bg-success px-3 py-2 me-2">
+               <h5> <span th:if="${relationshipStatus == 'ACCEPTED'}"
+                      class="badge bg-success fs-6 me-2">
                     Friends ✓
-                </span>
+                </span></h5>
 
                 <!-- IF ON YOUR ON PROFILE - you can edit button-->
-                <button class="btn btn-primary me-2"
+                <button class="btn btn-primary me-2 edit-btn"
                         data-bs-toggle="modal"
                         data-bs-target="#editProfileModal"
                         th:if="${relationshipStatus == 'OWN PROFILE'}">
