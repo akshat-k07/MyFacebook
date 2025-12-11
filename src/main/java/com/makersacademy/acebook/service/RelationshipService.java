@@ -48,7 +48,6 @@ public class RelationshipService {
                     friends.add(relationship.getReceiver()); // current user is sender → take receiver
                 } else {
                     friends.add(relationship.getSender());
-                    System.out.println("ADDING FRIEND");// current user is receiver → take sender
                 }
             } else if (relationship.getStatus() == Relationship.Status.PENDING) {
                 if (relationship.getSender().getId().equals(currentUserId)) {
