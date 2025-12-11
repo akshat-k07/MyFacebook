@@ -89,4 +89,18 @@ public class RelationshipsController {
         model.addAttribute("blockedUsers", data.blocked());
         return "users/blocked";
     }
+
+    @PostMapping("/friends/cancel")
+    public String cancelFriendRequest(@RequestParam("userId") Long receiverId) {
+        User currentUser = getCurrentUser();
+
+        if (currentUser == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        }
+
+        relationshipService.cancelFriendRequest(currentUser.getId(), receiverId);
+
+        return "redirect:/users/" + receiverId;
+    }
+
 }
