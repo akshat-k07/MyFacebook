@@ -38,10 +38,7 @@
 
                     <!-- FRIENDS -->
                     <span th:if="${relationshipStatus == 'ACCEPTED'}"
-                          class="badge bg-success px-3 py-2 me-2">
-            Friends ✓
-        </span>
-
+                          class="badge bg-success px-3 py-2 me-2 d-inline-flex align-items-center">Friends ✓</span>
                     <!-- EDIT PROFILE -->
                     <button th:if="${relationshipStatus == 'OWN PROFILE'}"
                             class="btn btn-primary me-2"
@@ -64,7 +61,7 @@
                 </div>
 
                 <!-- BACK LINK BELOW BUTTON SET -->
-                <a th:href="@{/users}" class="btn btn-link p-0">&larr; Back to Users</a>
+                <a th:href="@{/users}" class="btn btn-outline-secondary ">&larr; Back to Users</a>
 
             </div>
         </div>

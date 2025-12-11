@@ -89,7 +89,8 @@
             <small class="text-muted">
                 <strong th:text="${c.user.username}">User</strong>
                 •
-                <span th:text="${c.timestamp}">timestamp</span>
+                <span th:text="${#temporals.format(c.timestamp.toLocalDateTime(), 'dd MMM yyyy HH:mm')}"
+                >timestamp</span>
             </small>
 
         </div>

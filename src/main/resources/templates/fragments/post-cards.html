@@ -3,40 +3,42 @@
     <div class="p-3 mb-4 border rounded shadow-sm bg-white">
         <div class="card shadow-sm mb-4 post-card text-decoration-none text-dark d-block"
              th:attr="data-href=@{/posts/{id}(id=${post.id})}">
-          <div class="card-body">
-          <!-- Avatar + username + timestamp -->
-            <div class="d-flex align-items-center mb-3">
-                <img th:src="${post.user != null && post.user.avatar != null ? post.user.avatar : '/images/avatar.png'}"
-                     alt="avatar"
-                     class="rounded-circle me-2"
-                     style="width: 40px; height: 40px; object-fit: cover;">
-                <div>
-                    <strong th:text="${post.user != null ? post.user.username : 'Unknown'}"></strong>
-                    <div class="text-muted small" th:text="${post.timestamp}"></div>
+            <div class="card-body">
+                <!-- Avatar + username + timestamp -->
+                <div class="d-flex align-items-center mb-3">
+                    <img th:src="${post.user != null && post.user.avatar != null ? post.user.avatar : '/images/avatar.png'}"
+                         alt="avatar"
+                         class="rounded-circle me-2"
+                         style="width: 40px; height: 40px; object-fit: cover;">
+                    <div>
+                        <strong th:text="${post.user != null ? post.user.username : 'Unknown'}"></strong>
+                        <div class="text-muted small"
+                             th:text="${#temporals.format(post.timestamp.toLocalDateTime(), 'dd MMM yyyy HH:mm')}">
+                        </div>
+                    </div>
+                </div>
+
+                <p class="card-text" th:text="${post.content}"></p>
+
+                <div th:if="${post.mediaUrl != null}" class="no-card-click">
+                    <img th:if="${post.mediaType == 'image'}"
+                         th:src="${post.mediaUrl}"
+                         class="card-img-top"
+                         alt="Post image"
+                         style="width: 100%; height: auto; object-fit: cover;">
+
+                    <video th:if="${post.mediaType == 'video'}"
+                           th:src="${post.mediaUrl}"
+                           controls
+                           style="width: 100%; height: auto; object-fit: cover;">
+                    </video>
+
+                    <audio th:if="${post.mediaType == 'audio'}"
+                           th:src="${post.mediaUrl}"
+                           controls>
+                    </audio>
                 </div>
             </div>
-          
-            <p class="card-text" th:text="${post.content}"></p>
-          
-            <div th:if="${post.mediaUrl != null}" class="no-card-click">
-                <img th:if="${post.mediaType == 'image'}"
-                     th:src="${post.mediaUrl}"
-                     class="card-img-top"
-                     alt="Post image"
-                     style="width: 100%; height: auto; object-fit: cover;">
-
-                <video th:if="${post.mediaType == 'video'}"
-                       th:src="${post.mediaUrl}"
-                       controls
-                       style="width: 100%; height: auto; object-fit: cover;">
-                </video>
-
-                <audio th:if="${post.mediaType == 'audio'}"
-                       th:src="${post.mediaUrl}"
-                       controls>
-                </audio>
-            </div>
-          </div> 
         </div>
 
         <!-- COMMENTS LIST  in an accordion-->
@@ -66,7 +68,8 @@
                                     Posted by:
                                     <span th:text="${c.user?.username ?: 'Unknown'}"></span>
                                     at
-                                    <span th:text="${c.timestamp}"></span>
+                                    <span th:text="${#temporals.format(c.timestamp.toLocalDateTime(), 'dd MMM yyyy HH:mm')}"
+                                    ></span>
                                 </small>
 
                                 <hr>
