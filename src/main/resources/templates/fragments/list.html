@@ -9,7 +9,7 @@
                 <img th:src="@{${friend.avatar}}" class="card-img-top" alt="Profile">
 
                 <div class="card-body p-2">
-                    <h6 class="card-title mb-1" th:text="${friend.username}"></h6>
+                    <h6 class="card-title mb-1" th:text="${friend.full_name}"></h6>
 
                     <form th:action="@{/friends/remove}" method="post">
                         <input type="hidden" th:value="${friend.id}" name="userId"/>
