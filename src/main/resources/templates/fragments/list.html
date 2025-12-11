@@ -1,0 +1,23 @@
+<div th:fragment="friendsList(friends)">
+    <h4 class="mb-3">Friends</h4>
+
+    <div class="row g-3">
+        <div class="col-6 col-md-4 col-lg-3"
+             th:each="friend : ${friends}">
+            <div class="card h-100 shadow-sm">
+
+                <img th:src="@{${friend.avatar}}" class="card-img-top" alt="Profile">
+
+                <div class="card-body p-2">
+                    <h6 class="card-title mb-1" th:text="${friend.full_name}"></h6>
+
+                    <form th:action="@{/friends/remove}" method="post">
+                        <input type="hidden" th:value="${friend.id}" name="userId"/>
+                        <button class="btn btn-outline-danger btn-sm w-100">Remove</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

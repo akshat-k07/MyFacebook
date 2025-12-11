@@ -1,24 +1,28 @@
 <div th:fragment="newPostForm">
     <div class="card p-3 shadow-sm mb-4" style="border-radius: 12px;">
 
-        <div class="d-flex align-items-center"
-             data-bs-toggle="modal"
-             data-bs-target="#newPostModal"
-             style="cursor:pointer;">
+        <div class="d-flex align-items-center">
 
-            <img src="/images/avatar.png"
-                 class="rounded-circle me-3"
-                 style="width:40px; height:40px;" />
-
-            <div class="form-control">
-                What’s on your mind?
+            <!-- CLICK TO GO TO USERS PROFILE-->
+            <a th:href="@{/users/{id}(id=${currentUser.id})}" class="me-3">
+                <img th:src="${currentUser.avatar} ?: '/images/avatar.png'"
+                     class="rounded-circle"
+                     style="width:40px; height:40px; object-fit:cover;">
+            </a>
+            <!-- NO A REALLY INPUT BUT OPENS THE MODAL -->
+            <div class="flex-grow-1">
+                <div class="form-control"
+                     data-bs-toggle="modal"
+                     data-bs-target="#newPostModal"
+                     style="border-radius: 20px; cursor:pointer;">
+                    What’s on your mind?
+                </div>
             </div>
         </div>
-
     </div>
 
 
-    <!-- MODAL code-->
+    <!-- MODAL code -->
     <div class="modal fade" id="newPostModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
@@ -27,28 +31,92 @@
                     <h5 class="modal-title">Create Post</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-                <form th:action="@{/posts/new}" method="post" enctype="multipart/form-data">
+                <form th:action="@{/posts}" method="post" enctype="multipart/form-data">
                     <div class="modal-body">
+
+                        <div class="mb-3">
+                            <label for="privacySelect" class="form-label visually-hidden">Post Visibility</label>
+                            <select class="form-select w-50" id="privacySelect" name="privacy">
+                                <option value="PUBLIC" selected>Public</option>
+                                <option value="PRIVATE">Private</option>
+                            </select>
+                        </div>
+
                         <textarea name="content"
                                   class="form-control mb-3"
                                   rows="4"
                                   placeholder="What’s on your mind?"
                                   required></textarea>
-                        <input type="file"
-                               class="form-control mb-3"
-                               name="imageFile"
-                               accept="image/*">
+                        <div class="mb-3">
+                            <input type="file"
+                                   class="form-control mb-3"
+                                   id="media_file"
+                                   name="media_file"
+                                   accept="image/*, video/*, audio/*">
+                            <button type="button"
+                                    id="clearMediaBtn"
+                                    class="btn btn-outline-secondary btn-sm mt-2 d-none">
+                                Remove selected file
+                            </button>
+                        </div>
                     </div>
                     <div class="modal-footer">
                         <button type="submit"
-                                class="btn btn-primary w-100"
-                                >
-                            Post
+                                class="btn btn-primary w-100 d-flex justify-content-center align-items-center gap-2"
+                                id="new-post-submit-btn">
+                            <span class="spinner-border spinner-border-sm d-none" id="new-post-spinner"></span>
+                            <span id="new-post-submit-text">Post</span>
                         </button>
+
                     </div>
                 </form>
             </div>
         </div>
     </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const mediaInput = document.querySelector('input[name="media_file"]');
+            const clearBtn = document.getElementById("clearMediaBtn");
+            if (!mediaInput || !clearBtn) {
+                return;
+            }
 
+            mediaInput.addEventListener("change", function () {
+                if (mediaInput.files && mediaInput.files.length > 0) {
+                    clearBtn.classList.remove("d-none");
+                } else {
+                    clearBtn.classList.add("d-none");
+                }
+            });
+            clearBtn.addEventListener("click", function () {
+                mediaInput.value = "";
+                clearBtn.classList.add("d-none");
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.querySelector("#newPostModal form");
+            const btn = document.getElementById("new-post-submit-btn");
+            const spinner = document.getElementById("new-post-spinner");
+            const text = document.getElementById("new-post-submit-text");
+
+            if (form) {
+                form.addEventListener("submit", () => {
+                    btn.disabled = true;
+                    spinner.classList.remove("d-none");
+                    text.textContent = "Posting...";
+                });
+            }
+        });
+    </script>
+    <script>
+        window.addEventListener('pageshow', function (event) {
+            const navEntries = performance.getEntriesByType('navigation');
+            const navType = navEntries && navEntries[0] ? navEntries[0].type : null;
+
+            if (event.persisted || navType === 'back_forward') {
+                window.location.reload();
+            }
+        });
+    </script>
 </div>

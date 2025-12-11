@@ -9,7 +9,7 @@
             </a>
 
             <!-- Search bar -->
-            <form class="d-none d-md-flex flex-grow-1">
+            <form class="d-none d-md-flex flex-grow-1 pt-3">
                 <div class="input-group">
                     <span class="input-group-text bg-light border-0 rounded-start fs-4 fw-semibold">
                         <i class="bi bi-search text-black-50"></i>
@@ -21,7 +21,7 @@
 
 
         <!-- CENTER SECTION-->
-        <div class="flex-grow-1 d-flex justify-content-center">
+        <div class="flex-grow-2 d-flex justify-content-center " style="margin-left: 150px;">
             <ul class="navbar-nav d-none d-lg-flex gap-5 fs-3 fw-semibold">
 
                 <li class="nav-item">
@@ -65,13 +65,13 @@
         <div class="d-flex justify-content-end w-25">
             <div class="dropdown">
                 <a class="d-flex align-items-center dropdown-toggle"
-                   href="#"
+                   th:href="@{/users/{id}(id=${currentUser.id})}"
                    data-bs-toggle="dropdown"
                    aria-expanded="false">
 
-                    <img src="/images/avatar.png"
-                         alt="Avatar"
-                         class="avatar">
+                    <img th:src="${currentUser.avatar} ?: '/images/avatar.png'"
+                         class="rounded-circle avatar me-2"
+                         style="width:40px; height:40px; object-fit:cover;">
                 </a>
 
                 <!-- DROPDOWN MENU -->
@@ -82,13 +82,19 @@
                     <!-- USER SECTION -->
                     <div class="m-2">
                         <li class="p-3 d-flex align-items-center gap-3">
-                            <img src="/images/avatar.png"
-                                 class="avatar">
-                            <div>
-                                <strong>
+                            <a th:href="@{/users/{id}(id=${currentUser.id})}"
+                               class="d-flex align-items-center text-decoration-none">
+
+                                <img th:src="${currentUser.avatar} ?: '/images/avatar.png'"
+                                     class="rounded-circle avatar me-2"
+                                     style="width:40px; height:40px; object-fit:cover;">
+
+                                <strong class="text-dark">
                                     <span sec:authentication="principal.attributes['email']"></span>
                                 </strong>
-                            </div>
+
+                            </a>
+
                         </li>
 
                         <li>
@@ -97,8 +103,8 @@
 
                         <!-- MENU ITEMS -->
                         <div class="">
-                            <li><a class="dropdown-item d-flex align-items-center gap-3 py-2" href="#"><i
-                                    class="bi bi-gear fs-5"></i> Settings & Privacy</a></li>
+                            <li><a class="dropdown-item d-flex align-items-center gap-3 py-2" href="/users/blocked"><i
+                                    class="bi bi-gear fs-5"></i> Blocked Users</a></li>
                             <li><a class="dropdown-item d-flex align-items-center gap-3 py-2" href="#"><i
                                     class="bi bi-question-circle fs-5"></i> Help & Support</a></li>
                             <li><a class="dropdown-item d-flex align-items-center gap-3 py-2" href="#"><i

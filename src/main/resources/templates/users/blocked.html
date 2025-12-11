@@ -1,0 +1,9 @@
+<div xmlns:th="http://www.thymeleaf.org"
+     th:replace="layout/main :: layout('Blocked Users', ~{::content})">
+
+    <div th:fragment="content">
+
+        <th:block th:replace="fragments/blocked-fragment :: blockedContent"></th:block>
+
+    </div>
+</div>

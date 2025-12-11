@@ -1,0 +1,32 @@
+<div th:fragment="pending(pendingFriends)">
+    <h4 class="mb-3">Pending Requests</h4>
+
+    <div class="row g-3">
+        <div class="col-6 col-md-4 col-lg-3"
+             th:each="user : ${pendingFriends}">
+            <div class="card h-100 shadow-sm text-center p-3">
+
+                <!-- Avatar with fallback -->
+                <img th:src="${user.avatar != null} ? @{${user.avatar}} : @{/img/default-profile.png}"
+                     class="rounded-circle mx-auto mb-2"
+                     style="width: 70px; height: 70px; object-fit: cover;">
+
+                <div class="card-body p-2">
+                    <!-- Use full_name -->
+                    <h6 class="card-title mb-1" th:text="${user.full_name}"></h6>
+
+                    <!-- Username -->
+                    <p class="small text-muted mb-2">
+                        @<span th:text="${user.username}"></span>
+                    </p>
+
+                    <form th:action="@{/friends/cancel}" method="post">
+                        <input type="hidden" th:value="${user.id}" name="userId"/>
+                        <button class="btn btn-outline-danger btn-sm w-100">Cancel Request</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
