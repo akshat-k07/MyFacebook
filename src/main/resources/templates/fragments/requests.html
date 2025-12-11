@@ -6,12 +6,14 @@
              th:each="req : ${incomingRequests}">
             <div class="card h-100 shadow-sm">
 
-                <img th:src="@{${req.avatar}}" class="card-img-top" alt="Profile">
-
+                <a th:href="@{/users/{id}(id=${req.id})}">
+                    <img th:src="@{${req.avatar}}" class="card-img-top" alt="Profile">
+                </a>
                 <div class="card-body p-2">
-                    <h6 class="card-title mb-1" th:text="${req.name}"></h6>
 
-                   
+                    <a th:href="@{/users/{id}(id=${req.id})}" class="text-decoration-none text-dark">
+                        <h6 class="card-title mb-1" th:text="${req.full_name}"></h6>
+                    </a>
 
                     <div class="d-grid gap-2">
                         <form th:action="@{/friends/accept}" method="post">

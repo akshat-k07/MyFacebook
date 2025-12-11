@@ -4,7 +4,7 @@
     <div class="row g-3">
         <div class="col-6 col-md-4 col-lg-3"
              th:each="friend : ${friends}">
-            <div class="card h-100 shadow-sm">
+            <div class="card -100 shadow-sm">
 
                 <a th:href="@{/users/{id}(id=${friend.id})}">
                     <img th:src="@{${friend.avatar}}"
