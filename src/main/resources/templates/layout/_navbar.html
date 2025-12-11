@@ -3,25 +3,14 @@
     <div class="container-fluid d-flex align-items-center mx-5">
 
         <!-- LEFT SECTION -->
-        <div class="d-flex align-items-center">
+        <div class="d-flex align-items-center flex-grow-1">
             <a href="/posts" class="navbar-brand">
                 <img src="/images/acebook-logo1.png" alt="Logo" class="logo">
             </a>
-
-            <!-- Search bar -->
-            <form class="d-none d-md-flex flex-grow-1 pt-3">
-                <div class="input-group">
-                    <span class="input-group-text bg-light border-0 rounded-start fs-4 fw-semibold">
-                        <i class="bi bi-search text-black-50"></i>
-                    </span>
-                    <input type="text" class="form-control bg-light border-0" placeholder="Search">
-                </div>
-            </form>
         </div>
 
-
         <!-- CENTER SECTION-->
-        <div class="flex-grow-2 d-flex justify-content-center " style="margin-left: 150px;">
+        <div class="d-flex justify-content-center flex-grow-1">
             <ul class="navbar-nav d-none d-lg-flex gap-5 fs-3 fw-semibold">
 
                 <li class="nav-item">
@@ -47,14 +36,11 @@
                         <i class="bi bi-people"></i>
                     </a>
                 </li>
-
-
             </ul>
         </div>
 
-
         <!-- RIGHT SECTION-->
-        <div class="d-flex justify-content-end w-25">
+        <div class="d-flex justify-content-end flex-grow-1">
             <div class="dropdown">
                 <a class="d-flex align-items-center dropdown-toggle"
                    th:href="@{/users/{id}(id=${currentUser.id})}"
@@ -80,11 +66,7 @@
                                 <img th:src="${currentUser.avatar} ?: '/images/avatar.png'"
                                      class="rounded-circle avatar me-2"
                                      style="width:40px; height:40px; object-fit:cover;">
-
-                                <strong class="text-dark">
-                                    <span sec:authentication="principal.attributes['email']"></span>
-                                </strong>
-
+                                <strong class="text-dark" th:text="${currentUser.username}"></strong>
                             </a>
 
                         </li>
@@ -127,7 +109,6 @@
                         </div>
                     </div>
                 </ul>
-
             </div>
         </div>
     </div>
