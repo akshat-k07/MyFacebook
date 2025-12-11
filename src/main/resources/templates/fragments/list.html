@@ -6,12 +6,21 @@
              th:each="friend : ${friends}">
             <div class="card h-100 shadow-sm">
 
-                <img th:src="@{${friend.avatar}}" class="card-img-top" alt="Profile">
+                <a th:href="@{/users/{id}(id=${friend.id})}">
+                    <img th:src="@{${friend.avatar}}"
+                         class="card-img-top"
+                         alt="Profile"
+                         style="cursor:pointer;">
+                </a>
 
                 <div class="card-body p-2">
-                    <h6 class="card-title mb-1" th:text="${friend.username}"></h6>
 
-                    <form th:action="@{/friend/remove}" method="post">
+                    <a th:href="@{/users/{id}(id=${friend.id})}"
+                       class="text-decoration-none text-dark">
+                        <h6 class="card-title mb-1" th:text="${friend.username}"></h6>
+                    </a>
+
+                    <form th:action="@{/friend/remove}" method="post" class="mt-2">
                         <input type="hidden" th:value="${friend.id}" name="userId"/>
                         <button class="btn btn-outline-danger btn-sm w-100">Remove</button>
                     </form>
