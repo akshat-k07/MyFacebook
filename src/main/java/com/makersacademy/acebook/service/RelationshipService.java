@@ -133,4 +133,10 @@ public class RelationshipService {
             return "NONE";
         }
     }
+
+    public void removeFriend(Long userId, Long friendId) {
+        Optional<Relationship> friendship =
+                relationshipRepository.findAcceptedBetweenUsers(userId, friendId);
+        friendship.ifPresent(relationshipRepository::delete);
+    }
 }

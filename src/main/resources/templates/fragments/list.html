@@ -11,7 +11,7 @@
                 <div class="card-body p-2">
                     <h6 class="card-title mb-1" th:text="${friend.username}"></h6>
 
-                    <form th:action="@{/friend/remove}" method="post">
+                    <form th:action="@{/friends/remove}" method="post">
                         <input type="hidden" th:value="${friend.id}" name="userId"/>
                         <button class="btn btn-outline-danger btn-sm w-100">Remove</button>
                     </form>
