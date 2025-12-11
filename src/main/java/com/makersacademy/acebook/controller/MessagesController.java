@@ -44,6 +44,7 @@ public class MessagesController {
         model.addAttribute("otherUser", convo.otherUser());
         model.addAttribute("messages", convo.messages());
         model.addAttribute("currentUserId", current.getId());
+        model.addAttribute("currentUser", current);
         model.addAttribute("activePage", "messages");
         return "messages/conversation";
     }
