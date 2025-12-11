@@ -121,6 +121,17 @@ public class RelationshipService {
         }
     }
 
+    public void cancelFriendRequest(Long senderId, Long receiverId) {
+        Optional<Relationship> pending = relationshipRepository
+                .findBySenderIdAndReceiverIdAndStatus(
+                        senderId,
+                        receiverId,
+                        Relationship.Status.PENDING
+                );
+
+        pending.ifPresent(relationshipRepository::delete);
+    }
+
     public String getRelationshipToCurrentUser(Long currentUserId, Long profileUserId) {
         String relationshipStatus;
         if (Objects.equals(currentUserId, profileUserId)) {
@@ -132,5 +143,11 @@ public class RelationshipService {
         } else {
             return "NONE";
         }
+    }
+
+    public void removeFriend(Long userId, Long friendId) {
+        Optional<Relationship> friendship =
+                relationshipRepository.findAcceptedBetweenUsers(userId, friendId);
+        friendship.ifPresent(relationshipRepository::delete);
     }
 }

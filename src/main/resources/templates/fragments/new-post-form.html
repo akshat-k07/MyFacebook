@@ -61,9 +61,13 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="submit" class="btn btn-primary w-100">
-                            Post
+                        <button type="submit"
+                                class="btn btn-primary w-100 d-flex justify-content-center align-items-center gap-2"
+                                id="new-post-submit-btn">
+                            <span class="spinner-border spinner-border-sm d-none" id="new-post-spinner"></span>
+                            <span id="new-post-submit-text">Post</span>
                         </button>
+
                     </div>
                 </form>
             </div>
@@ -88,6 +92,31 @@
                 mediaInput.value = "";
                 clearBtn.classList.add("d-none");
             });
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.querySelector("#newPostModal form");
+            const btn = document.getElementById("new-post-submit-btn");
+            const spinner = document.getElementById("new-post-spinner");
+            const text = document.getElementById("new-post-submit-text");
+
+            if (form) {
+                form.addEventListener("submit", () => {
+                    btn.disabled = true;
+                    spinner.classList.remove("d-none");
+                    text.textContent = "Posting...";
+                });
+            }
+        });
+    </script>
+    <script>
+        window.addEventListener('pageshow', function (event) {
+            const navEntries = performance.getEntriesByType('navigation');
+            const navType = navEntries && navEntries[0] ? navEntries[0].type : null;
+
+            if (event.persisted || navType === 'back_forward') {
+                window.location.reload();
+            }
         });
     </script>
 </div>

@@ -226,5 +226,14 @@
             </div>
         </div>
     </div>
+    <script>
+        window.addEventListener('pageshow', function (event) {
+            const navEntries = performance.getEntriesByType('navigation');
+            const navType = navEntries && navEntries[0] ? navEntries[0].type : null;
 
+            if (event.persisted || navType === 'back_forward') {
+                window.location.reload();
+            }
+        });
+    </script>
 </div>
