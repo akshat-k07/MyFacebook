@@ -19,4 +19,11 @@ public interface RelationshipRepository extends CrudRepository<Relationship, Lon
             "(r.sender.id = :userId2 AND r.receiver.id = :userId1)")
     Optional<Relationship> findBetweenUsers(@Param("userId1") Long userId1,
                                             @Param("userId2") Long userId2);
+
+    Optional<Relationship> findBySenderIdAndReceiverIdAndStatus(
+            Long senderId,
+            Long receiverId,
+            Relationship.Status status
+    );
+
 }
