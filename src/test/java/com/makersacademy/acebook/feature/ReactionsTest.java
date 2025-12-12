@@ -16,8 +16,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import java.time.Duration;
 
 public class ReactionsTest {
-//    @Autowired
-//    ReactionRepository reactionRepository;
 
     WebDriver driver;
 
@@ -34,10 +32,6 @@ public class ReactionsTest {
 
     public void loginAsUserTest() {
         // Login as Richard Watterson
-        // This will only work if a user with an email of test@testing.com
-        // is both in the database and Auth0 user.
-        //---
-        //Log in.
         String email = "test@testing.com";
         driver.get("http://localhost:8080/");
         driver.findElement(By.name("username")).sendKeys(email);
