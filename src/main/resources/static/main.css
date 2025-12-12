@@ -101,4 +101,13 @@ body {
     font-size: 0.95rem;
 }
 
+.friend-btn {
+    color: #fff;
+    background-color: #198754;
+    border-color: #198754;
+    pointer-events: none;
+    cursor: default;
+}
+
+
 
