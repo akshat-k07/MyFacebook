@@ -4,29 +4,31 @@
     <div class="row g-3">
         <div class="col-6 col-md-4 col-lg-3"
              th:each="req : ${incomingRequests}">
-            <div class="card h-100 shadow-sm">
 
-                <a th:href="@{/users/{id}(id=${req.id})}">
-                    <img th:src="@{${req.avatar}}" class="card-img-top" alt="Profile">
-                </a>
-                <div class="card-body p-2">
-                    <h6 class="card-title mb-1" th:text="${req.full_name}"></h6>
+            <div class="card h-100 shadow-sm text-center p-3">
 
-                    <a th:href="@{/users/{id}(id=${req.id})}" class="text-decoration-none text-dark">
+                <a th:href="@{/users/{id}(id=${req.id})}" class="text-decoration-none text-dark">
+
+                    <img th:src="${req.avatar != null} ? @{${req.avatar}} : @{/img/default-profile.png}"
+                         class="rounded-circle mx-auto mb-2"
+                         style="width: 70px; height: 70px; object-fit: cover;"
+                         alt="Profile">
+
+                    <div class="card-body p-2">
                         <h6 class="card-title mb-1" th:text="${req.full_name}"></h6>
-                    </a>
 
-                    <div class="d-grid gap-2">
-                        <form th:action="@{/friends/{id}/accept(id=${req.id})}" method="post">
-                            <button type="submit" class="btn btn-primary btn-sm">Confirm</button>
-                        </form>
-
-                        <form th:action="@{/friends/{id}/deny(id=${req.id})}" method="post">
-                            <button type="submit" class="btn btn-outline-secondary btn-sm">Delete</button>
-                        </form>
                     </div>
-                </div>
+                </a>
 
+                <div class="d-grid gap-2">
+                    <form th:action="@{/friends/{id}/accept(id=${req.id})}" method="post">
+                        <button type="submit" class="btn btn-primary btn-sm w-100">Confirm</button>
+                    </form>
+
+                    <form th:action="@{/friends/{id}/deny(id=${req.id})}" method="post">
+                        <button type="submit" class="btn btn-outline-secondary btn-sm w-100">Delete</button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
