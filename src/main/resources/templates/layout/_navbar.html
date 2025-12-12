@@ -42,7 +42,7 @@
             </ul>
 
             <div class="dropdown">
-                <a class="d-flex align-items-center"
+                <a class="d-flex align-items-center dropdown-toggle"
                    data-bs-toggle="dropdown"
                    th:href="@{/users/{id}(id=${currentUser.id})}">
                     <img th:src="${currentUser.avatar} ?: '/images/avatar.png'"
