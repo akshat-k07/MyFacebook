@@ -1,7 +1,7 @@
 !-- POST fragment -->
 <div th:fragment="postCard(post)">
     <div class="p-3 mb-4 border rounded shadow-sm bg-body">
-        <div class="card shadow-sm mb-4 post-card text-decoration-none text-dark d-block"
+        <div class="card shadow-sm mb-4 post-card text-decoration-none d-block bg-body"
              th:attr="data-href=@{/posts/{id}(id=${post.id})}">
             <div class="card-body">
                 <!-- Avatar + username + timestamp -->
@@ -46,7 +46,7 @@
             <div class="accordion mb-3" th:id="'comments-acc-' + ${post.id}">
                 <div class="accordion-item">
                     <h2 class="accordion-header" th:id="'comments-header-' + ${post.id}">
-                        <button class="accordion-button collapsed"
+                        <button class="accordion-button collapsed bg-body text-body"
                                 type="button"
                                 data-bs-toggle="collapse"
                                 th:data-bs-target="'#comments-body-' + ${post.id}"

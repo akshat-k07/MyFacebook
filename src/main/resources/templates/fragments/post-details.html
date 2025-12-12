@@ -3,7 +3,7 @@
      class="post-detail-container">
 
     <!-- ERROR MESSAGE -->
-    <div th:if="${errorMessage}" class="alert alert-danger mb-3">
+    <div th:if="${errorMessage}" class="alert alert-danger mb-3 bg-body text-danger border">
         <p th:text="${errorMessage}"></p>
     </div>
 
@@ -79,7 +79,7 @@
     <div th:if="${post.comments != null and !#lists.isEmpty(post.comments)}">
 
 
-        <div th:each="c : ${post.comments}" class="mb-3 p-2 border rounded bg-light">
+        <div th:each="c : ${post.comments}" class="mb-3 p-2 border rounded bg-body text-body">
 
             <img th:src="${c.user?.avatar} ?: '/images/avatar.png'" class="rounded-circle me-3"
                  style="width: 45px; height: 45px; object-fit: cover;">
