@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Messages</title>
+  </head>
+  <body>
+    <h1>Messages</h1>
+
+    <div th:if="${#lists.isEmpty(conversations)}">
+      No conversations.
+    </div>
+
+    <ul th:if="${!#lists.isEmpty(conversations)}">
+      <li th:each="item : ${conversations}">
+        <a th:href="@{/messages/{id}(id=${item.counterpart.id})}"
+           th:text="${item.counterpart.full_name} ?: ${item.counterpart.email}">
+          User
+        </a>
+      </li>
+    </ul>
+  </body>
+</html>

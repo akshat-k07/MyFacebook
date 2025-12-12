@@ -141,6 +141,7 @@
                             <li class="list-group-item d-flex justify-content-between align-items-center"
                                 th:each="user : ${incomingRequests}">
                                 <span th:text="${user.username}"></span>
+
                                 <form th:action="@{/friends/{id}/accept(id=${user.id})}" method="post">
                                     <button class="btn btn-success btn-sm">Accept</button>
                                 </form>
@@ -225,5 +226,14 @@
             </div>
         </div>
     </div>
+    <script>
+        window.addEventListener('pageshow', function (event) {
+            const navEntries = performance.getEntriesByType('navigation');
+            const navType = navEntries && navEntries[0] ? navEntries[0].type : null;
 
+            if (event.persisted || navType === 'back_forward') {
+                window.location.reload();
+            }
+        });
+    </script>
 </div>

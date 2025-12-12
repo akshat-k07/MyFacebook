@@ -56,6 +56,13 @@ public class RelationshipsController {
         return "redirect:/friends";
     }
 
+    @PostMapping("/friends/{id}/deny")
+    public String declineFriendRequest(@PathVariable("id") Long friendUserId) {
+        User currentUser = getCurrentUser();
+        relationshipService.cancelFriendRequest(friendUserId, currentUser.getId());
+        return "redirect:/friends";
+    }
+
     @PostMapping("/friends/{id}/request")
     public String addFriend(@PathVariable("id") Long friendUserId) {
         User currentUser = getCurrentUser();
@@ -89,4 +96,18 @@ public class RelationshipsController {
         model.addAttribute("blockedUsers", data.blocked());
         return "users/blocked";
     }
+
+    @PostMapping("/friends/remove")
+    public String removeCurrentFriend(@RequestParam("userId") Long friendId) {
+        User currentUser = getCurrentUser();
+        relationshipService.removeFriend(currentUser.getId(), friendId);
+        return "redirect:/users/" + friendId;
+    }
+    @PostMapping("/friends/cancel")
+    public String cancelFriendRequest(@RequestParam("userId") Long receiverId) {
+        User currentUser = getCurrentUser();
+        relationshipService.cancelFriendRequest(currentUser.getId(), receiverId);
+        return "redirect:/users/" + receiverId;
+    }
+
 }
