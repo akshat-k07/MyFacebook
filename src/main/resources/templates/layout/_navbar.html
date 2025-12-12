@@ -1,142 +1,187 @@
-<nav th:fragment="navbar" class="navbar navbar-expand-lg fixed-top navbar-light bg-white shadow-sm py-2 ">
+<nav th:fragment="navbar">
 
-    <div class="container-fluid d-flex align-items-center mx-5">
+    <!-- ================= DESKTOP TOP NAVBAR  PART ================= -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-light bg-white shadow-sm py-2 d-none d-lg-flex">
 
-        <!-- LEFT SECTION -->
-        <div class="d-flex align-items-center">
-            <a href="/posts" class="navbar-brand">
-                <img src="/images/acebook-logo1.png" alt="Logo" class="logo">
-            </a>
+        <div class="container-fluid d-flex align-items-center mx-5">
 
-            <!-- Search bar -->
-            <form class="d-none d-md-flex flex-grow-1 pt-3">
-                <div class="input-group">
-                    <span class="input-group-text bg-light border-0 rounded-start fs-4 fw-semibold">
-                        <i class="bi bi-search text-black-50"></i>
-                    </span>
-                    <input type="text" class="form-control bg-light border-0" placeholder="Search">
-                </div>
-            </form>
-        </div>
-
-
-        <!-- CENTER SECTION-->
-        <div class="flex-grow-2 d-flex justify-content-center " style="margin-left: 150px;">
-            <ul class="navbar-nav d-none d-lg-flex gap-5 fs-3 fw-semibold">
-
-                <li class="nav-item">
-                    <a class="nav-link"
-                       th:classappend="${activePage == 'posts'} ? ' active-link' : ''"
-                       href="/posts">
-                        <i class="bi bi-house"></i>
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link"
-                       th:classappend="${activePage == 'users'} ? ' active-link' : ''"
-                       href="/users">
-                        <i class="bi bi-person"></i>
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link"
-                       th:classappend="${activePage == 'friends'} ? ' active-link' : ''"
-                       href="/friends">
-                        <i class="bi bi-people"></i>
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link"
-                       th:classappend="${activePage == 'messages'} ? ' active-link' : ''"
-                       href="/messages">
-                        <i class="bi bi-chat-dots"></i>
-                    </a>
-                </li>
-
-
-            </ul>
-        </div>
-
-
-        <!-- RIGHT SECTION-->
-        <div class="d-flex justify-content-end w-25">
-            <div class="dropdown">
-                <a class="d-flex align-items-center dropdown-toggle"
-                   th:href="@{/users/{id}(id=${currentUser.id})}"
-                   data-bs-toggle="dropdown"
-                   aria-expanded="false">
-
-                    <img th:src="${currentUser.avatar} ?: '/images/avatar.png'"
-                         class="rounded-circle avatar me-2"
-                         style="width:40px; height:40px; object-fit:cover;">
+            <!-- LEFT SECTION -->
+            <div class="d-flex align-items-center">
+                <a href="/posts" class="navbar-brand">
+                    <img src="/images/acebook-logo1.png" alt="Logo" class="logo">
                 </a>
 
-                <!-- DROPDOWN MENU -->
+                <!-- Search -->
+                <form class="d-none d-md-flex pt-3 ms-2">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-0 fs-4">
+                            <i class="bi bi-search text-black-50"></i>
+                        </span>
+                        <input type="text"
+                               class="form-control bg-light border-0"
+                               placeholder="Search">
+                    </div>
+                </form>
+            </div>
 
-                <ul class="dropdown-menu dropdown-menu-end mt-2 p-0 w-auto">
+            <!-- CENTER ICONS -->
+            <div class="flex-grow-1 d-flex justify-content-center">
+                <ul class="navbar-nav d-none d-lg-flex gap-5 fs-3 fw-semibold">
 
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           th:classappend="${activePage == 'posts'} ? ' active-link' : ''"
+                           href="/posts">
+                            <i class="bi bi-house"></i>
+                        </a>
+                    </li>
 
-                    <!-- USER SECTION -->
-                    <div class="m-2">
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           th:classappend="${activePage == 'users'} ? ' active-link' : ''"
+                           href="/users">
+                            <i class="bi bi-person"></i>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           th:classappend="${activePage == 'friends'} ? ' active-link' : ''"
+                           href="/friends">
+                            <i class="bi bi-people"></i>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           th:classappend="${activePage == 'messages'} ? ' active-link' : ''"
+                           href="/messages">
+                            <i class="bi bi-chat-dots"></i>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+            <!-- RIGHT SECTION -->
+            <div class="d-flex justify-content-end w-25">
+                <div class="dropdown">
+
+                    <a class="d-flex align-items-center dropdown-toggle"
+                       th:href="@{/users/{id}(id=${currentUser.id})}"
+                       data-bs-toggle="dropdown">
+
+                        <img th:src="${currentUser.avatar} ?: '/images/avatar.png'"
+                             class="rounded-circle avatar me-2"
+                             style="width:40px;height:40px;object-fit:cover;">
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end mt-2 p-0">
+
                         <li class="p-3 d-flex align-items-center gap-3">
-                            <a th:href="@{/users/{id}(id=${currentUser.id})}"
-                               class="d-flex align-items-center text-decoration-none">
+                            <img th:src="${currentUser.avatar} ?: '/images/avatar.png'"
+                                 class="rounded-circle"
+                                 style="width:40px;height:40px;object-fit:cover;">
+                            <strong>
+                                <span sec:authentication="principal.attributes['email']"></span>
+                            </strong>
+                        </li>
 
-                                <img th:src="${currentUser.avatar} ?: '/images/avatar.png'"
-                                     class="rounded-circle avatar me-2"
-                                     style="width:40px; height:40px; object-fit:cover;">
+                        <li><hr class="dropdown-divider m-0"></li>
 
-                                <strong class="text-dark">
-                                    <span sec:authentication="principal.attributes['email']"></span>
-                                </strong>
-
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center gap-3 py-2"
+                               href="/users/blocked">
+                                <i class="bi bi-gear fs-5"></i> Blocked Users
                             </a>
-
                         </li>
 
                         <li>
-                            <hr class="dropdown-divider m-0">
+                            <a class="dropdown-item d-flex align-items-center gap-3 py-2"
+                               href="#">
+                                <i class="bi bi-question-circle fs-5"></i> Help & Support
+                            </a>
                         </li>
 
-                        <!-- MENU ITEMS -->
-                        <div class="">
-                            <li><a class="dropdown-item d-flex align-items-center gap-3 py-2" href="/users/blocked"><i
-                                    class="bi bi-gear fs-5"></i> Blocked Users</a></li>
-                            <li><a class="dropdown-item d-flex align-items-center gap-3 py-2" href="#"><i
-                                    class="bi bi-question-circle fs-5"></i> Help & Support</a></li>
-                            <li><a class="dropdown-item d-flex align-items-center gap-3 py-2" href="#"><i
-                                    class="bi bi-moon fs-5"></i> Display & Accessibility</a></li>
-                            <li><a class="dropdown-item d-flex align-items-center gap-3 py-2" href="#"><i
-                                    class="bi bi-chat-left-text fs-5"></i> Give Feedback</a></li>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center gap-3 py-2"
+                               href="#">
+                                <i class="bi bi-moon fs-5"></i> Display & Accessibility
+                            </a>
+                        </li>
 
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center gap-3 py-2"
+                               href="#">
+                                <i class="bi bi-chat-left-text fs-5"></i> Give Feedback
+                            </a>
+                        </li>
 
-                            <li>
-                                <hr class="dropdown-divider m-0">
-                            </li>
+                        <li><hr class="dropdown-divider m-0"></li>
 
-                            <!-- LOGOUT -->
-                            <li sec:authorize="isAuthenticated()">
-                                <a class="dropdown-item d-flex align-items-center gap-3 py-2 text-danger"
-                                   href="/logout">
-                                    <i class="bi bi-box-arrow-right fs-5"></i> Log Out
-                                </a>
-                            </li>
+                        <li sec:authorize="isAuthenticated()">
+                            <a class="dropdown-item d-flex align-items-center gap-3 py-2 text-danger"
+                               href="/logout">
+                                <i class="bi bi-box-arrow-right fs-5"></i> Log Out
+                            </a>
+                        </li>
 
-                            <!-- LOGIN -->
-                            <li sec:authorize="isAnonymous()">
-                                <a class="dropdown-item d-flex align-items-center gap-3 py-2 text-primary"
-                                   href="/login">
-                                    <i class="bi bi-box-arrow-in-right fs-5"></i> Login
-                                </a>
-                            </li>
-                        </div>
-                    </div>
-                </ul>
+                        <li sec:authorize="isAnonymous()">
+                            <a class="dropdown-item d-flex align-items-center gap-3 py-2 text-primary"
+                               href="/login">
+                                <i class="bi bi-box-arrow-in-right fs-5"></i> Login
+                            </a>
+                        </li>
 
+                    </ul>
+                </div>
             </div>
+
         </div>
-    </div>
+    </nav>
+
+
+
+    <!-- ================= MOBILE NAVBAR is on the bottom ================= -->
+    <nav class="navbar navbar-light bg-white fixed-bottom shadow-lg border-top d-flex d-lg-none">
+
+        <ul class="navbar-nav flex-row justify-content-around w-100 fs-4">
+
+            <li class="nav-item">
+                <a class="nav-link text-center"
+                   th:classappend="${activePage == 'posts'} ? ' active-link' : ''"
+                   href="/posts">
+                    <i class="bi bi-house"></i>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link text-center"
+                   th:classappend="${activePage == 'friends'} ? ' active-link' : ''"
+                   href="/friends">
+                    <i class="bi bi-people"></i>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link text-center"
+                   th:classappend="${activePage == 'messages'} ? ' active-link' : ''"
+                   href="/messages">
+                    <i class="bi bi-chat-dots"></i>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link text-center"
+                   th:href="@{/users/{id}(id=${currentUser.id})}">
+                    <img th:src="${currentUser.avatar} ?: '/images/avatar.png'"
+                         class="rounded-circle"
+                         style="width:28px;height:28px;object-fit:cover;">
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
 </nav>

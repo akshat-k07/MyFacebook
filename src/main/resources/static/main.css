@@ -1,6 +1,7 @@
 
 body {
-    padding-top: 68px;
+    padding-top: 0;
+    padding-bottom: 70px;
 }
 .posts-main {
     border-collapse: collapse;
@@ -109,5 +110,9 @@ body {
     cursor: default;
 }
 
-
-
+@media (min-width: 992px) {
+    body {
+        padding-top: 68px;
+        padding-bottom: 0;
+    }
+}
