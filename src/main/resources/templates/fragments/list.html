@@ -20,7 +20,7 @@
                         <h6 class="card-title mb-1" th:text="${friend.full_name}"></h6>
                     </a>
 
-                    <form th:action="@{/friend/remove}" method="post" class="mt-2">
+                    <form th:action="@{/friends/remove}" method="post" class="mt-2">
                         <input type="hidden" th:value="${friend.id}" name="userId"/>
                         <button class="btn btn-outline-danger btn-sm w-100">Remove</button>
                     </form>
