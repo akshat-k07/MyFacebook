@@ -1,7 +1,7 @@
 <th:block th:fragment="navbar">
 
     <!-- DESKTOP TOP NAVBAR -->
-    <nav class="navbar navbar-expand-lg fixed-top navbar-light bg-white shadow-sm py-2 d-none d-lg-flex">
+    <nav class="navbar navbar-expand-lg fixed-top bg-body shadow-sm py-2 d-none d-lg-flex border">
         <div class="container-fluid px-5 d-flex align-items-center">
 
             <div class="d-flex align-items-center">
@@ -41,15 +41,16 @@
                 </li>
             </ul>
 
-            <div class="dropdown">
-                <a class="d-flex align-items-center dropdown-toggle"
-                   data-bs-toggle="dropdown"
-                   th:href="@{/users/{id}(id=${currentUser.id})}">
-                    <img th:src="${currentUser.avatar} ?: '/images/avatar.png'"
-                         class="rounded-circle"
-                         style="width:40px;height:40px;object-fit:cover;">
-                </a>
 
+            <div class="d-flex align-items-center gap-2">
+                <div class="dropdown">
+                    <a class="d-flex align-items-center dropdown-toggle"
+                       data-bs-toggle="dropdown"
+                       th:href="@{/users/{id}(id=${currentUser.id})}">
+                        <img th:src="${currentUser.avatar} ?: '/images/avatar.png'"
+                             class="rounded-circle"
+                             style="width:40px;height:40px;object-fit:cover;">
+                    </a>
                 <ul class="dropdown-menu dropdown-menu-end mt-2 p-0">
                     <li>
                         <a class="dropdown-item p-3 d-flex align-items-center gap-3"
@@ -121,11 +122,85 @@
                 </ul>
             </div>
 
+                    <ul class="dropdown-menu dropdown-menu-end mt-2 p-0 bg-body shadow">
+                        <li>
+                            <a class="dropdown-item p-3 d-flex align-items-center gap-3"
+                               th:href="@{/users/{id}(id=${currentUser.id})}">
+
+                                <img th:src="${currentUser.avatar} ?: '/images/avatar.png'"
+                                     class="rounded-circle"
+                                     style="width:40px;height:40px;object-fit:cover;">
+
+                                <strong th:text="${currentUser.username}"></strong>
+                            </a>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider m-0">
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center gap-3 py-2"
+                               href="#">
+                                <i class="bi bi-gear fs-5"></i>
+                                Settings & Privacy
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center gap-3 py-2"
+                               href="#">
+                                <i class="bi bi-question-circle fs-5"></i>
+                                Help & Support
+                            </a>
+                        </li>
+
+                        <li>
+                            <button
+                                    type="button"
+                                    class="dropdown-item d-flex align-items-center gap-3 py-2"
+                                    onclick="toggleTheme()">
+
+                                <i class="bi bi-moon fs-5"></i>
+                                <span>Display & Accessibility</span>
+
+                            </button>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center gap-3 py-2"
+                               href="#">
+                                <i class="bi bi-chat-left-text fs-5"></i>
+                                Give Feedback
+                            </a>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider m-0">
+                        </li>
+
+                        <li sec:authorize="isAuthenticated()">
+                            <a class="dropdown-item d-flex align-items-center gap-3 py-2 text-danger"
+                               href="/logout">
+                                <i class="bi bi-box-arrow-right fs-5"></i> Log Out
+                            </a>
+                        </li>
+
+                        <li sec:authorize="isAnonymous()">
+                            <a class="dropdown-item d-flex align-items-center gap-3 py-2 text-primary"
+                               href="/login">
+                                <i class="bi bi-box-arrow-in-right fs-5"></i> Login
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
         </div>
     </nav>
 
     <!-- MOBILE BOTTOM NAVBAR -->
-    <nav class="navbar navbar-light bg-white fixed-bottom shadow-lg border-top d-flex d-lg-none">
+    <nav class="navbar bg-body fixed-bottom shadow-lg border-top d-flex d-lg-none">
         <ul class="navbar-nav flex-row justify-content-around w-100 fs-4">
 
             <li class="nav-item">

@@ -121,6 +121,11 @@ body {
     color: inherit;
 }
 
+.conversation-list .list-group-item:hover {
+  background-color: transparent;
+}
+
+
 @media (min-width: 992px) {
     body {
         padding-top: 68px;

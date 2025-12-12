@@ -1,6 +1,6 @@
 !-- POST fragment -->
 <div th:fragment="postCard(post)">
-    <div class="p-3 mb-4 border rounded shadow-sm bg-white">
+    <div class="p-3 mb-4 border rounded shadow-sm bg-body">
         <div class="card shadow-sm mb-4 post-card text-decoration-none text-dark d-block"
              th:attr="data-href=@{/posts/{id}(id=${post.id})}">
             <div class="card-body">
