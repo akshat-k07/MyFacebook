@@ -14,11 +14,13 @@ body {
 }
 
 .avatar {
-    vertical-align: middle;
     width: 50px;
     height: 50px;
     border-radius: 50%;
- }
+    object-fit: cover;
+    display: block;
+}
+
 
 .logo {
     vertical-align: middle;
@@ -71,9 +73,41 @@ body {
 .form{
     margin: 0  !important;
 }
-.badge{
+.friends-badge {
     padding: 11px !important;
 }
 .edit-btn{
    height: 40px;
 }
+
+.message-badge{
+    padding: 15px;
+}
+
+.conversation-link {
+    text-decoration: none;
+    color: inherit;
+    border-radius: 8px;
+    transition: background-colour 0.15s ease;
+}
+.conversation-link:hover {
+    background-color: #f2f3f5;
+    text-decoration: none;
+    color: inherit;
+}
+
+.message-bubble {
+    max-width: 75%;
+    font-size: 0.95rem;
+}
+
+.friend-btn {
+    color: #fff;
+    background-color: #198754;
+    border-color: #198754;
+    pointer-events: none;
+    cursor: default;
+}
+
+
+

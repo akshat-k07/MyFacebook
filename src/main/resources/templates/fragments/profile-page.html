@@ -37,10 +37,13 @@
                     </button>
 
                     <!-- FRIENDS -->
-                    <span th:if="${relationshipStatus == 'ACCEPTED'}"
-                          class="badge bg-success px-3 py-2 me-2">
-            Friends ✓
-        </span>
+                    <button th:if="${relationshipStatus == 'ACCEPTED'}"
+        type="button"
+        class="btn btn-success friend-btn me-2"
+        aria-disabled="true">
+    Friends ✓
+</button>
+
 
                     <!-- EDIT PROFILE -->
                     <button th:if="${relationshipStatus == 'OWN PROFILE'}"
@@ -55,16 +58,19 @@
                         <form th:action="@{/users/{id}/block(id=${profileUser.id})}" method="post">
                             <button th:id="'block-' + ${profileUser.id}"
                                     type="submit"
-                                    class="btn btn-primary me-2">
+                                    class="btn btn-primary me-2 friends-badge">
                                 Block
                             </button>
                         </form>
                     </div>
-
+                    <a th:href="@{/messages/{id}(id=${profileUser.id})}"
+                       class="btn btn-primary me-2 friends-badge">
+                        Message
+                    </a>
                 </div>
 
                 <!-- BACK LINK BELOW BUTTON SET -->
-                <a th:href="@{/users}" class="btn btn-link p-0">&larr; Back to Users</a>
+                <a th:href="@{/users}" class="btn btn-outline-secondary ">&larr; Back to Users</a>
 
             </div>
         </div>

@@ -31,9 +31,12 @@ public class MessagesController {
     @GetMapping("/messages")
     public String inbox(Model model) {
         User current = getCurrentUser();
-        var conversations = messageService.getInboxConversations(current.getId());
-        model.addAttribute("conversations", conversations);
+        model.addAttribute("currentUserId", current.getId());
+        model.addAttribute("currentUser", current);
         model.addAttribute("activePage", "messages");
+        model.addAttribute("conversations",
+                messageService.getInboxConversations(current.getId()));
+
         return "messages/index";
     }
 
